@@ -1,0 +1,76 @@
+      <p>Usar Claude Code en un solo hilo tiene un techo claro: el mismo agente que planea escribe el código, lo prueba por encima y se califica a sí mismo. Cuando un modelo revisa su propio trabajo en la misma ventana de contexto, casi siempre se da la razón y deja pasar errores de seguridad, casos borde o detalles que un usuario real rompe al primer clic.</p>
+
+      <p>Affaan Mustafa resolvió ese problema para ganar un hackathon de Anthropic y publicó todo su sistema gratis en GitHub bajo el nombre <strong>ECC</strong>. Lo que antes llevaba meses afinar a mano —reglas, agentes especializados, verificación independiente y memoria entre sesiones— hoy se instala en dos minutos en Claude Code.</p>
+
+      <h2>Qué es ECC y por qué funciona distinto</h2>
+
+      <p>ECC es un sistema de ingeniería de código abierto (licencia MIT) alojado en <a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">github.com/affaan-m/ECC</a> y documentado en <a href="https://ecc.tools" target="_blank" rel="noopener">ecc.tools</a>. En lugar de pedirle todo a un agente genérico, divide el trabajo en un ciclo fijo:</p>
+
+      <pre><code>plan -> test -> implement -> review -> verify -> remember -> improve</code></pre>
+
+      <p>Cada paso lo toma un especialista distinto con contexto limpio. El repositorio reúne decenas de agentes y cientos de skills ya probadas que se coordinan sin que tengas que volver a explicar tus estándares en cada chat:</p>
+
+      <div class="plugin-card">
+        <h3>1. Planeación antes de tocar código</h3>
+        <p>Un agente diseña la arquitectura, divide la tarea en pasos verificables y detecta dependencias antes de editar un solo archivo. Evita que Claude arranque a improvisar y rompa partes que ya funcionaban.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> cualquiera que construye apps, automatizaciones o cambios medianos en un repositorio vivo.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>2. Pruebas y revisión con contexto fresco</h3>
+        <p>Otro agente revisa seguridad, busca vulnerabilidades y prueba el flujo como si fuera un cliente real dando clic en cada botón. Un revisor independiente audita el resultado sin haber visto cómo se escribió, eliminando el sesgo de autocorrección.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> equipos pequeños que no tienen un área separada de QA ni tiempo para revisar cada PR línea por línea.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>3. Memoria persistente y skills automáticas</h3>
+        <p>ECC guarda lo que funcionó en cada sesión para retomar al día siguiente donde te quedaste. Cuando un patrón resuelve un problema repetido, lo convierte en una skill reutilizable. Además incluye el paquete <code>ecc-agentshield</code> para auditar configuraciones y detectar si algo que instalaste trae instrucciones maliciosas.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> quien usa Claude Code a diario y quiere que su entorno mejore con cada proyecto.</p>
+      </div>
+
+      <div class="callout-box">
+        <p><strong>Seguridad primero:</strong> el propio repositorio advierte que instales ECC únicamente desde sus fuentes oficiales (<a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">github.com/affaan-m/ECC</a>, los paquetes npm <code>ecc-universal</code> y <code>ecc-agentshield</code>, el plugin <code>ecc@ecc</code> y <a href="https://ecc.tools" target="_blank" rel="noopener">ecc.tools</a>). Existen copias de terceros que no están revisadas y pueden traer código malicioso.</p>
+      </div>
+
+      <h2>Cómo instalar ECC en dos líneas</h2>
+
+      <p>No necesitas clonar el repositorio a mano ni copiar archivos sueltos. El instalador oficial guiado corre directo con <code>npx</code> (requiere Node.js y Claude Code ya instalado):</p>
+
+      <pre><code>npx ecc-universal setup</code></pre>
+
+      <p>Durante la configuración guiada elige el alcance global de usuario y los hooks estándar. Cuando termine, abre una sesión nueva de Claude Code y verifica que el plugin <code>ecc@ecc</code> aparezca activo con este comando:</p>
+
+      <pre><code>/plugin list</code></pre>
+
+      <p>Si usas Windows PowerShell y <code>npx</code> marca bloqueo de ejecución de scripts, usa <code>npx.cmd ecc-universal setup</code>. El proyecto también soporta pnpm, Yarn y Bun con el mismo paquete <code>ecc-universal</code>.</p>
+
+      <h2>Prompt listo para instalarlo y arrancar tu primer proyecto</h2>
+
+      <p>Si prefieres que el propio Claude Code te acompañe en la verificación y lance tu primer proyecto usando el ciclo completo de ECC, abre tu carpeta de trabajo y pega este prompt:</p>
+
+      <pre><code>Quiero trabajar este proyecto usando el sistema oficial ECC (https://github.com/affaan-m/ECC).
+
+Primero:
+1. Verifica si el plugin ecc@ecc ya está instalado y activo en mi entorno de Claude Code.
+2. Si todavía no está instalado, guíame paso a paso con el instalador oficial "npx ecc-universal setup" (sin mezclar instalaciones manuales duplicadas) y confirma con /plugin list que quedó activo.
+3. Revisa la configuración actual de mi proyecto con enfoque de seguridad para asegurar que no haya hooks o permisos riesgosos.
+
+Una vez confirmado ECC, aplica el ciclo completo (plan -> test -> implement -> review -> verify) para esta tarea:
+[describe aquí en 3 líneas la app, función o automatización que quieres construir]
+
+Reglas:
+- Muéstrame primero el plan y los criterios de aceptación antes de escribir código.
+- Usa una revisión independiente al terminar y dime qué pruebas corrieron y qué pasó.
+- Documenta al final lo aprendido para que sirva en la siguiente sesión.</code></pre>
+
+      <div class="cta-curso">
+        <p><strong>El día 5 del reto enseña a armar skills y agentes que repiten tu estándar:</strong> entiendes cómo estructurar instrucciones, memoria y revisiones sin depender de copiar configuraciones a ciegas. <a href="/reto/">Ver el reto →</a></p>
+      </div>
+
+      <h2>Cómo se ve en una operación real</h2>
+
+      <p>Una consultora de tres personas que entrega herramientas internas para clientes antes sacaba prototipos rápidos con Claude Code que luego fallaban en producción por validaciones faltantes o rutas rotas. Al montar ECC, cada entrega pasa primero por el planificador, luego por pruebas automatizadas y finalmente por el revisor independiente. El tiempo de construcción inicial sube diez minutos, pero las horas perdidas arreglando errores frente al cliente caen drásticamente.</p>
+
+      <h2>El error que comete todo el mundo</h2>
+
+      <p>Instalar ECC completo y apilar encima configuraciones manuales viejas de <code>CLAUDE.md</code>, hooks repetidos y otros packs de agentes. Cuando dos sistemas dan reglas contradictorias, el contexto se llena de ruido y el agente se vuelve lento e inconsistente. Elige un solo camino de instalación (el plugin oficial), pruébalo en un proyecto real durante una semana y desactiva lo que no uses. Si quieres entender cómo convertir tus propios procesos en skills limpias, revisa <a href="/guias/convierte-cualquier-guia-en-skill/">esta guía</a>.</p>

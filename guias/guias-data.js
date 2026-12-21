@@ -5596,5 +5596,148 @@ window.GUIAS = [
   ],
   "min": 7,
   "meta": "7 min · Claude"
+ },
+ {
+  "slug": "maquina-de-clips-de-twitch-con-claude-code",
+  "titulo": "Tu máquina de clips de Twitch con Claude Code",
+  "desc": "Saca clips verticales con subtítulos detectando picos del chat con TwitchDownloader y Whisper. Gratis en tu compu y con el prompt listo.",
+  "badge": "Claude Code",
+  "tool": [
+   "claude-code",
+   "video"
+  ],
+  "topic": [
+   "contenido",
+   "automatizacion"
+  ],
+  "min": 8,
+  "meta": "8 min · Claude Code"
+ },
+ {
+  "slug": "videos-animados-con-claude-code",
+  "titulo": "Cómo hacer videos animados con Claude Code",
+  "desc": "Carpetas, herramientas abiertas, 3 estilos de animación y los 3 prompts exactos para pasar de un guion o voz a un video animado terminado.",
+  "badge": "Creativo",
+  "tool": [
+   "claude-code",
+   "video"
+  ],
+  "topic": [
+   "contenido",
+   "creativo"
+  ],
+  "min": 8,
+  "meta": "8 min · Claude Code"
+ },
+ {
+  "slug": "editar-videos-con-claude-code",
+  "titulo": "Cómo editar videos con Claude Code paso a paso",
+  "desc": "Estructura de carpetas, 3 estilos de edición, reglas de efectos de sonido y los 3 prompts completos para cortar, subtitular y animar tus videos.",
+  "badge": "Claude Code",
+  "tool": [
+   "claude-code",
+   "video"
+  ],
+  "topic": [
+   "contenido",
+   "automatizacion"
+  ],
+  "min": 8,
+  "meta": "8 min · Claude Code"
+ },
+ {
+  "slug": "ecc-72-agentes-para-claude-code",
+  "titulo": "ECC: convierte a Claude Code en un equipo de agentes",
+  "desc": "El sistema abierto de Affaan Mustafa: planeación, pruebas, revisión independiente y memoria entre sesiones. Link oficial y prompt de instalación.",
+  "badge": "Agentes",
+  "tool": [
+   "claude-code"
+  ],
+  "topic": [
+   "agentes",
+   "skills"
+  ],
+  "min": 6,
+  "meta": "6 min · Claude Code"
+ },
+ {
+  "slug": "5-conectores-para-editar-videos-con-claude-code",
+  "titulo": "5 conectores gratis para editar videos con Claude Code",
+  "desc": "HyperFrames, Whisper, yt-dlp, mcp-for-blender y earshot: qué hace cada uno, sus links oficiales y el prompt maestro para instalarlos juntos.",
+  "badge": "Recursos",
+  "tool": [
+   "claude-code",
+   "video"
+  ],
+  "topic": [
+   "contenido",
+   "creativo"
+  ],
+  "min": 7,
+  "meta": "7 min · Claude Code"
+ },
+ {
+  "slug": "12-funciones-nuevas-de-claude",
+  "titulo": "12 funciones nuevas de Claude y cómo prender cada una",
+  "desc": "Instalar como app, conectores, Sheets, Whiteboards, Meetings y otras 7 funciones recién lanzadas por Anthropic con los pasos para activarlas.",
+  "badge": "Novedades",
+  "tool": [
+   "claude",
+   "claude-code"
+  ],
+  "topic": [
+   "novedades",
+   "productividad"
+  ],
+  "min": 8,
+  "meta": "8 min · Claude"
+ },
+ {
+  "slug": "10-apps-que-puedes-hacer-hoy-con-claude",
+  "titulo": "10 apps que puedes hacer hoy con Claude Desktop",
+  "desc": "Instala artefactos como apps reales en Mac, Windows o Linux. Diez ideas prácticas de negocio y productividad con sus 10 prompts listos para copiar.",
+  "badge": "Construye",
+  "tool": [
+   "claude"
+  ],
+  "topic": [
+   "productividad",
+   "negocio"
+  ],
+  "min": 10,
+  "meta": "10 min · Claude"
+ },
+ {
+  "slug": "3-herramientas-gratis-de-sonido-para-claude-code",
+  "titulo": "3 herramientas gratis de sonido para Claude Code",
+  "desc": "Openverse, Real SFX y earshot: los links oficiales, en qué orden combinarlas y el prompt para que tus videos editados con IA suenen profesionales.",
+  "badge": "Recursos",
+  "tool": [
+   "claude-code",
+   "video"
+  ],
+  "topic": [
+   "contenido",
+   "creativo"
+  ],
+  "min": 6,
+  "meta": "6 min · Claude Code"
+ },
+ {
+  "slug": "segundo-cerebro-independiente-para-cualquier-ia",
+  "titulo": "Cómo armar un segundo cerebro independiente de cualquier IA",
+  "desc": "Deja de perder tu contexto cuando cambia el modelo ganador. Estructura de carpetas en Markdown, AGENTS.md y prompts para usarlo con Claude o Gemini.",
+  "badge": "Flujo",
+  "tool": [
+   "claude",
+   "gemini",
+   "multi"
+  ],
+  "topic": [
+   "productividad",
+   "negocio"
+  ],
+  "min": 7,
+  "meta": "7 min · Claude"
  }
 ];

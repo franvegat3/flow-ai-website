@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo hacer videos animados con Claude Code — Guías Flow AI</title>
+  <meta name="description" content="Workflow completo para crear videos animados con Claude Code, HyperFrames, yt-dlp y earshot: estructura de carpetas, estilos de animación y los 3 prompts completos. Guía de Francisco Vega, Flow AI." />
+
+  <link rel="canonical" href="https://flowaigroup.com/guias/videos-animados-con-claude-code/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Cómo hacer videos animados con Claude Code" />
+  <meta property="og:description" content="Carpetas, herramientas abiertas, 3 estilos de animación y los 3 prompts exactos para pasar de un guion o voz a un video animado terminado." />
+  <meta property="og:url" content="https://flowaigroup.com/guias/videos-animados-con-claude-code/" />
+  <meta property="og:image" content="https://flowaigroup.com/assets/og-guias.png" />
+  <meta property="og:locale" content="es_MX" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../guias.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0e1a'/%3E%3Cpath d='M30 28h42M30 50h30M30 72h20' stroke='%2360a5fa' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="26" height="26"><path d="M28 26h44M28 50h30M28 74h18" stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
+        </span>
+        <span class="brand-text">Flow<span class="brand-ai">AI</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/reto/">Reto 30 días</a>
+        <a href="/guias/">Guías gratis</a>
+        <a href="/#soluciones">Soluciones</a>
+        <a href="/reto/" class="btn btn-sm btn-primary">Entrar al reto</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">☰</button>
+    </div>
+  </header>
+
+  <!-- CABECERA DE LA GUÍA -->
+  <section class="guide-head">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="crumb"><a href="/guias/">Guías gratuitas</a> <span aria-hidden="true">/</span> Contenido</p>
+      <div class="guide-tags"><span class="tag">Claude Code</span><span class="tag">Video e imagen</span><span class="tag">Contenido</span><span class="tag">Creativo</span></div>
+      <h1>Cómo hacer videos animados con Claude Code</h1>
+      <p class="lead">No necesitas After Effects para sacar motion graphics limpios. Arma tu carpeta Animador de IA, fija tu estilo con referencias y aprueba el storyboard antes de renderizar.</p>
+      <p class="byline">Por Francisco Vega · Flow AI · Lectura de 8 minutos</p>
+    </div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <main class="container">
+    <article class="prose">
+
+<p>Hacer videos animados con texto en movimiento, diagramas limpios y buen ritmo solía pedir After Effects y varias horas por minuto terminado. Hoy puedes montar ese flujo completo dentro de Claude Code en tu computadora, pero casi nadie muestra el orden real: qué carpetas crear, qué herramientas instalar y qué prompts pegar en cada fase.</p>
+
+      <p>Aquí tienes el sistema completo paso a paso: la estructura de carpetas, las herramientas gratuitas que le dan manos y oídos a Claude, tres estilos de animación listos para usar y los tres prompts exactos para pasar de un guion o una nota de voz a un video animado terminado.</p>
+
+      <h2>Paso 1: prepara Claude Code y tu estructura de carpetas</h2>
+
+      <p>Necesitas Claude Code en tu computadora, no el chat del navegador. Descarga la app de escritorio en <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> (o usa la CLI en terminal). El navegador no puede leer tu disco, correr renderizados ni guardar archivos MP4.</p>
+
+      <p>Crea una carpeta llamada <code>Animador de IA</code> en tu computadora y adentro arma tres subcarpetas exactas:</p>
+
+      <ul>
+        <li><code>Guiones</code>: donde dejas tu texto en Markdown o tu grabación de voz en MP3 o WAV.</li>
+        <li><code>Referencias</code>: donde guardas los links o archivos de estilos de animación que quieres que Claude estudie.</li>
+        <li><code>Terminados</code>: donde Claude exportará cada storyboard y cada MP4 final.</li>
+      </ul>
+
+      <p>Abre una conversación nueva en Claude Code y selecciona la carpeta <code>Animador de IA</code>. Desde ese momento Claude ya puede leer tus archivos y ejecutar comandos ahí adentro.</p>
+
+      <h2>Paso 2: instala las herramientas de animación</h2>
+
+      <p>Claude por sí solo escribe texto y código, pero no renderiza video ni escucha audio. Estas cuatro herramientas abiertas le dan el estudio completo:</p>
+
+      <ul>
+        <li><strong>HyperFrames</strong> (<a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">github.com/heygen-com/hyperframes</a>): motor abierto que convierte HTML, CSS y animaciones en videos MP4 cuadro por cuadro. Se agrega como skill con <code>npx skills add heygen-com/hyperframes</code>.</li>
+        <li><strong>yt-dlp</strong> (<a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">github.com/yt-dlp/yt-dlp</a>): baja videos de referencia para que Claude extraiga fotogramas y estudie ritmo, tipografía y cortes.</li>
+        <li><strong>FFmpeg</strong> (<a href="https://ffmpeg.org/" target="_blank" rel="noopener">ffmpeg.org</a>): mezcla voz, música, efectos y genera el archivo final.</li>
+        <li><strong>earshot</strong> (<a href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener">github.com/Leonxlnx/earshot</a>) y <strong>Openverse</strong> (<a href="https://openverse.org/" target="_blank" rel="noopener">openverse.org</a>): efectos de sonido y música libre de regalías para que la animación no salga muda.</li>
+      </ul>
+
+      <h3>Prompt 1: instalar todo en tu carpeta</h3>
+
+      <pre><code>Vas a trabajar dentro de esta carpeta "Animador de IA" como mi estudio de motion graphics y video animado.
+
+Verifica e instala las herramientas necesarias en mi computadora:
+1. Confirma si tengo Node.js, Python 3 y FFmpeg instalados. Si falta alguno, dime cómo instalarlo o instálalo.
+2. Instala la skill de HyperFrames desde https://github.com/heygen-com/hyperframes usando: npx skills add heygen-com/hyperframes
+3. Instala yt-dlp (https://github.com/yt-dlp/yt-dlp) para poder descargar y analizar videos de referencia.
+4. Instala earshot (https://github.com/Leonxlnx/earshot) para generar y evaluar efectos de sonido en local.
+5. Verifica que las subcarpetas Guiones, Referencias y Terminados existan. Si faltan, créalas.
+
+Al terminar, muéstrame una lista con el estado de cada herramienta y confirma que puedes renderizar una prueba de 3 segundos en HyperFrames.</code></pre>
+
+      <h2>Paso 3: define tu estilo de animación</h2>
+
+      <p>Si le pides a Claude "haz un video animado bonito", te entrega diapositivas genéricas. Antes de animar un solo guion, dale referencias concretas o guarda una guía de estilo en <code>Referencias/estilo.md</code>. Aquí tienes tres estilos probados que puedes copiar directo a ese archivo:</p>
+
+      <div class="plugin-card">
+        <h3>1. Editorial Tech Oscuro</h3>
+        <p>Fondo carbón (#0D0F12), tipografía sans-serif geométrica en blanco roto (#F5F5F7), un solo acento de color (#3B82F6 o #10B981). Tarjetas con bordes finos de 1px, entradas suaves de 220 ms con desaceleración, cero rebotes exagerados. Ideal para explicar software, IA y datos.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> fundadores, consultores de tecnología y contenido B2B.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>2. Explicador Limpio de Papel</h3>
+        <p>Fondo crema (#FAF8F5), tinta negra (#141414), subrayados en amarillo o terracota. Diagramas de cajas conectadas por flechas que se dibujan mientras entra cada frase. Ritmo calmado, un concepto por pantalla, máximo seis palabras por bloque visual.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> educación, finanzas personales, procesos paso a paso y frameworks.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>3. UI Real en Movimiento</h3>
+        <p>Simula ventanas, cursores, notificaciones, métricas que suben y barras de búsqueda reales. Cambios de escena cada 2.5 a 3.5 segundos acompañados de microsonidos de clic y whoosh sutiles. Mucha claridad en vertical 9:16 para Reels y TikTok.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> lanzamientos de producto, demos de automatizaciones y casos de uso.</p>
+      </div>
+
+      <h3>Prompt 2: analizar referencias y crear tu manual de estilo</h3>
+
+      <pre><code>Revisa los links o videos que dejé en la carpeta Referencias:
+[pega aquí 2 o 3 links de videos animados que te gusten]
+
+Usa yt-dlp y FFmpeg para extraer fotogramas clave cada segundo y analiza:
+1. Paleta de colores exacta (fondo, texto principal, acentos).
+2. Estilo de tipografía, tamaños relativos y cuántas palabras caben por escena.
+3. Ritmo de cambios de escena (cada cuántos segundos cambia lo que se ve).
+4. Tipo de transiciones y movimiento (slides, escalas, trazos, cortes secos).
+5. Qué hace que se vea profesional y qué errores evita.
+
+Con ese análisis, crea un archivo Referencias/mi-estilo.md con reglas concretas que vas a respetar en todos mis videos futuros. Muéstrame un resumen antes de animar nada.</code></pre>
+
+      <div class="cta-curso">
+        <p><strong>El día 26 del reto cubre video e imagen con IA paso a paso:</strong> qué herramienta conviene para cada formato y cómo armar un flujo que saque piezas publicables sin depender de un editor externo. <a href="/reto/">Ver el reto →</a></p>
+      </div>
+
+      <h2>Paso 4: produce el video desde tu guion o tu voz</h2>
+
+      <p>Deja tu guion en texto (o tu nota de voz grabada) dentro de la carpeta <code>Guiones</code>. Si grabas tu propia voz, el resultado suena mucho más natural que una voz sintética; si solo dejas texto, puedes conectar el servicio de voz que ya uses o pedirle a Claude que prepare la pista de tiempos antes de grabar.</p>
+
+      <h3>Prompt 3: storyboard primero y render final después</h3>
+
+      <pre><code>Lee el archivo [nombre-del-archivo] que está en la carpeta Guiones y sigue al pie de la letra las reglas de Referencias/mi-estilo.md.
+
+Antes de renderizar el video, haz esto en orden:
+1. Si es un audio, transcríbelo con marcas de tiempo palabra por palabra. Si es texto, calcula una duración natural de lectura (140 a 150 palabras por minuto).
+2. Propón un storyboard completo en tabla: número de escena, segundo de inicio y fin, frase exacta que se escucha, qué aparece en pantalla, animación y efecto de sonido sugerido.
+3. Espera mi aprobación del storyboard.
+
+Cuando yo apruebe el storyboard:
+4. Construye la animación en HyperFrames en formato vertical 1080x1920 a 30 fps.
+5. Agrega los efectos de sonido sutiles con earshot y nivela la música de fondo para que nunca tape la voz.
+6. Exporta el MP4 final en la carpeta Terminados y dime qué escenas conviene revisar primero.</code></pre>
+
+      <h2>Cómo se ve en una operación real</h2>
+
+      <p>Un equipo de producto que lanza una función nueva cada dos semanas antes dependía de contratar a un motion designer por cada video explicativo de 45 segundos. Con la carpeta <code>Animador de IA</code> y su archivo <code>mi-estilo.md</code> ya fijado con los colores de la marca, el dueño del producto graba un audio de 40 segundos explicando el cambio, corre el Prompt 3, ajusta dos escenas del storyboard y en media hora tiene el MP4 vertical y el horizontal listos para redes y correo.</p>
+
+      <h2>El error que comete todo el mundo</h2>
+
+      <p>Pedir el video final en el primer mensaje sin pasar por el storyboard. Renderizar toma tiempo y cambiar toda una composición desde cero desgasta. Revisar una tabla de escenas toma dos minutos y evita el 80% de las correcciones. Si además quieres afinar el audio de tus piezas, pasa por la guía de <a href="/guias/3-herramientas-gratis-de-sonido-para-claude-code/">3 herramientas gratis de sonido para Claude Code</a>.</p>
+
+      <!-- CTA al reto: va justo donde se acaba de leer la guía,
+           que es el único momento en que alguien ya vio de qué
+           tamaño es lo que sé y todavía tiene el tema en la cabeza. -->
+      <aside class="cta-reto">
+        <p class="cta-reto-ojo">Reto 30 Días de IA</p>
+        <h3>Esta guía te enseña uno. El reto te hace construir treinta.</h3>
+        <p class="cta-reto-sub">Un sistema por día durante un mes, con la demostración en pantalla y el archivo listo para conectarlo a lo tuyo. Dentro de Flow AI Academy, en español, desde $<span data-precio>49</span> USD <span data-periodo>al mes</span>.</p>
+        <div class="cta-reto-fila">
+          <a href="/reto/" class="btn btn-primary">Ver el reto</a>
+          <span class="cta-reto-nota">Empiezas con la prueba gratis. Cancelas con un clic.</span>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <h4>Combínala con estas</h4>
+        <div class="stack-links">
+          <a href="/guias/codigos-para-editar-tus-fotos-con-chatgpt/" class="stack-link">
+            <span>10 códigos de una palabra para editar tus fotos con ChatGPT →</span>
+            <small>Pro Shot, Blueprint, Exploded View, Color Enhance y 6 más. Subes tu foto, escribes una palabra y listo. Con 10 extra y cuándo cada uno falla.</small>
+          </a>
+          <a href="/guias/tu-foto-profesional-sin-que-se-vea-falsa/" class="stack-link">
+            <span>Tu foto profesional con IA, sin que se vea falsa →</span>
+            <small>El método de dos pasos: le sacas la receta en JSON a una foto profesional y se la aplicas a una foto tuya, respetando tu cara. Con los dos prompts completos.</small>
+          </a>
+          <a href="/guias/" class="stack-link">
+            <span>Ver todas las guías →</span>
+            <small>La biblioteca completa de Flow AI, filtrable por herramienta y por tema.</small>
+          </a>
+          <a href="/#contacto" class="stack-link">
+            <span>Que lo implementemos contigo →</span>
+            <small>Si quieres esto dentro de tu operación y no solo en tu cuenta personal.</small>
+          </a>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- CAPTURA -->
+    <section class="optin">
+      <h2>Una guía nueva cada semana</h2>
+      <p>Sistemas de IA que ya están corriendo en operaciones reales, explicados paso a paso. Sin relleno y sin teoría.</p>
+      <form class="optin-form" data-fuente="guia" novalidate>
+        <input type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required aria-label="Tu correo" />
+        <button type="submit" class="btn btn-primary">Recibir las guías</button>
+      </form>
+      <p class="optin-msg" role="status" aria-live="polite"></p>
+      <p class="optin-note">Se cancela con un clic. Tu correo no se comparte con nadie.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Flow<span class="brand-ai">AI</span></span>
+      <span>© <span id="year"></span> Flow AI · Francisco Vega · <a class="footer-priv" href="/privacidad/">Privacidad</a></span>
+      <span class="footer-tag">Convertimos empresas en AI-native.</span>
+    </div>
+  </footer>
+
+  <script src="../../flowai-config.js"></script>
+  <script src="../../atribucion.js"></script>
+  <script src="../../datos.js"></script>
+  <script src="../../tracking.js"></script>
+  <script src="../../flowai.js"></script>
+  <script src="../guias.js"></script>
+  <script src="../../reto-popup.js"></script>
+  <script src="../../optin.js"></script>
+</body>
+</html>

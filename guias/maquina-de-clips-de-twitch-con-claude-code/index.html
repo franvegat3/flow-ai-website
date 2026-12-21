@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu máquina de clips de Twitch con Claude Code — Guías Flow AI</title>
+  <meta name="description" content="Cómo armar una máquina local de clips de Twitch con Claude Code, TwitchDownloaderCLI, FFmpeg y Whisper detectando picos del chat cada 10 segundos. Prompt listo para copiar. Guía de Francisco Vega, Flow AI." />
+
+  <link rel="canonical" href="https://flowaigroup.com/guias/maquina-de-clips-de-twitch-con-claude-code/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Tu máquina de clips de Twitch con Claude Code" />
+  <meta property="og:description" content="Saca clips verticales con subtítulos detectando picos del chat con TwitchDownloader y Whisper. Gratis en tu compu y con el prompt listo." />
+  <meta property="og:url" content="https://flowaigroup.com/guias/maquina-de-clips-de-twitch-con-claude-code/" />
+  <meta property="og:image" content="https://flowaigroup.com/assets/og-guias.png" />
+  <meta property="og:locale" content="es_MX" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../guias.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0e1a'/%3E%3Cpath d='M30 28h42M30 50h30M30 72h20' stroke='%2360a5fa' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="26" height="26"><path d="M28 26h44M28 50h30M28 74h18" stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
+        </span>
+        <span class="brand-text">Flow<span class="brand-ai">AI</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/reto/">Reto 30 días</a>
+        <a href="/guias/">Guías gratis</a>
+        <a href="/#soluciones">Soluciones</a>
+        <a href="/reto/" class="btn btn-sm btn-primary">Entrar al reto</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">☰</button>
+    </div>
+  </header>
+
+  <!-- CABECERA DE LA GUÍA -->
+  <section class="guide-head">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="crumb"><a href="/guias/">Guías gratuitas</a> <span aria-hidden="true">/</span> Contenido</p>
+      <div class="guide-tags"><span class="tag">Claude Code</span><span class="tag">Video e imagen</span><span class="tag">Contenido</span><span class="tag">Automatización</span></div>
+      <h1>Tu máquina de clips de Twitch con Claude Code</h1>
+      <p class="lead">El chat de un directo ya marca los mejores momentos por ti. Conecta TwitchDownloader y Whisper a Claude Code y saca una carpeta de clips verticales sin ver horas de video.</p>
+      <p class="byline">Por Francisco Vega · Flow AI · Lectura de 8 minutos</p>
+    </div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <main class="container">
+    <article class="prose">
+
+<p>Cuando sale un juego masivo como GTA 6 o un evento en vivo largo, hay transmisiones de seis u ocho horas en Twitch. Verlas completas para encontrar tres momentos que valgan la pena es un trabajo que no escala. La buena noticia es que el público ya hizo la curaduría por ti.</p>
+
+      <p>El truco está en el chat. Cuando pasa algo inesperado en pantalla, el chat explota con cientos de mensajes en diez segundos. Ese pico de actividad marca el clip exacto. Si miles de personas reaccionaron al mismo tiempo en el directo, ese mismo fragmento tiene muchas más probabilidades de retener atención en TikTok, Reels o Shorts.</p>
+
+      <p>En esta guía te dejo la arquitectura y el prompt completo para que Claude Code arme tu máquina local de clips en tu computadora. Usa herramientas gratuitas y de código abierto, no paga suscripciones mensuales y saca una carpeta de clips verticales con subtítulos listos para revisar y publicar.</p>
+
+      <h2>Qué necesitas instalado antes de correr el prompt</h2>
+
+      <p>Todo corre en local en tu Mac o Windows. No subes videos gigantes a plataformas externas ni pagas créditos por minuto procesado. Las piezas son cuatro:</p>
+
+      <ul>
+        <li><strong>Claude Code</strong> en tu computadora, disponible desde la app de escritorio o la terminal (<a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>). Necesitas plan Pro, Max o créditos de API.</li>
+        <li><strong>TwitchDownloaderCLI</strong>, la herramienta de línea de comandos del proyecto abierto <a href="https://github.com/lay295/TwitchDownloader" target="_blank" rel="noopener">lay295/TwitchDownloader</a>. Descarga el VOD y el historial completo del chat en formato JSON.</li>
+        <li><strong>FFmpeg</strong> (<a href="https://ffmpeg.org/" target="_blank" rel="noopener">ffmpeg.org</a>), para cortar los segmentos de video, reencuadrar a formato vertical 9:16 y quemar los subtítulos.</li>
+        <li><strong>Whisper</strong> (<a href="https://github.com/openai/whisper" target="_blank" rel="noopener">openai/whisper</a> o su versión más rápida <code>faster-whisper</code>), para transcribir el audio de cada clip y generar los tiempos exactos de subtítulo.</li>
+      </ul>
+
+      <div class="callout-box">
+        <p><strong>El detalle que hace que el clip funcione:</strong> el chat siempre reacciona después de que ocurre la jugada. Si cortas justo en el pico de mensajes, llegas tarde y el espectador no entiende qué pasó. Por eso el script debe arrancar cada clip 20 segundos antes del pico y extenderlo unos 25 a 40 segundos hacia adelante.</p>
+      </div>
+
+      <h2>Cómo funciona el sistema paso a paso</h2>
+
+      <ol>
+        <li><strong>Descarga solo el chat primero.</strong> Bajar un directo completo de ocho horas tarda mucho y ocupa decenas de gigabytes. Es mucho más eficiente bajar primero el JSON del chat con <code>TwitchDownloaderCLI</code>, analizarlo en segundos y descargar únicamente los rangos de video donde hubo picos.</li>
+        <li><strong>Mide densidad cada 10 segundos.</strong> El script agrupa los mensajes del chat en ventanas de 10 segundos, calcula el promedio y la desviación del directo, y marca los momentos que superan el umbral (por ejemplo, tres veces el promedio normal).</li>
+        <li><strong>Agrupa picos cercanos.</strong> Si el chat explotó durante 30 segundos seguidos, no quieres tres clips repetidos de la misma escena. El script fusiona ventanas contiguas y guarda el punto máximo de cada evento.</li>
+        <li><strong>Corta 20 segundos antes y pasa a 9:16.</strong> Con el rango definido, descarga o recorta el segmento con FFmpeg, aplica un recorte vertical 1080x1920 (o pantalla dividida si hay cámara del streamer) y normaliza el audio.</li>
+        <li><strong>Sube los subtítulos con Whisper.</strong> Transcribe el clip, genera un archivo <code>.srt</code> o <code>.ass</code> con líneas cortas de dos o tres palabras y lo quema sobre el video final en tu carpeta de salida.</li>
+      </ol>
+
+      <h2>El prompt listo para copiar en Claude Code</h2>
+
+      <p>Crea una carpeta vacía llamada <code>maquina-clips</code>, ábrela en Claude Code y pega este prompt completo. Claude revisará qué dependencias faltan en tu equipo, escribirá los scripts y te dejará un solo comando para procesar cualquier link de Twitch.</p>
+
+      <pre><code>Quiero que construyas en esta carpeta una máquina local para sacar clips virales de directos de Twitch a partir de los picos del chat.
+
+Requisitos técnicos:
+1. Verifica si tengo instalados Python 3, FFmpeg, TwitchDownloaderCLI y Whisper (o faster-whisper). Si falta alguno, dime exactamente cómo instalarlo o instálalo si el sistema lo permite.
+2. Crea un script principal en Python (clips.py) que reciba la URL o ID de un VOD de Twitch y estos parámetros opcionales:
+   - --top N (cantidad máxima de clips a generar, por defecto 10)
+   - --ventana 10 (tamaño de ventana en segundos para contar mensajes del chat)
+   - --antes 20 (segundos antes del pico donde debe arrancar el clip)
+   - --duracion 45 (duración objetivo en segundos de cada clip)
+   - --idioma es (idioma para Whisper)
+3. Flujo del script:
+   a) Descarga primero únicamente el chat del VOD en formato JSON usando TwitchDownloaderCLI.
+   b) Cuenta cuántos mensajes llegan en cada ventana de 10 segundos y detecta los picos más altos. Fusiona picos que estén a menos de 60 segundos entre sí para no duplicar la misma escena.
+   c) Imprime en consola una tabla con el top de momentos detectados (minuto exacto, mensajes en la ventana y enlace temporal) y guarda un reporte clips_reporte.json.
+   d) Descarga únicamente los segmentos de video necesarios (empezando 20 segundos antes del pico) usando TwitchDownloaderCLI o yt-dlp + FFmpeg.
+   e) Convierte cada segmento a formato vertical 1080x1920 (9:16) centrado, con audio normalizado.
+   f) Transcribe cada clip con Whisper y quema subtítulos legibles en el tercio inferior-medio, máximo 3 palabras por bloque, tipografía sans-serif blanca con borde negro.
+   g) Guarda todos los MP4 terminados dentro de una subcarpeta /clips_listos nombrados con el minuto y la intensidad del pico.
+4. Al terminar, dame el comando exacto de una sola línea para correrlo con cualquier directo y haz una prueba corta de verificación con el script para asegurar que no hay errores de sintaxis.</code></pre>
+
+      <div class="cta-curso">
+        <p><strong>El día 15 del reto es tu sistema de contenido con IA:</strong> pasas de hacer clips sueltos a tener un flujo repetible de idea, guion, producción y publicación. <a href="/reto/">Ver el reto →</a></p>
+      </div>
+
+      <h2>Cómo se usa en una operación real</h2>
+
+      <p>Una agencia que maneja canales de gaming o marcas que patrocinan streamers suele tener a un editor revisando transmisiones largas para armar diez piezas semanales. Con este flujo, el script corre en diez minutos después del directo y deja una carpeta con los quince momentos donde la audiencia reaccionó más fuerte. El editor ya no pierde tres horas buscando qué cortar: solo abre los quince archivos, descarta los que no tienen contexto, pule el gancho de los mejores cinco y programa la semana completa.</p>
+
+      <h2>El error que comete todo el mundo</h2>
+
+      <p>Publicar clips ajenos sin permiso ni transformación. Que el script baje el video en tu computadora no te da derechos sobre el material de otro creador ni sobre la música con copyright que suene en el directo. Si armas un canal de clips, pide autorización al streamer, trabaja como su editor oficial o usa el sistema sobre tus propias transmisiones, podcasts y webinars grabados.</p>
+
+      <p>Si quieres mejorar el acabado de esos clips con mejores efectos y ritmo, revisa la guía de <a href="/guias/5-conectores-para-editar-videos-con-claude-code/">los 5 conectores para editar videos con Claude Code</a> y la de <a href="/guias/3-herramientas-gratis-de-sonido-para-claude-code/">las 3 herramientas gratis de sonido</a>.</p>
+
+      <!-- CTA al reto: va justo donde se acaba de leer la guía,
+           que es el único momento en que alguien ya vio de qué
+           tamaño es lo que sé y todavía tiene el tema en la cabeza. -->
+      <aside class="cta-reto">
+        <p class="cta-reto-ojo">Reto 30 Días de IA</p>
+        <h3>Esta guía te enseña uno. El reto te hace construir treinta.</h3>
+        <p class="cta-reto-sub">Un sistema por día durante un mes, con la demostración en pantalla y el archivo listo para conectarlo a lo tuyo. Dentro de Flow AI Academy, en español, desde $<span data-precio>49</span> USD <span data-periodo>al mes</span>.</p>
+        <div class="cta-reto-fila">
+          <a href="/reto/" class="btn btn-primary">Ver el reto</a>
+          <span class="cta-reto-nota">Empiezas con la prueba gratis. Cancelas con un clic.</span>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <h4>Combínala con estas</h4>
+        <div class="stack-links">
+          <a href="/guias/que-no-se-note-que-lo-escribio-la-ia/" class="stack-link">
+            <span>Que no se note que lo escribió la IA →</span>
+            <small>Wikipedia tiene una página con las señales de un texto escrito por IA. Dos prompts la convierten en reglas permanentes para Claude o ChatGPT.</small>
+          </a>
+          <a href="/guias/skill-que-ve-youtube-por-ti/" class="stack-link">
+            <span>La skill que ve YouTube por ti →</span>
+            <small>Una skill que se ve el video completo —lo visual y el audio— para que puedas hacerle ingeniería inversa a un creador viral y sacar el paso a paso de cualquier video.</small>
+          </a>
+          <a href="/guias/" class="stack-link">
+            <span>Ver todas las guías →</span>
+            <small>La biblioteca completa de Flow AI, filtrable por herramienta y por tema.</small>
+          </a>
+          <a href="/#contacto" class="stack-link">
+            <span>Que lo implementemos contigo →</span>
+            <small>Si quieres esto dentro de tu operación y no solo en tu cuenta personal.</small>
+          </a>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- CAPTURA -->
+    <section class="optin">
+      <h2>Una guía nueva cada semana</h2>
+      <p>Sistemas de IA que ya están corriendo en operaciones reales, explicados paso a paso. Sin relleno y sin teoría.</p>
+      <form class="optin-form" data-fuente="guia" novalidate>
+        <input type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required aria-label="Tu correo" />
+        <button type="submit" class="btn btn-primary">Recibir las guías</button>
+      </form>
+      <p class="optin-msg" role="status" aria-live="polite"></p>
+      <p class="optin-note">Se cancela con un clic. Tu correo no se comparte con nadie.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Flow<span class="brand-ai">AI</span></span>
+      <span>© <span id="year"></span> Flow AI · Francisco Vega · <a class="footer-priv" href="/privacidad/">Privacidad</a></span>
+      <span class="footer-tag">Convertimos empresas en AI-native.</span>
+    </div>
+  </footer>
+
+  <script src="../../flowai-config.js"></script>
+  <script src="../../atribucion.js"></script>
+  <script src="../../datos.js"></script>
+  <script src="../../tracking.js"></script>
+  <script src="../../flowai.js"></script>
+  <script src="../guias.js"></script>
+  <script src="../../reto-popup.js"></script>
+  <script src="../../optin.js"></script>
+</body>
+</html>

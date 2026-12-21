@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo armar un segundo cerebro independiente de cualquier IA — Guías Flow AI</title>
+  <meta name="description" content="Guía paso a paso para armar un segundo cerebro en archivos Markdown separado de cualquier modelo de IA, con AGENTS.md, CLAUDE.md y GEMINI.md. Guía de Francisco Vega, Flow AI." />
+
+  <link rel="canonical" href="https://flowaigroup.com/guias/segundo-cerebro-independiente-para-cualquier-ia/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Cómo armar un segundo cerebro independiente de cualquier IA" />
+  <meta property="og:description" content="Deja de perder tu contexto cuando cambia el modelo ganador. Estructura de carpetas en Markdown, AGENTS.md y prompts para usarlo con Claude o Gemini." />
+  <meta property="og:url" content="https://flowaigroup.com/guias/segundo-cerebro-independiente-para-cualquier-ia/" />
+  <meta property="og:image" content="https://flowaigroup.com/assets/og-guias.png" />
+  <meta property="og:locale" content="es_MX" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../guias.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0e1a'/%3E%3Cpath d='M30 28h42M30 50h30M30 72h20' stroke='%2360a5fa' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="26" height="26"><path d="M28 26h44M28 50h30M28 74h18" stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
+        </span>
+        <span class="brand-text">Flow<span class="brand-ai">AI</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/reto/">Reto 30 días</a>
+        <a href="/guias/">Guías gratis</a>
+        <a href="/#soluciones">Soluciones</a>
+        <a href="/reto/" class="btn btn-sm btn-primary">Entrar al reto</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">☰</button>
+    </div>
+  </header>
+
+  <!-- CABECERA DE LA GUÍA -->
+  <section class="guide-head">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="crumb"><a href="/guias/">Guías gratuitas</a> <span aria-hidden="true">/</span> Productividad</p>
+      <div class="guide-tags"><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">Multi-herramienta</span><span class="tag">Productividad</span><span class="tag">Negocio</span></div>
+      <h1>Cómo armar un segundo cerebro independiente de cualquier IA</h1>
+      <p class="lead">Hoy va ganando un modelo y en tres meses ganará otro. Guarda todo tu contexto en una carpeta de archivos planos y conéctala al modelo que te convenga cada día.</p>
+      <p class="byline">Por Francisco Vega · Flow AI · Lectura de 7 minutos</p>
+    </div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <main class="container">
+    <article class="prose">
+
+<p>En la carrera de los modelos de IA, el primer lugar cambia cada pocos meses. En noviembre de 2026 Google rebasó a Claude en gasto dentro de OpenRouter gracias al lanzamiento de Gemini 4 Neon, compitiendo fuerte en inteligencia, velocidad y costo frente a Opus 5.5. Mañana volverá a cambiar el líder, y seis meses después saldrá otro modelo todavía mejor.</p>
+
+      <p>Si tu negocio, tus procesos y tu contexto viven atrapados dentro del historial de chats de una sola aplicación, cada vez que sale un modelo mejor pierdes todo lo que ya le habías enseñado. La salida no es casarte con un proveedor ni mudarte cada mes: es construir un <strong>segundo cerebro independiente</strong> en una carpeta local de archivos de texto plano que cualquier modelo pueda leer hoy y dentro de dos años.</p>
+
+      <h2>La regla de oro: contexto tuyo, modelo intercambiable</h2>
+
+      <p>Un segundo cerebro que sobrevive a los cambios de modelo cumple tres condiciones simples:</p>
+
+      <ul>
+        <li><strong>Vive en archivos Markdown (<code>.md</code>) en tu computadora.</strong> Texto plano puro. No depende de formatos cerrados, bases de datos propietarias ni de que una app siga existiendo.</li>
+        <li><strong>Está organizado por carpetas claras de tu operación.</strong> Quién eres, cómo hablas, tus clientes, tus proyectos activos y tus procesos repetibles.</li>
+        <li><strong>Tiene un archivo mapa en la raíz.</strong> Un índice corto que le explica a cualquier modelo —Claude Code, Gemini CLI, Codex o el que salga mañana— qué hay en cada carpeta y qué reglas debe seguir al trabajar contigo.</li>
+      </ul>
+
+      <h2>Paso 1: arma la estructura base de tu carpeta</h2>
+
+      <p>Crea una carpeta llamada <code>mi-cerebro</code> (puedes abrirla con <a href="https://obsidian.md/" target="_blank" rel="noopener">Obsidian</a> si te gusta ver tus notas bonitas, o con cualquier editor de texto). Adentro crea exactamente estas cinco subcarpetas y un archivo índice:</p>
+
+      <pre><code>mi-cerebro/
+├── AGENTS.md           # Mapa maestro para cualquier modelo (y enlace a CLAUDE.md / GEMINI.md)
+├── 01-identidad/
+│   ├── sobre-mi.md     # Quién eres, qué haces, decisiones y estilo de trabajo
+│   └── voz.md          # Cómo escribes, qué palabras usas y cuáles evitas
+├── 02-negocio/
+│   ├── oferta.md       # Productos, servicios, precios y cliente ideal
+│   └── procesos.md     # Cómo operas ventas, entregas y soporte
+├── 03-clientes/
+│   └── plantilla-cliente.md
+├── 04-proyectos/
+│   └── activos.md      # Lista viva de lo que está corriendo esta semana
+└── 05-aprendizajes/
+    └── decisiones.md   # Qué funcionó, qué falló y por qué</code></pre>
+
+      <div class="callout-box">
+        <p><strong>El truco para usar dos modelos sobre la misma carpeta:</strong> mantén tus instrucciones principales en un solo archivo (<code>AGENTS.md</code>) y haz que <code>CLAUDE.md</code> y <code>GEMINI.md</code> apunten a ese mismo archivo (o usa un enlace simbólico). Así actualizas tus reglas una sola vez y tanto Claude como Gemini leen exactamente el mismo contexto.</p>
+      </div>
+
+      <h2>Paso 2: llena lo mínimo viable en 30 minutos</h2>
+
+      <p>No intentes documentar toda tu vida el primer día. Solo cuatro archivos generan el 80% del valor desde la primera semana:</p>
+
+      <ol>
+        <li><strong><code>01-identidad/sobre-mi.md</code>:</strong> tu rol, tu empresa, tus metas de los próximos 90 días y cómo te gusta recibir respuestas (cortas, directas, con opciones). Si quieres una plantilla profunda, revisa <a href="/guias/archivo-sobre-mi/">la guía del archivo "sobre mí"</a>.</li>
+        <li><strong><code>01-identidad/voz.md</code>:</strong> pega tres mensajes reales que tú hayas escrito (un correo, un mensaje de WhatsApp y una publicación) y anota cinco frases que nunca dirías.</li>
+        <li><strong><code>02-negocio/oferta.md</code>:</strong> qué vendes, cuánto cuesta, qué problema resuelve y cuáles son las tres objeciones más comunes de tus clientes.</li>
+        <li><strong><code>04-proyectos/activos.md</code>:</strong> tus cinco prioridades reales de esta semana, con estatus y siguiente paso.</li>
+      </ol>
+
+      <h2>Paso 3: crea el cerebro y llénalo con una entrevista</h2>
+
+      <p>En lugar de quedarte viendo una hoja en blanco, abre tu carpeta vacía en Claude Code o Gemini y pega este prompt para que el propio modelo arme las carpetas y te entreviste:</p>
+
+      <pre><code>Quiero construir mi segundo cerebro independiente de cualquier modelo de IA dentro de esta carpeta.
+
+Haz esto en dos fases:
+Fase 1 (estructura):
+- Crea las carpetas 01-identidad, 02-negocio, 03-clientes, 04-proyectos y 05-aprendizajes.
+- Crea el archivo maestro AGENTS.md explicando el mapa de la carpeta, y crea CLAUDE.md y GEMINI.md indicando que lean primero AGENTS.md antes de responder.
+
+Fase 2 (entrevista para llenarlo):
+- Hazme 12 preguntas, UNA A LA VEZ, para capturar: quién soy, cómo funciona mi negocio, cómo hablo y cuáles son mis 3 proyectos clave actuales.
+- Cuando termine de contestar, redacta los archivos sobre-mi.md, voz.md, oferta.md y activos.md en español claro y directo, sin relleno.
+- Muéstrame un resumen de lo que guardaste y dime qué faltó.</code></pre>
+
+      <h2>Paso 4: cómo mandar el mismo contexto al modelo que vaya ganando</h2>
+
+      <p>Una vez que tu carpeta vive en tu computadora, el flujo diario cambia por completo:</p>
+
+      <ul>
+        <li><strong>Para programar, revisar código o automatizar archivos:</strong> abres la carpeta con el agente que mejor rinda en código hoy (por ejemplo Claude Code) y ya conoce tus proyectos sin explicarle nada.</li>
+        <li><strong>Para tareas rápidas, análisis largo o investigación barata:</strong> apuntas a la misma carpeta desde Gemini (o vía <a href="https://openrouter.ai/" target="_blank" rel="noopener">OpenRouter</a> si usas herramientas multi-modelo) y obtiene el mismo contexto al instante.</li>
+        <li><strong>Para respaldarlo gratis:</strong> guarda tu carpeta en un repositorio privado de Git (sin contraseñas ni llaves) o en tu nube personal. Así nunca pierdes historial aunque cambies de computadora.</li>
+      </ul>
+
+      <div class="cta-curso">
+        <p><strong>En los primeros días del Reto 30 Días de IA armas tu segundo cerebro desde cero:</strong> con estructura, memoria viva y agentes que lo consultan todos los días. <a href="/reto/">Ver el reto →</a></p>
+      </div>
+
+      <h2>Cómo se ve en una operación real</h2>
+
+      <p>Un director comercial lleva sus veinte cuentas principales dentro de <code>03-clientes/</code>, un archivo Markdown por cliente con historial de juntas, precios acordados y objeciones. Antes de una llamada importante, le pide al modelo más rápido del momento que lea el archivo del cliente y <code>oferta.md</code> y le prepare tres argumentos de cierre en diez segundos. Si mañana cambia de suscripción o combina dos modelos, sus veinte expedientes siguen intactos en su disco.</p>
+
+      <h2>El error que comete todo el mundo</h2>
+
+      <p>Meter contraseñas, llaves de API o datos bancarios dentro de las notas del segundo cerebro, o acumular cientos de artículos guardados que nadie actualiza. Tu segundo cerebro no es un archivo muerto ni una bóveda de contraseñas: es un manual vivo de tu trabajo actual. Dedica diez minutos cada viernes a actualizar <code>activos.md</code> y archivar lo terminado. Si quieres comparar este enfoque con Proyectos de Claude y Obsidian, lee <a href="/guias/3-formas-de-segundo-cerebro/">3 formas de armar un segundo cerebro con IA</a>.</p>
+
+      <!-- CTA al reto: va justo donde se acaba de leer la guía,
+           que es el único momento en que alguien ya vio de qué
+           tamaño es lo que sé y todavía tiene el tema en la cabeza. -->
+      <aside class="cta-reto">
+        <p class="cta-reto-ojo">Reto 30 Días de IA</p>
+        <h3>Esta guía te enseña uno. El reto te hace construir treinta.</h3>
+        <p class="cta-reto-sub">Un sistema por día durante un mes, con la demostración en pantalla y el archivo listo para conectarlo a lo tuyo. Dentro de Flow AI Academy, en español, desde $<span data-precio>49</span> USD <span data-periodo>al mes</span>.</p>
+        <div class="cta-reto-fila">
+          <a href="/reto/" class="btn btn-primary">Ver el reto</a>
+          <span class="cta-reto-nota">Empiezas con la prueba gratis. Cancelas con un clic.</span>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <h4>Combínala con estas</h4>
+        <div class="stack-links">
+          <a href="/guias/lo-que-chatgpt-sabe-de-ti/" class="stack-link">
+            <span>Lo que ChatGPT sabe de ti, y cómo borrarlo →</span>
+            <small>Los dos prompts que te enseñan qué guardó y qué dedujo de ti, la ruta para borrarlo, y los ajustes equivalentes en Claude y Gemini.</small>
+          </a>
+          <a href="/guias/empresia/" class="stack-link">
+            <span>EmpresIA: cómo convertir tu empresa en nativa en IA →</span>
+            <small>Qué separa a una empresa que usa IA de una nativa en IA, las 3 capas que estamos construyendo en Revolution y el orden para empezar en la tuya.</small>
+          </a>
+          <a href="/guias/" class="stack-link">
+            <span>Ver todas las guías →</span>
+            <small>La biblioteca completa de Flow AI, filtrable por herramienta y por tema.</small>
+          </a>
+          <a href="/#contacto" class="stack-link">
+            <span>Que lo implementemos contigo →</span>
+            <small>Si quieres esto dentro de tu operación y no solo en tu cuenta personal.</small>
+          </a>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- CAPTURA -->
+    <section class="optin">
+      <h2>Una guía nueva cada semana</h2>
+      <p>Sistemas de IA que ya están corriendo en operaciones reales, explicados paso a paso. Sin relleno y sin teoría.</p>
+      <form class="optin-form" data-fuente="guia" novalidate>
+        <input type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required aria-label="Tu correo" />
+        <button type="submit" class="btn btn-primary">Recibir las guías</button>
+      </form>
+      <p class="optin-msg" role="status" aria-live="polite"></p>
+      <p class="optin-note">Se cancela con un clic. Tu correo no se comparte con nadie.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Flow<span class="brand-ai">AI</span></span>
+      <span>© <span id="year"></span> Flow AI · Francisco Vega · <a class="footer-priv" href="/privacidad/">Privacidad</a></span>
+      <span class="footer-tag">Convertimos empresas en AI-native.</span>
+    </div>
+  </footer>
+
+  <script src="../../flowai-config.js"></script>
+  <script src="../../atribucion.js"></script>
+  <script src="../../datos.js"></script>
+  <script src="../../tracking.js"></script>
+  <script src="../../flowai.js"></script>
+  <script src="../guias.js"></script>
+  <script src="../../reto-popup.js"></script>
+  <script src="../../optin.js"></script>
+</body>
+</html>

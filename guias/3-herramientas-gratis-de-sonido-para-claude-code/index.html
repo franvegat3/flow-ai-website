@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 herramientas gratis de sonido para Claude Code — Guías Flow AI</title>
+  <meta name="description" content="Cómo arreglar el audio de tus videos editados con Claude Code usando 3 herramientas gratuitas: Openverse, Real SFX y earshot, con links oficiales y prompt de instalación. Guía de Francisco Vega, Flow AI." />
+
+  <link rel="canonical" href="https://flowaigroup.com/guias/3-herramientas-gratis-de-sonido-para-claude-code/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="3 herramientas gratis de sonido para Claude Code" />
+  <meta property="og:description" content="Openverse, Real SFX y earshot: los links oficiales, en qué orden combinarlas y el prompt para que tus videos editados con IA suenen profesionales." />
+  <meta property="og:url" content="https://flowaigroup.com/guias/3-herramientas-gratis-de-sonido-para-claude-code/" />
+  <meta property="og:image" content="https://flowaigroup.com/assets/og-guias.png" />
+  <meta property="og:locale" content="es_MX" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../guias.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0e1a'/%3E%3Cpath d='M30 28h42M30 50h30M30 72h20' stroke='%2360a5fa' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="26" height="26"><path d="M28 26h44M28 50h30M28 74h18" stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
+        </span>
+        <span class="brand-text">Flow<span class="brand-ai">AI</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/reto/">Reto 30 días</a>
+        <a href="/guias/">Guías gratis</a>
+        <a href="/#soluciones">Soluciones</a>
+        <a href="/reto/" class="btn btn-sm btn-primary">Entrar al reto</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">☰</button>
+    </div>
+  </header>
+
+  <!-- CABECERA DE LA GUÍA -->
+  <section class="guide-head">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="crumb"><a href="/guias/">Guías gratuitas</a> <span aria-hidden="true">/</span> Contenido</p>
+      <div class="guide-tags"><span class="tag">Claude Code</span><span class="tag">Video e imagen</span><span class="tag">Contenido</span><span class="tag">Creativo</span></div>
+      <h1>3 herramientas gratis de sonido para Claude Code</h1>
+      <p class="lead">Claude edita bien la imagen, pero sin herramientas inventa el sonido. Combina un banco abierto de millones de audios, una skill de colocación exacta y oídos locales en CPU.</p>
+      <p class="byline">Por Francisco Vega · Flow AI · Lectura de 6 minutos</p>
+    </div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <main class="container">
+    <article class="prose">
+
+<p>Si ya editas videos con Claude Code habrás notado el mismo patrón: los cortes salen limpios, los subtítulos caen a tiempo y las gráficas se ven bien, pero el audio se siente vacío o artificial. La razón es simple: un modelo de texto no puede oír. Si le pides efectos de sonido sin darle herramientas reales, inventa tonos sintéticos o mete cualquier archivo sin medir el volumen.</p>
+
+      <p>Estas tres herramientas gratuitas arreglan ese problema de raíz. En conjunto le dan a Claude un banco abierto de millones de grabaciones, una skill que coloca sonidos reales en el cuadro exacto y un motor local que genera y escucha el audio para calificarlo antes de entregarte el video.</p>
+
+      <h2>Las 3 herramientas gratis de sonido y en qué orden van</h2>
+
+      <div class="plugin-card">
+        <h3>1. Openverse <code>api.openverse.org</code></h3>
+        <p>Es el buscador abierto de medios con licencia Creative Commons y dominio público mantenido por WordPress. Reúne millones de archivos de audio y efectos de sonido reales. Claude puede consultar su API pública (<a href="https://api.openverse.org/v1/audio/" target="_blank" rel="noopener">api.openverse.org/v1/audio/</a>) o buscar en <a href="https://openverse.org/" target="_blank" rel="noopener">openverse.org</a> sin necesidad de registrarte para búsquedas básicas.</p>
+        <p class="plugin-for"><strong>Por qué va primero:</strong> te da variedad real de grabaciones (ambientes, transiciones, golpes, texturas) que luego se combinan con tus librerías locales.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>2. Real SFX <code>Clipwing/skills</code></h3>
+        <p>Es una skill gratuita y abierta para Claude Code alojada en <a href="https://github.com/Clipwing/skills/tree/main/skills/real-sfx" target="_blank" rel="noopener">github.com/Clipwing/skills/tree/main/skills/real-sfx</a>. Su regla central es no usar sonidos sintetizados: lee tu composición (por ejemplo un proyecto de HyperFrames o una grabación de pantalla), detecta cada momento que pide acento sonoro —clics, escritura, entradas de texto, transiciones— y coloca grabaciones reales en el cuadro exacto, respetando tu voz y tu música.</p>
+        <p class="plugin-for"><strong>Lo honesto:</strong> el paquete base de interfaz que trae de fábrica tiene un catálogo chico (78 sonidos de UI), por eso conviene emparejarlo con Openverse o tu propia carpeta de librerías.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>3. earshot <code>Leonxlnx/earshot</code></h3>
+        <p>Proyecto de código abierto disponible en <a href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener">github.com/Leonxlnx/earshot</a>. Corre en el CPU de tu computadora como línea de comandos, paquete de Python, servidor MCP o plugin de Claude Code. Trae un catálogo de 922 diseños sonoros que renderiza desde código (incluidos whooshes, impactos y pasos), construye sonidos nuevos combinando grabaciones y además usa un modelo de escucha para evaluar cualquier archivo de audio y decirle a Claude en palabras y números si encaja o qué está fuera de lugar.</p>
+        <p class="plugin-for"><strong>Por qué cierra el círculo:</strong> le da oídos reales a Claude para auditar niveles (LUFS), picos y limpieza antes de exportar tu MP4.</p>
+      </div>
+
+      <div class="callout-box">
+        <p><strong>Revisa siempre la licencia antes de publicar:</strong> en Openverse conviven archivos de dominio público (CC0) con licencias que piden atribución (CC BY) o prohíben uso comercial (CC BY-NC). Pídele a Claude que filtre por <code>license=cc0</code> cuando hagas piezas comerciales o anuncios pagados.</p>
+      </div>
+
+      <h2>Prompt listo para instalar y conectar las 3 en Claude Code</h2>
+
+      <p>Abre la carpeta donde editas tus videos en Claude Code de escritorio y pega este prompt para dejar las tres herramientas configuradas y probadas:</p>
+
+      <pre><code>Quiero configurar estas 3 herramientas gratuitas de diseño sonoro en mi entorno local de Claude Code para mejorar el audio de mis videos:
+
+1. Openverse (https://api.openverse.org/v1/audio/):
+   - Crea un script corto en Python (buscar_sonido.py) que reciba una búsqueda en inglés y descargue resultados filtrados por licencia CC0 (dominio público) en una carpeta local /libreria_sfx, guardando en un archivo licencias.txt la URL y licencia de cada archivo descargado.
+2. Real SFX (https://github.com/Clipwing/skills/tree/main/skills/real-sfx):
+   - Instala la skill real-sfx en mi carpeta de skills de Claude Code y configúrala para que use /libreria_sfx como librería principal junto con los sonidos de interfaz.
+3. earshot (https://github.com/Leonxlnx/earshot):
+   - Instálalo siguiendo su README oficial en mi computadora y confirma si queda listo como CLI y/o servidor MCP para Claude Code.
+   - Haz una prueba generando un efecto corto ("subtle clean whoosh transition") y muéstrame su lectura de duración y nivel LUFS.
+
+Al terminar, entrégame una lista de verificación con los comandos de prueba y cómo invocar las 3 herramientas al editar mi siguiente video.</code></pre>
+
+      <div class="cta-curso">
+        <p><strong>El día 26 del reto cubre producción de video e imagen con IA de punta a punta:</strong> desde el guion hasta dejar un video publicable con buena imagen y buen audio. <a href="/reto/">Ver el reto →</a></p>
+      </div>
+
+      <h2>Cómo se ve en una operación real</h2>
+
+      <p>Un creador que saca demos de software en HyperFrames antes publicaba videos mudos con música genérica encima porque agregar efectos a mano en Premiere le tomaba una hora por reel. Con Openverse filtrando pistas CC0, Real SFX ubicando cada clic y transición en el cuadro exacto y earshot midiendo que la voz mande sobre los efectos, el diseño sonoro pasa a ser el último paso automático antes de exportar: cinco minutos de revisión en lugar de una hora de línea de tiempo.</p>
+
+      <h2>El error que comete todo el mundo</h2>
+
+      <p>Llenar el video de efectos fuertes para "que se note la edición". Un buen diseño sonoro casi no se nota de forma consciente: simplemente hace que el video se sienta profesional y fácil de ver. Mantén los efectos discretos, muy por debajo de tu voz, y úsalos solo cuando algo realmente cambia en pantalla. Si quieres ver el resto del estudio completo, revisa <a href="/guias/5-conectores-para-editar-videos-con-claude-code/">los 5 conectores para editar videos con Claude Code</a> y <a href="/guias/editar-videos-con-claude-code/">la guía para editar videos con Claude Code</a>.</p>
+
+      <!-- CTA al reto: va justo donde se acaba de leer la guía,
+           que es el único momento en que alguien ya vio de qué
+           tamaño es lo que sé y todavía tiene el tema en la cabeza. -->
+      <aside class="cta-reto">
+        <p class="cta-reto-ojo">Reto 30 Días de IA</p>
+        <h3>Esta guía te enseña uno. El reto te hace construir treinta.</h3>
+        <p class="cta-reto-sub">Un sistema por día durante un mes, con la demostración en pantalla y el archivo listo para conectarlo a lo tuyo. Dentro de Flow AI Academy, en español, desde $<span data-precio>49</span> USD <span data-periodo>al mes</span>.</p>
+        <div class="cta-reto-fila">
+          <a href="/reto/" class="btn btn-primary">Ver el reto</a>
+          <span class="cta-reto-nota">Empiezas con la prueba gratis. Cancelas con un clic.</span>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <h4>Combínala con estas</h4>
+        <div class="stack-links">
+          <a href="/guias/codigos-para-editar-tus-fotos-con-chatgpt/" class="stack-link">
+            <span>10 códigos de una palabra para editar tus fotos con ChatGPT →</span>
+            <small>Pro Shot, Blueprint, Exploded View, Color Enhance y 6 más. Subes tu foto, escribes una palabra y listo. Con 10 extra y cuándo cada uno falla.</small>
+          </a>
+          <a href="/guias/tu-foto-profesional-sin-que-se-vea-falsa/" class="stack-link">
+            <span>Tu foto profesional con IA, sin que se vea falsa →</span>
+            <small>El método de dos pasos: le sacas la receta en JSON a una foto profesional y se la aplicas a una foto tuya, respetando tu cara. Con los dos prompts completos.</small>
+          </a>
+          <a href="/guias/" class="stack-link">
+            <span>Ver todas las guías →</span>
+            <small>La biblioteca completa de Flow AI, filtrable por herramienta y por tema.</small>
+          </a>
+          <a href="/#contacto" class="stack-link">
+            <span>Que lo implementemos contigo →</span>
+            <small>Si quieres esto dentro de tu operación y no solo en tu cuenta personal.</small>
+          </a>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- CAPTURA -->
+    <section class="optin">
+      <h2>Una guía nueva cada semana</h2>
+      <p>Sistemas de IA que ya están corriendo en operaciones reales, explicados paso a paso. Sin relleno y sin teoría.</p>
+      <form class="optin-form" data-fuente="guia" novalidate>
+        <input type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required aria-label="Tu correo" />
+        <button type="submit" class="btn btn-primary">Recibir las guías</button>
+      </form>
+      <p class="optin-msg" role="status" aria-live="polite"></p>
+      <p class="optin-note">Se cancela con un clic. Tu correo no se comparte con nadie.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Flow<span class="brand-ai">AI</span></span>
+      <span>© <span id="year"></span> Flow AI · Francisco Vega · <a class="footer-priv" href="/privacidad/">Privacidad</a></span>
+      <span class="footer-tag">Convertimos empresas en AI-native.</span>
+    </div>
+  </footer>
+
+  <script src="../../flowai-config.js"></script>
+  <script src="../../atribucion.js"></script>
+  <script src="../../datos.js"></script>
+  <script src="../../tracking.js"></script>
+  <script src="../../flowai.js"></script>
+  <script src="../guias.js"></script>
+  <script src="../../reto-popup.js"></script>
+  <script src="../../optin.js"></script>
+</body>
+</html>
