@@ -5581,5 +5581,20 @@ window.GUIAS = [
   ],
   "min": 9,
   "meta": "9 min · Claude"
+ },
+ {
+  "slug": "piramide-de-4-prompts-para-claude",
+  "titulo": "La pirámide de 4 prompts para Claude",
+  "desc": "Deja de escribirle prompts gigantes. Resultado, investigación, entrevista y ejemplos: los 4 prompts completos, listos para copiar.",
+  "badge": "Prompts",
+  "tool": [
+   "claude",
+   "claude-code"
+  ],
+  "topic": [
+   "prompts"
+  ],
+  "min": 7,
+  "meta": "7 min · Claude"
  }
 ];

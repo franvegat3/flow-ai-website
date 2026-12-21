@@ -1,0 +1,96 @@
+      <p>La mayoría le escribe a Claude un prompt de media página. Veinte reglas, pasos numerados, palabras en mayúsculas, un "IMPORTANTE" cada tres líneas. Y lo que regresa es genérico, como si no hubiera leído nada.</p>
+
+      <p>No es que no lo haya leído. Es que le dijiste cómo hacer el trabajo y nunca qué querías conseguir. Un modelo nuevo sigue instrucciones al pie de la letra: si las instrucciones son mediocres, el resultado también.</p>
+
+      <p>La guía de buenas prácticas que publica Anthropic para Claude Code va por otro lado: contexto concreto, dejar que Claude pregunte y enseñarle ejemplos. Yo lo uso en cuatro pasos, uno encima del otro. Abajo van los cuatro prompts completos, listos para copiar.</p>
+
+      <h2>La pirámide, en una frase</h2>
+
+      <p>Primero el resultado, luego la investigación, luego la entrevista y al final los ejemplos. Cada paso le quita a Claude una suposición. Para cuando empieza a trabajar ya no está adivinando.</p>
+
+      <h2>Cómo se usa</h2>
+
+      <p>Los cuatro van en el mismo chat, en orden, y no le pidas el entregable hasta terminar el paso 4. Funciona igual en Claude, en Cowork o en Claude Code. El ejemplo que uso abajo es una landing page, pero sirve para una propuesta, un reporte, una campaña o una skill.</p>
+
+      <div class="plugin-card">
+        <h3>1. Dile el resultado, no los pasos</h3>
+        <p>"Hazme una landing con hero, tres beneficios y testimonios" es una lista de pasos. "Quiero una página que me consiga 20 llamadas al mes con dueños de negocio" es un resultado. Con el segundo, Claude puede proponer cosas que tú no pensaste.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> cualquiera que hoy le dicta a Claude la estructura de lo que quiere.</p>
+      </div>
+
+      <pre><code>Quiero conseguir este resultado: [describe el resultado medible,
+por ejemplo: una página que me consiga 20 llamadas al mes con
+dueños de negocio de servicios].
+
+Para quién es: [quién lo va a usar o leer].
+Cómo sé que salió bien: [la señal concreta de éxito].
+Lo que no puede pasar: [restricciones reales: marca, presupuesto,
+herramientas, tono].
+
+Todavía no hagas nada. Primero dime con tus palabras qué entendiste
+y qué te falta saber.</code></pre>
+
+      <div class="plugin-card">
+        <h3>2. Pídele que investigue antes de arrancar</h3>
+        <p>Si Claude empieza a producir de inmediato, usa lo primero que se le ocurre. Si antes busca cómo se resuelve bien ese problema, arranca con criterio. Con la búsqueda web activada, este paso cambia más el resultado que cualquier regla que le pongas.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> temas donde tú no eres experto, o donde las mejores prácticas cambian seguido.</p>
+      </div>
+
+      <pre><code>Antes de proponer nada, investiga cuál es la mejor forma de
+conseguir ese resultado.
+
+Busca cómo lo resuelven los que lo hacen bien, qué errores son
+los más comunes y qué haría distinto un experto.
+
+Dame un resumen corto: las 3 a 5 decisiones que más pesan en el
+resultado y qué recomiendas en cada una. Cita de dónde sacaste
+cada cosa. No escribas el entregable todavía.</code></pre>
+
+      <div class="plugin-card">
+        <h3>3. Que te entreviste hasta tener todo</h3>
+        <p>La guía de Anthropic lo recomienda tal cual: dejar que Claude te entreviste antes de construir. La clave es que pregunte una cosa a la vez y con opciones para escoger. Contestar así toma segundos, y las opciones te hacen ver decisiones que no sabías que tenías que tomar.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> todo el que se desespera porque Claude "no entiende" lo que quiere.</p>
+      </div>
+
+      <pre><code>Ahora entrevístame para tener todo lo que necesitas.
+
+Reglas:
+- Una pregunta a la vez. Espera mi respuesta antes de la siguiente.
+- Cada pregunta con 3 o 4 opciones para escoger, más "otra".
+- Empieza por las decisiones que más cambian el resultado.
+- Si una respuesta mía contradice algo anterior, dímelo.
+
+Cuando ya no te falte nada, dame un resumen de todo lo que
+decidimos en una lista corta y pregúntame si está bien.</code></pre>
+
+      <div class="callout-box">
+        <p><strong>El paso que todo mundo se salta:</strong> contestar todas las preguntas de golpe para "ahorrar tiempo". Si le pides las preguntas en bloque, te va a dar quince genéricas. Una por una, cada pregunta toma en cuenta lo que ya contestaste.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>4. Enséñale cómo se ve algo bueno</h3>
+        <p>Describir lo que te gusta ("moderno, limpio, profesional") no le dice nada. Una captura sí. Claude lee imágenes: pásale dos o tres ejemplos reales que te encanten y dile qué te gusta de cada uno.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> diseño, textos, presentaciones, reportes. Todo lo que tenga un "así sí" y un "así no".</p>
+      </div>
+
+      <pre><code>Te paso [2 o 3] ejemplos reales de lo que me gusta.
+[pega las capturas o los textos]
+
+De cada ejemplo, dime qué hace bien y qué tomarías para lo mío.
+Dime también qué NO copiarías y por qué.
+
+Con todo lo que hablamos (resultado, investigación, entrevista y
+estos ejemplos), haz la primera versión. Al final dime qué tres
+cosas probarías cambiar si no da el resultado.</code></pre>
+
+      <h2>Cómo se ve en una operación real</h2>
+
+      <p>Un equipo comercial que quiere una secuencia de correos para reactivar clientes. La versión de siempre es pegarle a Claude "escribe 5 correos de seguimiento, cortos, con asunto llamativo". La versión pirámide arranca con el resultado (que contesten 1 de cada 10), lo pone a investigar qué funciona en correos de reactivación, deja que pregunte por el producto, el precio y por qué se fueron los clientes, y le pasa los dos correos que mejor han funcionado en la empresa.</p>
+
+      <p>Son diez minutos más de conversación. Lo que regresa ya suena a esa empresa y no a una plantilla.</p>
+
+      <h2>El error que comete todo el mundo</h2>
+
+      <p>Saltarse a los ejemplos. Es el paso más vistoso y el que más rápido da algo bonito, pero sin el resultado y sin la entrevista Claude copia la forma de tus ejemplos y no su intención. El orden importa: la base de la pirámide es saber qué quieres conseguir.</p>
+
+      <p>Si quieres guardar esto para no pegarlo cada vez, conviértelo en una skill. En <a href="/guias/convierte-cualquier-guia-en-skill/">esta guía</a> está cómo. Y si te interesa cómo trabaja con Claude el propio equipo de Anthropic, va <a href="/guias/como-usa-claude-code-el-equipo-de-anthropic/">aquí</a>.</p>

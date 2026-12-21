@@ -5588,5 +5588,21 @@
   ],
   "min": 8,
   "ref": "https://learnaiwithmariah.com/guides/linkedin-magnet/"
+ },
+ {
+  "slug": "piramide-de-4-prompts-para-claude",
+  "titulo": "La pirámide de 4 prompts para Claude",
+  "desc": "Deja de escribirle prompts gigantes. Resultado, investigación, entrevista y ejemplos: los 4 prompts completos, listos para copiar.",
+  "seo": "La pirámide de 4 pasos para usar Claude como recomienda Anthropic: dile el resultado, pídele que investigue, deja que te entreviste y pásale ejemplos. Los 4 prompts completos. Guía de Francisco Vega, Flow AI.",
+  "lead": "Los prompts gigantes, llenos de reglas, dan respuestas genéricas. Cuatro prompts cortos, en orden, hacen que Claude deje de adivinar.",
+  "badge": "Prompts",
+  "tool": [
+   "claude",
+   "claude-code"
+  ],
+  "topic": [
+   "prompts"
+  ],
+  "min": 6
  }
 ]
