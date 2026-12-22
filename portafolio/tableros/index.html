@@ -17,11 +17,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
   <script>document.documentElement.className += ' has-js';</script>
   <link rel="stylesheet" href="../../styles.css" />
   <link rel="stylesheet" href="../portafolio.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0e1a'/%3E%3Cpath d='M30 28h42M30 50h30M30 72h20' stroke='%2360a5fa' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="/assets/marca/flow-icono.svg" />
   <style>
     .pf-flow-m { display: none; }
     @media (max-width: 760px) {
@@ -38,10 +38,7 @@
   <header class="nav" id="nav">
     <div class="container nav-inner">
       <a href="/" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 100 100" width="26" height="26"><path d="M28 26h44M28 50h30M28 74h18" stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
-        </span>
-        <span class="brand-text">Flow<span class="brand-ai">AI</span></span>
+        <img class="brand-logo" src="/assets/marca/flow-sobre-oscuro.svg" alt="Flow AI" width="104" height="33" />
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="/">Inicio</a>
@@ -90,7 +87,7 @@
             <div class="pf-pane" id="pane-cal" role="tabpanel">
               <div class="pf-kpis">
                 <div class="pf-kpi"><small>Vencen hoy</small><b id="pf-k-hoy" style="color:#b91c1c">0</b></div>
-                <div class="pf-kpi"><small>Esta semana</small><b id="pf-k-sem" style="color:#1d4ed8">0</b></div>
+                <div class="pf-kpi"><small>Esta semana</small><b id="pf-k-sem" style="color:#2D616F">0</b></div>
                 <div class="pf-kpi"><small>Próximos 10 días</small><b id="pf-k-mes">0</b></div>
               </div>
               <div class="pf-chips" id="pf-areas">
@@ -108,7 +105,7 @@
                 <div class="pf-chart">
                   <small>Alcance por semana · últimas 8</small>
                   <svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
-                    <defs><linearGradient id="pf-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".28"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>
+                    <defs><linearGradient id="pf-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2D616F" stop-opacity=".28"/><stop offset="1" stop-color="#2D616F" stop-opacity="0"/></linearGradient></defs>
                     <path id="pf-area" fill="url(#pf-g)" d=""/>
                     <path id="pf-line" class="ln" d=""/>
                   </svg>
@@ -189,9 +186,9 @@
       <div class="pf-diagram anim">
         <svg viewBox="0 0 1000 420" role="img" aria-label="Siete fuentes de datos pasan por un script que jala y valida, luego por Claude, que arma el calendario y el reporte de redes">
           <defs>
-            <linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+            <linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="#2D616F"/><stop offset="1" stop-color="#9EB9BF"/></linearGradient>
           </defs>
-          <g fill="none" stroke="#3b82f6" stroke-opacity=".45" stroke-width="1.6">
+          <g fill="none" stroke="#2D616F" stroke-opacity=".45" stroke-width="1.6">
             <path id="p1" d="M180 40 C260 40 270 205 330 205"/>
             <path id="p2" d="M180 95 C260 95 270 205 330 205"/>
             <path id="p3" d="M180 150 C260 150 270 205 330 205"/>
@@ -203,34 +200,34 @@
             <path id="p9" d="M730 205 C770 205 770 125 800 125" stroke-width="2.4" stroke-opacity=".8"/>
             <path id="p10" d="M730 205 C770 205 770 285 800 285" stroke-width="2.4" stroke-opacity=".8"/>
           </g>
-          <g font-size="14" font-weight="600" fill="#dbe4f5">
-            <g transform="translate(20 22)"><rect width="160" height="36" rx="18" fill="#0d1528" stroke="#24345a"/><circle cx="18" cy="18" r="6" fill="#ef4444"/><text x="32" y="23">Monday</text></g>
-            <g transform="translate(20 77)"><rect width="160" height="36" rx="18" fill="#0d1528" stroke="#24345a"/><circle cx="18" cy="18" r="6" fill="#3b82f6"/><text x="32" y="23">Metricool</text></g>
-            <g transform="translate(20 132)"><rect width="160" height="36" rx="18" fill="#0d1528" stroke="#24345a"/><circle cx="18" cy="18" r="6" fill="#22c55e"/><text x="32" y="23">Spotify</text></g>
-            <g transform="translate(20 187)"><rect width="160" height="36" rx="18" fill="#0d1528" stroke="#24345a"/><circle cx="18" cy="18" r="6" fill="#a855f7"/><text x="32" y="23">Megaphone</text></g>
-            <g transform="translate(20 242)"><rect width="160" height="36" rx="18" fill="#0d1528" stroke="#24345a"/><circle cx="18" cy="18" r="6" fill="#f43f5e"/><text x="32" y="23">YouTube Studio</text></g>
-            <g transform="translate(20 297)"><rect width="160" height="36" rx="18" fill="#0d1528" stroke="#24345a"/><circle cx="18" cy="18" r="6" fill="#f97316"/><text x="32" y="23">Substack</text></g>
-            <g transform="translate(20 352)"><rect width="160" height="36" rx="18" fill="#0d1528" stroke="#24345a"/><circle cx="18" cy="18" r="6" fill="#0ea5e9"/><text x="32" y="23">LinkedIn</text></g>
+          <g font-size="14" font-weight="600" fill="#D3DFDA">
+            <g transform="translate(20 22)"><rect width="160" height="36" rx="18" fill="#0E1D25" stroke="#2D616F"/><circle cx="18" cy="18" r="6" fill="#ef4444"/><text x="32" y="23">Monday</text></g>
+            <g transform="translate(20 77)"><rect width="160" height="36" rx="18" fill="#0E1D25" stroke="#2D616F"/><circle cx="18" cy="18" r="6" fill="#2D616F"/><text x="32" y="23">Metricool</text></g>
+            <g transform="translate(20 132)"><rect width="160" height="36" rx="18" fill="#0E1D25" stroke="#2D616F"/><circle cx="18" cy="18" r="6" fill="#22c55e"/><text x="32" y="23">Spotify</text></g>
+            <g transform="translate(20 187)"><rect width="160" height="36" rx="18" fill="#0E1D25" stroke="#2D616F"/><circle cx="18" cy="18" r="6" fill="#a855f7"/><text x="32" y="23">Megaphone</text></g>
+            <g transform="translate(20 242)"><rect width="160" height="36" rx="18" fill="#0E1D25" stroke="#2D616F"/><circle cx="18" cy="18" r="6" fill="#f43f5e"/><text x="32" y="23">YouTube Studio</text></g>
+            <g transform="translate(20 297)"><rect width="160" height="36" rx="18" fill="#0E1D25" stroke="#2D616F"/><circle cx="18" cy="18" r="6" fill="#f97316"/><text x="32" y="23">Substack</text></g>
+            <g transform="translate(20 352)"><rect width="160" height="36" rx="18" fill="#0E1D25" stroke="#2D616F"/><circle cx="18" cy="18" r="6" fill="#0ea5e9"/><text x="32" y="23">LinkedIn</text></g>
           </g>
           <g>
-            <rect x="330" y="150" width="170" height="110" rx="16" fill="#0f1a33" stroke="#3b82f6" stroke-opacity=".6"/>
-            <text x="415" y="192" text-anchor="middle" font-size="17" font-weight="800" fill="#eaf0fb">Script</text>
-            <text x="415" y="216" text-anchor="middle" font-size="13" fill="#9fb0d0">jala y valida</text>
-            <text x="415" y="236" text-anchor="middle" font-size="13" fill="#9fb0d0">solo lectura</text>
+            <rect x="330" y="150" width="170" height="110" rx="16" fill="#0E1D25" stroke="#2D616F" stroke-opacity=".6"/>
+            <text x="415" y="192" text-anchor="middle" font-size="17" font-weight="800" fill="#D3DFDA">Script</text>
+            <text x="415" y="216" text-anchor="middle" font-size="13" fill="#9EB9BF">jala y valida</text>
+            <text x="415" y="236" text-anchor="middle" font-size="13" fill="#9EB9BF">solo lectura</text>
             <rect x="560" y="150" width="170" height="110" rx="16" fill="url(#dg)"/>
-            <text x="645" y="192" text-anchor="middle" font-size="17" font-weight="800" fill="#04122e">Claude</text>
-            <text x="645" y="216" text-anchor="middle" font-size="13" font-weight="600" fill="#0b1a3a">arma, redacta</text>
-            <text x="645" y="236" text-anchor="middle" font-size="13" font-weight="600" fill="#0b1a3a">y publica</text>
+            <text x="645" y="192" text-anchor="middle" font-size="17" font-weight="800" fill="#060F15">Claude</text>
+            <text x="645" y="216" text-anchor="middle" font-size="13" font-weight="600" fill="#060F15">arma, redacta</text>
+            <text x="645" y="236" text-anchor="middle" font-size="13" font-weight="600" fill="#060F15">y publica</text>
           </g>
           <g>
-            <rect x="800" y="90" width="185" height="70" rx="14" fill="#f8fafc"/>
-            <text x="892" y="120" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f172a">Calendario</text>
-            <text x="892" y="142" text-anchor="middle" font-size="12.5" fill="#475569">7:00 y 19:00, diario</text>
-            <rect x="800" y="250" width="185" height="70" rx="14" fill="#f8fafc"/>
-            <text x="892" y="280" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f172a">Reporte de redes</text>
-            <text x="892" y="302" text-anchor="middle" font-size="12.5" fill="#475569">lunes, 6:05</text>
+            <rect x="800" y="90" width="185" height="70" rx="14" fill="#E6EEEA"/>
+            <text x="892" y="120" text-anchor="middle" font-size="14.5" font-weight="800" fill="#060F15">Calendario</text>
+            <text x="892" y="142" text-anchor="middle" font-size="12.5" fill="#3F5A63">7:00 y 19:00, diario</text>
+            <rect x="800" y="250" width="185" height="70" rx="14" fill="#E6EEEA"/>
+            <text x="892" y="280" text-anchor="middle" font-size="14.5" font-weight="800" fill="#060F15">Reporte de redes</text>
+            <text x="892" y="302" text-anchor="middle" font-size="12.5" fill="#3F5A63">lunes, 6:05</text>
           </g>
-          <g fill="#84b6ff" class="pf-dots">
+          <g fill="#9EB9BF" class="pf-dots">
             <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite" begin="0s"><mpath href="#p1"/></animateMotion></circle>
             <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-.4s"><mpath href="#p2"/></animateMotion></circle>
             <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-.8s"><mpath href="#p3"/></animateMotion></circle>
@@ -319,7 +316,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span class="footer-brand">Flow<span class="brand-ai">AI</span></span>
+      <span class="footer-brand"><img class="brand-logo" src="/assets/marca/flow-chico-sobre-oscuro.svg" alt="Flow AI" width="72" height="23" /></span>
       <span>© <span id="year"></span> Flow AI · Francisco Vega · <a class="footer-priv" href="/privacidad/">Privacidad</a></span>
       <span class="footer-links"><a href="/reto/">Reto 30 Días</a><a href="/guias/">Guías gratis</a></span>
     </div>

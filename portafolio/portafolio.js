@@ -73,14 +73,14 @@
 
   /* ---------- Demo: calendario (datos de demostración) ---------- */
   var ROWS = [
-    { t: 'Newsletter semanal', a: 'Contenido', c: '#3b82f6', w: 'AL', wc: '#ec4899', d: 'Hoy', s: 'r' },
-    { t: 'Reporte de campaña', a: 'Ventas', c: '#10b981', w: 'MR', wc: '#8b5cf6', d: 'Hoy', s: 'r' },
-    { t: 'Webinar de lanzamiento', a: 'Educación', c: '#8b5cf6', w: 'JC', wc: '#f59e0b', d: 'Jue 20', s: 'y' },
-    { t: 'Carrusel de producto', a: 'Contenido', c: '#3b82f6', w: 'DP', wc: '#06b6d4', d: 'Vie 21', s: 'y' },
-    { t: 'Lista de prospectos', a: 'Ventas', c: '#10b981', w: 'MR', wc: '#8b5cf6', d: 'Vie 21', s: 'y' },
-    { t: 'Guion del episodio 14', a: 'Contenido', c: '#3b82f6', w: 'LF', wc: '#ef4444', d: 'Lun 24', s: 'g' },
-    { t: 'Clase en vivo', a: 'Educación', c: '#8b5cf6', w: 'RS', wc: '#22c55e', d: 'Mar 25', s: 'g' },
-    { t: 'Encuesta de alumnos', a: 'Educación', c: '#8b5cf6', w: 'JC', wc: '#f59e0b', d: 'Jue 27', s: 'g' }
+    { t: 'Newsletter semanal', a: 'Contenido', c: '#2D616F', w: 'AL', wc: '#ec4899', d: 'Hoy', s: 'r' },
+    { t: 'Reporte de campaña', a: 'Ventas', c: '#10b981', w: 'MR', wc: '#5E8A95', d: 'Hoy', s: 'r' },
+    { t: 'Webinar de lanzamiento', a: 'Educación', c: '#5E8A95', w: 'JC', wc: '#f59e0b', d: 'Jue 20', s: 'y' },
+    { t: 'Carrusel de producto', a: 'Contenido', c: '#2D616F', w: 'DP', wc: '#06b6d4', d: 'Vie 21', s: 'y' },
+    { t: 'Lista de prospectos', a: 'Ventas', c: '#10b981', w: 'MR', wc: '#5E8A95', d: 'Vie 21', s: 'y' },
+    { t: 'Guion del episodio 14', a: 'Contenido', c: '#2D616F', w: 'LF', wc: '#ef4444', d: 'Lun 24', s: 'g' },
+    { t: 'Clase en vivo', a: 'Educación', c: '#5E8A95', w: 'RS', wc: '#22c55e', d: 'Mar 25', s: 'g' },
+    { t: 'Encuesta de alumnos', a: 'Educación', c: '#5E8A95', w: 'JC', wc: '#f59e0b', d: 'Jue 27', s: 'g' }
   ];
   var PILL = { r: 'Vence hoy', y: 'Esta semana', g: 'En tiempo' };
   /* Fechas relativas a hoy, para que la demo siempre se vea al día */
