@@ -277,7 +277,7 @@ h2 { font-size: clamp(27px, 3.8vw, 42px); }
 
 /* Retrato de cada persona. Si la foto no carga, queda el círculo con iniciales. */
 .proof-avatar {
-  position: relative; width: 92px; height: 92px; border-radius: 50%; margin-bottom: 18px;
+  position: relative; width: 120px; height: 120px; border-radius: 50%; margin-bottom: 18px;
   display: grid; place-items: center; overflow: hidden; flex: 0 0 auto;
   background: linear-gradient(150deg, rgba(158,185,191,.22), rgba(45,97,111,.10));
   border: 1px solid var(--line-strong);
