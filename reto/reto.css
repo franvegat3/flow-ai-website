@@ -1,3 +1,8 @@
+/* Hallmark · checked: 2026-12-29 · genre: atmospheric (inferred) · copy: verbatim
+ * floor: textos y marca v2 intactos por instrucción; ver /workspace/reel-Dfx179lPmmQ/hallmark-reporte.md
+ * waive 38i · la palabra en EB Garamond itálica dentro de cada h2 es la marca v2 de Flow AI, pedida por Fran
+ * waive 47b · un solo marco de celular y adentro va el video real del reto grabado con cronómetro
+ * built: the project · redesign: polish · v2.0.0 */
 /* ================================================================
    RETO 30 DÍAS DE IA — landing de venta (/reto/)
 
@@ -759,3 +764,165 @@
 .lp-eyebrow, .lp-h2 .hot, .lp-kicker-line .hot { color: var(--fa-blue-dark); }
 .lp-page .lp-foot .footer-priv { color: #9EB9BF; text-decoration: underline; text-underline-offset: 3px; }
 .lp-page .lp-foot .footer-priv:hover { color: #D3DFDA; }
+
+/* ============================================================
+   HALLMARK · polish (29-dic-2026): que /reto/ no se vea "hecho
+   con IA". Solo diseño: textos, links, data-*, checkout, pop-up y
+   chat intactos. Se quedan papel Hueso, Petróleo, menta en compra,
+   Inter Tight + la palabra en EB Garamond itálica.
+   Se van: luces radiales, glass, píldoras, MAYÚSCULAS espaciadas,
+   puntos decorativos, marquesina de tarjetas, palabra en color,
+   cajas blancas idénticas de 24 px, el "se levanta" con sombra.
+   ============================================================ */
+:root {
+  --hm-noche: #060F15;
+  --hm-petroleo: #2D616F;
+  --hm-petroleo-osc: #234D58;
+  --hm-hueso: #D3DFDA;
+  --hm-papel-2: #C5D3CE;
+  --hm-caja: #E6EEEA;
+  --hm-linea: rgba(6, 15, 21, .14);
+  --hm-linea-2: rgba(6, 15, 21, .26);
+  --hm-r-caja: 12px;
+  --hm-r-control: 8px;
+}
+html, body { overflow-x: clip; }
+
+/* Barra superior y nav: texto normal, sin mayúsculas espaciadas ni mini-píldora. */
+.lp-urgency { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: .9rem; }
+.lp-urgency b { background: transparent; padding: 0; font-weight: 700; }
+
+/* Hero: sin luces; contenido con ancho máximo (a 1920 ya no pega al borde). */
+.lp-hero { max-width: 1140px; margin: 0 auto; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
+.lp-hero__left { padding-left: 2.2rem; padding-right: 1.4rem; }
+.lp-hero::before { display: none; }
+.lp-hero__media--video { background: none; }
+.lp-hero__badge {
+  border: 0; padding: 0; border-radius: 0; background: transparent;
+  text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 1rem; color: var(--hm-petroleo-osc);
+}
+.lp-hero__title .hot { color: inherit; }
+.lp-hero__title { overflow-wrap: break-word; min-width: 0; }
+.lp-phone { box-shadow: 0 18px 40px -20px rgba(6, 15, 21, .45); }
+.lp-sound { background: var(--hm-noche); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.lp-hero__caption { color: var(--lp-muted); }
+
+/* Banda de prueba: columnas separadas por raya, sin puntos decorativos. */
+.lp-proof li { padding-left: 1rem; border-left: 1px solid rgba(211, 223, 218, .2); }
+.lp-proof li::before { display: none; }
+
+/* La marquesina deja de correr: los cinco datos quietos, en fila, sin tarjetas azules. */
+.lp-statbar { max-width: 1140px; margin: 0 auto; padding: 1.4rem 2.2rem .6rem; }
+.lp-statbar__track {
+  animation: none; width: auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.4rem;
+}
+.lp-statcard[aria-hidden="true"] { display: none; }
+.lp-statcard {
+  background: transparent; color: var(--lp-text); text-align: left; min-width: 0;
+  margin: 0; padding: .9rem 0 0; border-radius: 0; border-top: 1px solid var(--hm-linea-2);
+}
+.lp-statcard dt { color: var(--lp-text); font-size: clamp(1.2rem, 1.8vw, 1.5rem); }
+.lp-statcard dd { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: .95rem; color: var(--lp-muted); }
+
+/* Halos arriba de secciones y luces en precio/cierre: fuera. */
+.lp-glow-top::before { display: none; }
+.lp-price-card { background: var(--hm-noche); box-shadow: none; border-radius: var(--hm-r-caja); }
+.lp-final { background: var(--hm-petroleo); }
+.lp-final .lp-micro, .lp-final .lp-lead { color: var(--hm-hueso); }   /* sobre Petróleo sólido, a 5:1 */
+
+/* Etiquetas chicas: texto normal, sin mayúsculas espaciadas ni píldoras. */
+.lp-eyebrow, .lp-micro, .lp-track__tag, .lp-track__press span, .lp-week__num, .lp-value__group,
+.lp-price-card__tag, .lp-index__divider, .lp-offer__kicker, .lp-offer__meta, .lp-sublabel, .lp-result figcaption {
+  text-transform: none; letter-spacing: 0; font-weight: 500;
+}
+.lp-eyebrow { font-size: 1rem; }
+.lp-micro { font-size: .9rem; }
+.lp-track__tag, .lp-week__num, .lp-value__group, .lp-index__divider { font-size: .95rem; }
+.lp-track__press span { font-size: .85rem; }
+.lp-price-card__tag { font-size: .95rem; color: rgba(211, 223, 218, .8); }
+.lp-bonus__badge {
+  background: transparent; color: var(--hm-petroleo-osc); padding: 0; border-radius: 0;
+  text-transform: none; letter-spacing: 0; font-weight: 600; font-size: .95rem;
+}
+
+/* Palabras sueltas en color dentro de frases: van en la tinta de la frase. */
+.lp-kicker-line .hot, .lp-h2 .hot { color: inherit; }
+
+/* Cajas: dejan de ser todas iguales. Semana 1 y "cómo funciona" van
+   como columnas con raya arriba; bonos, trayectoria y valor siguen
+   en caja pero con esquina de 12; preguntas como lista con rayas. */
+.lp-week { gap: 1.6rem 1.4rem; }
+.lp-week__card { background: transparent; border: 0; border-top: 1px solid var(--hm-linea-2); border-radius: 0; padding: 1rem 0 0; }
+.lp-out-grid { gap: 2rem 2.4rem; }
+.lp-out { background: transparent; border: 0; border-top: 1px solid var(--hm-linea-2); border-radius: 0; padding: 1.2rem 0 0; }
+.lp-offer, .lp-value, .lp-track, .lp-optin, .lp-result { border-radius: var(--hm-r-caja); background: var(--hm-caja); }
+.lp-bonus-grid { gap: 2.4rem 2.4rem; }
+.lp-bonus { background: transparent; border: 0; border-top: 1px solid var(--hm-linea-2); border-radius: 0; padding: 1.2rem 0 0; }
+/* Precio: aire entre las tarjetas y la frase de ahorro, y bajo "Hoy no pagas nada". */
+.lp-page .lp-savings { margin-top: 3rem; }
+.lp-page .lp-price-split__big { margin-bottom: .6rem; }
+/* "Esto no es un reto…": título, párrafo y frase al mismo borde izquierdo. */
+#precio + .lp-band-2 .lp-lead--center, #precio + .lp-band-2 .lp-kicker-line { margin-left: 0; text-align: left; }
+#precio + .lp-band-2 .lp-cta--center { text-align: left; }
+.lp-fit { border-radius: var(--hm-r-caja); }
+.lp-fit--no { background: transparent; border: 1px solid var(--hm-linea-2); }
+.lp-faq { gap: 0; }
+.lp-faq details { background: transparent; border: 0; border-bottom: 1px solid var(--hm-linea-2); border-radius: 0; padding: 1.1rem 0; }
+.lp-faq details:first-child { border-top: 1px solid var(--hm-linea-2); }
+
+/* "USD al mes" junto al precio: minúsculas, sin espaciar. */
+.lp-price-card__big > small { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: .3em; }
+
+/* Cifras en tabular. */
+.lp-price-card__big, .lp-value__row b, .lp-value__total span:last-child, .lp-index__num, .lp-out__num, .lp-statcard dt {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botones: un cambio al pasar el mouse (color), sin levantarse ni sombra. */
+.lp-btn:hover { transform: none; }
+.lp-btn--primary:hover { box-shadow: none; }
+.lp-btn:active { transform: translateY(1px); }
+.lp-btn:disabled, .lp-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.lp-btn { white-space: nowrap; }
+
+/* Foto del founder y VSL: un borde o nada, sin sombra ancha. */
+.lp-founder { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+.lp-founder__media { box-shadow: none; border-radius: var(--hm-r-caja); }
+.lp-vsl__frame { box-shadow: none; border-radius: var(--hm-r-caja); }
+
+/* Campo de correo con borde visible y esquina de control. */
+.lp-optin input[type="email"] { border-color: rgba(6, 15, 21, .45); border-radius: var(--hm-r-control); background: var(--hm-hueso); }
+
+/* Foco: anillo claro sobre las bandas oscuras. */
+.lp-price-card :focus-visible, .lp-final :focus-visible, .lp-buybar :focus-visible,
+.lp-nav :focus-visible, .lp-urgency :focus-visible, .lp-proof :focus-visible, .lp-foot :focus-visible,
+.lp-phone :focus-visible { outline-color: var(--hm-hueso); }
+
+/* Nav y palomitas de la tarjeta de precio: Hueso, no blanco puro. */
+.lp-nav__links a:not(.lp-btn):hover { color: var(--hm-hueso); }
+.lp-price-split__list li::before { color: var(--hm-hueso); }
+
+/* Pop-up de salida (optin.js): etiqueta sin mayúsculas espaciadas y foco claro sobre su caja oscura. */
+.lp-page .fo-ojo { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; }
+.lp-page .fo-caja :focus-visible { outline: 3px solid var(--hm-hueso); outline-offset: 3px; }
+.lp-page .fo-fondo { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(6, 15, 21, .84); }
+.lp-page .fo-caja { border-radius: var(--hm-r-caja); box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .8); }
+.lp-page .fo-caja::before { display: none; }
+.lp-page .fo-form input[type=email] { border-radius: var(--hm-r-control); border-color: rgba(211, 223, 218, .46); }
+.lp-page .fo-btn:hover { transform: none; box-shadow: none; background: #3dfbb3; }
+
+@media (max-width: 980px) {
+  .lp-hero { grid-template-columns: minmax(0, 1fr); }
+  .lp-statbar__track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lp-founder { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .lp-hero__left { padding-left: 1.3rem; padding-right: 1.3rem; }
+  .lp-statbar { padding-left: 1.3rem; padding-right: 1.3rem; }
+  .lp-statbar__track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .lp-proof li { border-left: 0; padding-left: 0; }
+  .lp-btn, .lp-btn--lg { padding-left: 1.2rem; padding-right: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-btn:active { transform: none; }
+}
