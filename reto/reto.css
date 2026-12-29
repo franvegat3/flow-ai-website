@@ -747,3 +747,15 @@
 .lp-bonus__badge { border-radius: 999px; }
 .lp-bonus__value { font-weight: 600; }
 .lp-page .lp-offerline, .lp-page .lp-micro { margin-top: 1rem; }
+
+/* ============================================================
+   CONTRASTE (29-dic-2026): el Petróleo #2D616F da 4.45:1 sobre la
+   banda alterna #C5D3CE (pide 4.5). Para texto chico sobre papel
+   se usa el Petróleo oscuro de la misma paleta (#234D58, 5.97:1).
+   Botones y marca no cambian. El link de privacidad del pie va en
+   el color claro de la paleta (9.3:1 sobre #060F15) y subrayado;
+   antes `.lp-page a:not(.lp-btn)` le ganaba y le quitaba ambos.
+   ============================================================ */
+.lp-eyebrow, .lp-h2 .hot, .lp-kicker-line .hot { color: var(--fa-blue-dark); }
+.lp-page .lp-foot .footer-priv { color: #9EB9BF; text-decoration: underline; text-underline-offset: 3px; }
+.lp-page .lp-foot .footer-priv:hover { color: #D3DFDA; }
