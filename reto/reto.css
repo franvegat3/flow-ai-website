@@ -935,3 +935,5 @@ html, body { overflow-x: clip; }
 .lp-fineprint { max-width: 62ch; }
 .lp-lead { text-wrap: pretty; }
 .lp-optin > p { max-width: 56ch; text-wrap: pretty; margin-left: auto; margin-right: auto; }
+/* El botón del deck (índice) es largo: en celular se parte en vez de salirse. */
+@media (max-width: 600px) { .lp-btn[data-descarga] { white-space: normal; text-align: center; line-height: 1.25; } }
