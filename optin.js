@@ -31,8 +31,8 @@
      mover los tiempos con window.FLOW_OPTIN_TIEMPOS (la landing del reto
      lo saca a los 45 s / 60%, para no estorbar a quien ya va a entrar). */
   var T = window.FLOW_OPTIN_TIEMPOS || {};
-  var ESPERA_MS = T.esperaMs || 25000;      // 25 s leyendo
-  var SCROLL_PCT = T.scrollPct || 0.35;     // o 35% de la guía
+  var ESPERA_MS = T.esperaMs || 30000;      // 30 s leyendo
+  var SCROLL_PCT = T.scrollPct || 0.4;      // o 40% de la guía
   var DIAS_REINTENTO = T.diasReintento || 7; // si lo cerraron sin suscribirse
   var LLAVE_CHECKOUT = 'flowai_clic_checkout';
 
@@ -50,9 +50,9 @@
 
   var COPY = {
     ojo:     'Guías gratis de Flow AI',
-    titulo:  'Te mando la siguiente antes que a nadie',
+    titulo:  'Recibe la próxima guía gratis',
     sub:     'Una guía nueva cada semana: el prompt completo, las herramientas y el tiempo que toma. Sin relleno. Se cancela con un clic.',
-    boton:   'Mandármelas',
+    boton:   'Quiero la próxima guía',
     ahora:   'Ahora no',
     nota:    'Tu correo no se comparte con nadie.',
     okTit:   'Listo, quedaste dentro.',
