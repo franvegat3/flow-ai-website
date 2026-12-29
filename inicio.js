@@ -4,13 +4,29 @@
    No hay servidor (GitHub Pages), así que el formulario arma un
    mensaje de WhatsApp con los cinco campos y lo abre. Usa
    WHATSAPP_NUMBER de script.js, que se carga antes que este.
-   El clic en "Enviar por WhatsApp" lo registra recorrido.js como
+   El clic en "Pedir mi cotización por WhatsApp" lo registra recorrido.js como
    cualquier botón .btn.
    ============================================================ */
 (function () {
   var form = document.getElementById("quoteForm");
   if (!form) return;
-  var error = document.getElementById("quoteError");
+
+  // Los tres campos obligatorios y dónde va el error de cada uno.
+  var OBLIGATORIOS = { nombre: "errNombre", tipo: "errTipo", reto: "errReto" };
+
+  function marcar(name, valido) {
+    var control = form.elements[name];
+    var aviso = document.getElementById(OBLIGATORIOS[name]);
+    control.closest(".field").classList.toggle("is-invalid", !valido);
+    aviso.hidden = valido;
+    if (valido) {
+      control.removeAttribute("aria-invalid");
+      control.removeAttribute("aria-describedby");
+    } else {
+      control.setAttribute("aria-invalid", "true");
+      control.setAttribute("aria-describedby", aviso.id);
+    }
+  }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -18,15 +34,13 @@
     var get = function (k) { return (data.get(k) || "").toString().trim(); };
 
     // Validación mínima: nombre, tipo y qué quiere resolver.
-    var ok = true;
-    ["nombre", "tipo", "reto"].forEach(function (name) {
-      var field = form.elements[name].closest(".field");
-      var valid = get(name).length > 0;
-      field.classList.toggle("is-invalid", !valid);
-      if (!valid) ok = false;
+    var primero = null;
+    Object.keys(OBLIGATORIOS).forEach(function (name) {
+      var valido = get(name).length > 0;
+      marcar(name, valido);
+      if (!valido && !primero) primero = form.elements[name];
     });
-    error.hidden = ok;
-    if (!ok) return;
+    if (primero) { primero.focus(); return; }
 
     var lines = [
       "Hola Francisco, quiero cotizar un proyecto de IA personalizada.",
@@ -41,9 +55,8 @@
     window.open(url, "_blank", "noopener");
   });
 
-  // Quita el rojo en cuanto la persona corrige el campo.
+  // Quita el error en cuanto la persona corrige el campo.
   form.addEventListener("input", function (e) {
-    var field = e.target.closest(".field");
-    if (field && e.target.value.trim()) field.classList.remove("is-invalid");
+    if (OBLIGATORIOS[e.target.name] && e.target.value.trim()) marcar(e.target.name, true);
   });
 })();

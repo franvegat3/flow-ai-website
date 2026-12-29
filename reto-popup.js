@@ -1,8 +1,8 @@
 /* ============================================================
    Flow AI — pop-up del Reto 30 Días dentro de las guías.
 
-   Abres una guía y, a los pocos segundos, sale un cuadrito que te
-   manda al reto. Es el mismo movimiento que hace el sitio de Mariah
+   Lees una guía y, al 40% o a los 30 segundos, sale un cuadrito que
+   te manda al reto. Es el mismo movimiento que hace el sitio de Mariah
    con su masterclass, y por eso se ve como la landing del reto:
    papel claro, display en versalitas y un botón azul grande.
 
@@ -25,17 +25,20 @@
   var LLAVE = 'flowai_reto_popup';
   var LLAVE_SESION = 'flowai_popup_abierto';   /* la comparte optin.js */
 
-  /* Fran lo quiere pronto: la idea es que se sienta "de la nada"
-     poco después de abrir la guía, no al final de la lectura. */
-  var ESPERA_MS = 7000;      /* 7 s leyendo */
-  var SCROLL_PCT = 0.18;     /* o 18% de la guía */
+  /* Sale cuando la persona ya leyó parte de la guía, no al abrirla
+     (Fran, 29-dic-2026; antes eran 7 s o 18%). Son los mismos tiempos
+     que optin.js: este script se carga primero, así que gana el turno,
+     y el de correo sale en otra sesión, cuando este ya se vio. */
+  var ESPERA_MS = 30000;     /* 30 s leyendo */
+  var SCROLL_PCT = 0.4;      /* o 40% de la guía */
   var DIAS_REINTENTO = 7;
 
   var COPY = {
-    ojo:    'Flow AI · Reto 30 Días',
-    titulo: '¿Quieres el reto completo?',
+    ojo:    'Reto 30 Días de Flow AI',
+    titulo: 'Construye tu primer agente esta semana',
     sub:    'Las guías son la parte gratis. En el Reto de 30 Días construyes los sistemas conmigo, uno por día: agentes, flujos y automatizaciones para tu trabajo y tu negocio.',
-    boton:  'Ver el reto',
+    /* Con TRIAL_DIAS en 0 el botón deja de prometer la prueba. */
+    boton:  'Ver el Reto 30 Días' + (Number(CFG.TRIAL_DIAS || 0) ? ', ' + CFG.TRIAL_DIAS + ' días gratis' : ''),
     nota:   'Empiezas con la prueba gratis. Cancelas con un clic.',
     ahora:  'Ahora no'
   };
@@ -93,7 +96,7 @@
     '.rp-tit{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:28px;line-height:1.1;' +
       'letter-spacing:.005em;margin:0 0 12px;padding-top:.06em;}' +
     '.rp-sub{font-size:15.5px;line-height:1.62;color:rgba(6,15,21,.82);margin:0 0 22px;}' +
-    '.rp-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:1rem 1.6rem;' +
+    '.rp-btn{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;width:100%;min-height:56px;padding:1rem 1.2rem;' +
       'border:1px solid #00FA9A;border-radius:999px;background:#00FA9A;color:#060F15;text-decoration:none;' +
       'font-family:"Inter Tight",sans-serif;font-size:1.2rem;font-weight:600;letter-spacing:-.01em;' +
       'box-shadow:0 12px 34px rgba(45,97,111,.32);transition:transform .16s ease,background .16s ease;}' +
@@ -104,7 +107,7 @@
       'font:inherit;font-size:14px;cursor:pointer;padding:8px;}' +
     '.rp-no:hover{color:#060F15;}' +
     '.rp-caja :focus-visible{outline:3px solid #2D616F;outline-offset:3px;}' +
-    '@media (max-width:480px){.rp-caja{padding:30px 22px 20px;}.rp-tit{font-size:25px;}}' +
+    '@media (max-width:480px){.rp-caja{padding:30px 22px 20px;}.rp-tit{font-size:25px;}.rp-btn{font-size:1.05rem;}}' +
     '@media (prefers-reduced-motion:reduce){.rp-fondo,.rp-caja,.rp-btn{transition:none;}}';
 
   var estilo = document.createElement('style');
