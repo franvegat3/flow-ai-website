@@ -157,3 +157,14 @@
    sigue posicionándose contra .founder-frame / .proof-avatar como antes. */
 .founder-frame picture, .proof-avatar picture, .proof-logos picture { display: contents; }
 .founder-frame source, .proof-avatar source, .proof-logos source { display: none; } /* si no, cuentan como hueco en flex/grid */
+
+/* Hero: la misma entrada que hace GSAP (sube 22px y aparece, 0.6 s,
+   power2.out, 70 ms entre piezas) pero en CSS, para que el título se
+   pinte desde el primer render y no espere a que baje GSAP (LCP).
+   script.js deja fuera de GSAP todo lo que ya trae animación CSS.
+   Con "reducir movimiento" o .no-anim manda el !important de styles.css. */
+@keyframes flow-entra { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.has-js .hero-inner > .anim { animation: flow-entra .6s cubic-bezier(.33, 1, .68, 1) both; }
+.has-js .hero-inner > .anim:nth-child(2) { animation-delay: .07s; }
+.has-js .hero-inner > .anim:nth-child(3) { animation-delay: .14s; }
+.has-js .hero-inner > .anim:nth-child(4) { animation-delay: .21s; }
