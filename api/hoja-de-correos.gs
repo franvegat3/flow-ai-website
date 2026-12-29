@@ -223,15 +223,10 @@ function dameLaHoja(nombre, columnas) {
   return hoja;
 }
 
-/** Para probar desde el navegador que la implementación está viva. */
+/** Para probar desde el navegador que la implementación está viva.
+    La URL es pública: no devuelve conteos de leads, clics ni pagos. */
 function doGet() {
-  return respuesta({
-    ok: true,
-    vivo: true,
-    leads: Math.max(dameLaHoja(HOJA_LEADS, COL_LEADS).getLastRow() - 1, 0),
-    clics: Math.max(dameLaHoja(HOJA_CLICS, COL_CLICS).getLastRow() - 1, 0),
-    pagos: Math.max(dameLaHoja(HOJA_PAGOS, COL_PAGOS).getLastRow() - 1, 0)
-  });
+  return respuesta({ ok: true, vivo: true });
 }
 
 function respuesta(obj) {
