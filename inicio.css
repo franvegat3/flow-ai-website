@@ -70,7 +70,7 @@
   font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -.02em;
   background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-.syllabus h4 { font-size: 16.5px; margin-bottom: 4px; color: var(--ink); }
+.syllabus li h3 { font-size: 16.5px; margin-bottom: 4px; color: var(--ink); } /* era h4: mismo estilo, orden de encabezados correcto */
 .syllabus p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
 .syllabus-foot {
   display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px;
@@ -152,3 +152,8 @@
 .ia { color: inherit; }
 .path-cta.btn-primary { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
 .path-cta.btn-primary:hover { border-color: var(--ink); box-shadow: none; }
+
+/* <picture> (WebP + respaldo) no debe crear caja propia: así el <img>
+   sigue posicionándose contra .founder-frame / .proof-avatar como antes. */
+.founder-frame picture, .proof-avatar picture, .proof-logos picture { display: contents; }
+.founder-frame source, .proof-avatar source, .proof-logos source { display: none; } /* si no, cuentan como hueco en flex/grid */
