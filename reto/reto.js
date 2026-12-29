@@ -39,9 +39,34 @@
   var CFG = window.FLOW || {};
   var hero = document.getElementById('videoHero');
   var btn = document.querySelector('.lp-sound');
-  if (hero && CFG.VIDEO_HERO_URL && hero.getAttribute('src') !== CFG.VIDEO_HERO_URL) hero.src = CFG.VIDEO_HERO_URL;
+  /* Carga diferida (29-dic-2026): el <video> llega sin src para no
+     competir con el primer render. El src se pone cuando la página ya
+     cargó y el navegador está libre, o al tocar el video o el botón.
+     Con "reducir movimiento" solo se ve el póster hasta que la persona
+     lo pida. */
+  var heroSrc = hero ? (CFG.VIDEO_HERO_URL || hero.getAttribute('data-src')) : '';
+  var cargarHero = function (reproducir) {
+    if (!hero || !heroSrc) return;
+    if (!hero.getAttribute('src')) { hero.preload = 'auto'; hero.src = heroSrc; }
+    if (reproducir) hero.play().catch(function () {});
+  };
+  var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero) {
+    if (reducir) {
+      hero.removeAttribute('autoplay');
+    } else {
+      var programar = function () {
+        var go = function () { cargarHero(true); };
+        if ('requestIdleCallback' in window) window.requestIdleCallback(go, { timeout: 2500 });
+        else setTimeout(go, 200);
+      };
+      if (document.readyState === 'complete') programar();
+      else window.addEventListener('load', programar, { once: true });
+    }
+  }
   if (hero && btn) {
     btn.addEventListener('click', function () {
+      cargarHero(false);
       var conSonido = hero.muted;
       hero.muted = !conSonido;
       if (conSonido) { try { hero.currentTime = 0; } catch (e) {} hero.play().catch(function () {}); }
@@ -49,7 +74,7 @@
       btn.textContent = conSonido ? '🔊 Sonido activado' : '🔇 Activar sonido';
     });
     /* Si el navegador bloqueó el autoplay, el primer toque en el video lo arranca. */
-    hero.addEventListener('click', function () { if (hero.paused) hero.play().catch(function () {}); });
+    hero.addEventListener('click', function () { if (hero.paused) cargarHero(true); });
   }
 
   /* ---------- VSL: no se descarga hasta que se ve o se toca ---------- */

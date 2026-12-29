@@ -1,3 +1,7 @@
+/* Hallmark · checked: 2026-12-29 · genre: atmospheric (inferred) · copy: verbatim
+ * floor: textos y marca v2 intactos por instrucción; ver /workspace/reel-Dfx179lPmmQ/hallmark-reporte.md
+ * waive 38i · la palabra en EB Garamond itálica dentro del título es la marca v2 de Flow AI, pedida por Fran
+ * built: the project · redesign: polish · v2.0.0 */
 /* ============================================================
    Flow AI — estilos SOLO de la home (index.html), encima de styles.css.
    styles.css lo comparten las guías y el reto; lo que es exclusivo de
@@ -52,9 +56,9 @@
 /* ---------- Panel de módulos (syllabus) ---------- */
 .syllabus {
   position: relative; overflow: hidden;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .022));
+  background: linear-gradient(180deg, rgba(211,223,218,.06), rgba(211,223,218,.022));
   border: 1px solid var(--line-strong); border-radius: 20px; padding: 30px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 20px 46px -30px rgba(0, 0, 0, .8);
+  box-shadow: 0 1px 0 rgba(211,223,218,.05) inset, 0 20px 46px -30px rgba(0, 0, 0, .8);
 }
 .syllabus::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
@@ -67,17 +71,17 @@
 .syllabus li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 15px 0; border-top: 1px solid var(--line); }
 .syllabus li:first-child { border-top: 0; padding-top: 4px; }
 .syllabus .n {
-  font-weight: 800; font-size: 20px; line-height: 1.25; letter-spacing: -.02em;
+  font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -.02em;
   background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-.syllabus h4 { font-size: 16.5px; margin-bottom: 4px; color: var(--ink); }
+.syllabus li h3 { font-size: 16.5px; margin-bottom: 4px; color: var(--ink); } /* era h4: mismo estilo, orden de encabezados correcto */
 .syllabus p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
 .syllabus-foot {
   display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px;
   margin-top: 20px; padding-top: 22px; border-top: 1px solid var(--line-strong);
 }
 .syllabus-foot .label { margin-bottom: 8px; }
-.price { font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); }
+.price { font-size: 30px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); }
 .price small { font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--ink-mut); }
 .price-soft { font-size: 22px; font-weight: 700; }
 .price-note { font-size: 13px; color: var(--ink-mut); margin-top: 6px; }
@@ -107,7 +111,7 @@
   background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 999px;
   transition: border-color .2s, background .2s;
 }
-.field input:hover, .field select:hover, .field textarea:hover { border-color: rgba(255, 255, 255, .26); }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: rgba(211,223,218,.26); }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
   outline: 3px solid var(--blue-2); outline-offset: 2px; border-color: var(--blue-2);
 }
@@ -115,7 +119,7 @@
 .field textarea { height: auto; min-height: 118px; padding: 12px 16px; border-radius: 16px; resize: vertical; line-height: 1.5; }
 .field select {
   appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238893ad' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386A1A8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 16px center; background-size: 18px;
 }
 .field select:invalid { color: var(--ink-mut); }
@@ -147,3 +151,190 @@
   .ladder i { display: none; }
   .ladder { gap: 8px 18px; }
 }
+
+/* Marca v2: el "IA" de los nombres va en el mismo color del texto. */
+.ia { color: inherit; }
+.path-cta.btn-primary { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+.path-cta.btn-primary:hover { border-color: var(--ink); box-shadow: none; }
+
+/* <picture> (WebP + respaldo) no debe crear caja propia: así el <img>
+   sigue posicionándose contra .founder-frame / .proof-avatar como antes. */
+.founder-frame picture, .proof-avatar picture, .proof-logos picture { display: contents; }
+.founder-frame source, .proof-avatar source, .proof-logos source { display: none; } /* si no, cuentan como hueco en flex/grid */
+
+/* Hero: la misma entrada que hace GSAP (sube 22px y aparece, 0.6 s,
+   power2.out, 70 ms entre piezas) pero en CSS, para que el título se
+   pinte desde el primer render y no espere a que baje GSAP (LCP).
+   script.js deja fuera de GSAP todo lo que ya trae animación CSS.
+   Con "reducir movimiento" o .no-anim manda el !important de styles.css. */
+@keyframes flow-entra { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.has-js .hero-inner > .anim { animation: flow-entra .6s cubic-bezier(.33, 1, .68, 1) both; }
+.has-js .hero-inner > .anim:nth-child(2) { animation-delay: .07s; }
+.has-js .hero-inner > .anim:nth-child(3) { animation-delay: .14s; }
+.has-js .hero-inner > .anim:nth-child(4) { animation-delay: .21s; }
+
+/* ============================================================
+   HALLMARK · polish (29-dic-2026): que la home no se vea "hecha
+   con IA". Solo diseño: textos, links, ids y data-* intactos.
+   Se quedan: logo, paleta agua + menta, Inter Tight + la palabra
+   en EB Garamond itálica, menta solo en botones de compra.
+   Se van: luces radiales, nav translúcido con blur, píldoras en
+   etiquetas/nav/chips, MAYÚSCULAS espaciadas, íconos en "moneda",
+   número fantasma, palomitas en círculo, texto en degradado, el
+   "se levanta" en todo, radio único de 24 px, hero centrado.
+   ============================================================ */
+:root {
+  --hm-noche: #060F15;
+  --hm-noche-2: #0A171E;
+  --hm-panel: #0E1D25;
+  --hm-petroleo: #2D616F;
+  --hm-niebla: #9EB9BF;
+  --hm-hueso: #D3DFDA;
+  --hm-mut: #86A1A8;
+  --hm-linea: rgba(211, 223, 218, .12);
+  --hm-linea-2: rgba(211, 223, 218, .22);
+  --hm-campo: rgba(211, 223, 218, .46);   /* borde de campo a 3:1 sobre el panel */
+  --hm-r-caja: 14px;                      /* paneles */
+  --hm-r-control: 10px;                   /* campos */
+}
+html, body { overflow-x: clip; }
+
+/* Nav: sólido, sin blur; links como texto, no píldoras. */
+.nav, .nav.scrolled { background: var(--hm-noche); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.nav.scrolled { border-color: var(--hm-linea); }
+.nav-links { gap: 4px; }
+.nav-links a:not(.btn) {
+  border: 0; background: transparent; border-radius: 6px; padding: 9px 12px;
+  white-space: nowrap; transition: color .2s;
+}
+.nav-links a:not(.btn):hover { background: transparent; transform: none; color: var(--hm-hueso); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.nav-links a.btn-primary { margin-left: 12px; }
+
+/* Hero: sin luz, alineado a la izquierda, título con más peso. */
+.hero-glow { display: none; }
+.hero { padding: 112px 0 64px; }
+.hero-inner { max-width: var(--maxw); margin: 0 auto; text-align: left; }
+.hero-inner .lead { margin-left: 0; margin-right: 0; max-width: 680px; }
+.hero-inner .hero-cta { justify-content: flex-start; }
+.hero h1 { font-size: clamp(38px, 6.2vw, 78px); line-height: 1.02; max-width: 20ch; overflow-wrap: break-word; min-width: 0; }
+.hero h1 .grad { line-height: 1; }
+
+/* Etiquetas sobre títulos: texto normal, sin píldora ni mayúsculas. */
+.eyebrow, .kicker {
+  display: block; border: 0; background: transparent; padding: 0; border-radius: 0;
+  text-transform: none; letter-spacing: 0; font-weight: 500;
+  font-size: 16px; color: var(--hm-niebla); margin-bottom: 18px;
+}
+.proof-band { text-align: left; margin-top: 80px; }
+.proof-label { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.proof-logos { justify-content: flex-start; gap: 18px 48px; }
+
+/* Encabezados de sección a la izquierda (el CTA final sigue centrado). */
+.section-problem .container.center { text-align: left; margin-left: auto; margin-right: auto; max-width: var(--maxw); }
+.section-problem h2 { max-width: 24ch; font-size: clamp(32px, 4.8vw, 58px); }
+.section-problem p { max-width: 640px; }
+.section-head { text-align: left; margin-left: 0; max-width: 760px; }
+
+/* Escalera: frase normal con raya sólida, no mayúsculas con degradado. */
+.ladder {
+  justify-content: flex-start; margin: -24px 0 32px;
+  text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 15px; color: var(--hm-niebla);
+}
+.ladder i { width: 32px; background: var(--hm-linea-2); opacity: 1; }
+
+/* Tarjetas de camino: sin ícono en cuadro, sin número fantasma, sin
+   píldora, sin levantarse. */
+.prod-icon, .prod-num, .path-meta svg { display: none; }
+.prod-card, .syllabus, .card { border-radius: var(--hm-r-caja); }
+.syllabus { background: var(--hm-panel); border-color: transparent; box-shadow: none; }
+.prod-card { padding: 32px 28px 28px; border: 1px solid transparent; transition: border-color .2s; }
+.prod-card:hover { transform: none; box-shadow: none; border-color: var(--hm-linea-2); }
+.prod-tag {
+  background: transparent; border: 0; padding: 0; border-radius: 0;
+  text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 14px; color: var(--hm-niebla);
+  margin-bottom: 10px;
+}
+.prod-card h3 { font-size: 28px; }
+.prod-incluye, .label, .syllabus-title, .field label {
+  text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 14px; color: var(--hm-mut);
+}
+.path-meta { font-size: 14px; }
+
+/* Viñetas: raya corta, no palomita en círculo. */
+.prod-list li { padding-left: 22px; }
+.prod-list li::before {
+  top: .78em; width: 10px; height: 1px; border: 0; border-radius: 0; background: var(--hm-niebla);
+}
+.prod-list li::after { display: none; }
+
+/* Temario: números sólidos en cifra tabular, "6 módulos" como texto. */
+.syllabus .n {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  -webkit-text-fill-color: currentColor; color: var(--hm-mut);
+  font-size: 15px; font-weight: 500; line-height: 1.6; font-variant-numeric: tabular-nums;
+}
+.syllabus-head .prod-tag { color: var(--hm-mut); }
+.price { font-variant-numeric: tabular-nums; }
+.flow-num { background: none; -webkit-text-fill-color: currentColor; color: var(--hm-niebla); }
+
+/* Chips: una lista de texto, no seis píldoras. */
+.chips { gap: 8px 24px; }
+.chip { border: 0; background: transparent; padding: 0; border-radius: 0; font-weight: 500; font-size: 15px; color: var(--hm-hueso); }
+
+/* Pasos 01-04: separados por una raya arriba, sin cajas. */
+.mini-steps { gap: 20px; }
+.mini-step { border: 0; border-top: 1px solid var(--hm-linea-2); background: transparent; border-radius: 0; padding: 12px 0 0; }
+.mini-step b { letter-spacing: 0; font-weight: 500; color: var(--hm-mut); font-variant-numeric: tabular-nums; }
+
+/* Callout: sin franja de color a la izquierda. */
+.callout { border: 0; border-top: 1px solid var(--hm-linea-2); border-radius: 0; background: transparent; padding: 20px 0 0; }
+
+/* Formulario: campos con esquina de control y borde que se ve. */
+.field input, .field select { border-radius: var(--hm-r-control); border-color: var(--hm-campo); }
+.field textarea { border-radius: var(--hm-r-control); border-color: var(--hm-campo); }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--hm-niebla); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { border-color: var(--hm-campo); }
+.field input:disabled, .field select:disabled, .field textarea:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Botones: un solo cambio al pasar el mouse (color), sin levantarse. */
+.btn-primary:hover, .btn-ghost:hover { transform: none; }
+.btn-primary:hover { box-shadow: none; }
+.btn-ghost { background: transparent; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.detail-cta .btn-lg, .hero-cta .btn-lg { padding: 14px 28px; }
+
+/* Founder: un borde, sin sombra ni luz detrás. */
+.founder-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.founder-frame { border-radius: var(--hm-r-caja); box-shadow: none; background: var(--hm-panel); }
+
+/* Trayectoria: tarjetas alineadas a la izquierda, retrato sin halo. */
+.proof-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.proof-card { align-items: flex-start; text-align: left; border-radius: var(--hm-r-caja); padding: 28px; border-color: var(--hm-linea); transition: border-color .2s; }
+.proof-card:hover { transform: none; background: var(--surface); border-color: var(--hm-linea-2); }
+.proof-avatar { width: 88px; height: 88px; box-shadow: none; }
+.proof-card:hover .proof-avatar { border-color: var(--line-strong); }
+.proof-card-link { color: var(--hm-niebla); }
+.proof-card:hover .proof-card-link { color: var(--hm-hueso); text-decoration: underline; text-underline-offset: 4px; }
+
+/* CTA final: banda sólida, sin luz. */
+.section-cta { background: var(--hm-noche-2); border-top: 1px solid var(--hm-linea); }
+.contact-alt a { border-bottom-color: var(--hm-linea-2); }
+
+@media (max-width: 980px) {
+  .founder-grid { grid-template-columns: minmax(0, 1fr); }
+  .proof-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .hero { padding: 72px 0 48px; }
+  .proof-cards { grid-template-columns: minmax(0, 1fr); }
+  .proof-band { margin-top: 48px; }
+  .nav-links.open { background: var(--hm-noche-2); }
+  .nav-links a.btn-primary { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+}
+
+/* Lo que los scripts esconden con el atributo hidden se queda escondido. */
+[hidden] { display: none !important; }

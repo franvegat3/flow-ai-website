@@ -14,14 +14,47 @@
   <meta property="og:image" content="https://flowaigroup.com/assets/og-reto.png" />
   <meta property="og:locale" content="es_MX" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://flowaigroup.com/assets/og-reto.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://gtdelcbwazcgnzohxmcl.supabase.co" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&family=Playfair+Display:ital,wght@1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Fuentes auto-hospedadas (mismos archivos de Google Fonts): las dos del primer pantallazo se precargan. -->
+  <link rel="preload" href="/assets/fuentes/inter-tight-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fuentes/eb-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fuentes/fuentes.css" />
   <link rel="stylesheet" href="reto.css" />
   <link rel="stylesheet" href="chat-reto.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0e1a'/%3E%3Cpath d='M30 28h42M30 50h30M30 72h20' stroke='%2360a5fa' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="/assets/marca/flow-icono.svg" />
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Reto 30 Días de IA",
+    "description": "Construye tu primer agente de IA esta semana y uno nuevo cada día durante 30 días. 20 minutos al día, sin código, en español. Con Francisco Vega, Head of AI en Revolution.",
+    "url": "https://flowaigroup.com/reto/",
+    "inLanguage": "es",
+    "image": "https://flowaigroup.com/assets/og-reto.png",
+    "provider": {
+      "@type": "Organization",
+      "name": "Flow AI",
+      "url": "https://flowaigroup.com/"
+    },
+    "instructor": {
+      "@type": "Person",
+      "name": "Francisco Vega",
+      "sameAs": "https://www.linkedin.com/in/franciscovegateruggi/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "49",
+      "priceCurrency": "USD",
+      "category": "Subscription",
+      "url": "https://flowaigroup.com/reto/"
+    },
+    "hasCourseInstance": {
+      "@type": "CourseInstance",
+      "courseMode": "Online"
+    }
+  }
+  </script>
 </head>
 <body class="lp-page">
 
@@ -34,7 +67,7 @@
   <!-- NAV -->
   <header class="lp-nav">
     <div class="lp-nav__inner">
-      <a href="/" class="lp-nav__brand">Flow<span>AI</span></a>
+      <a href="/" class="lp-nav__brand"><img src="/assets/marca/flow-sobre-oscuro.svg" alt="Flow AI" width="104" height="33" /></a>
       <nav class="lp-nav__links">
         <a href="/">Inicio</a>
         <a href="/reto/">El reto</a>
@@ -63,7 +96,7 @@
     </div>
     <div class="lp-hero__media lp-hero__media--video">
       <div class="lp-phone">
-        <video id="videoHero" playsinline muted autoplay loop preload="metadata" poster="https://gtdelcbwazcgnzohxmcl.supabase.co/storage/v1/object/public/pauta/reto30/RETO30-f3.jpg" src="https://gtdelcbwazcgnzohxmcl.supabase.co/storage/v1/object/public/pauta/reto30/RETO30-f3.mp4"></video>
+        <video id="videoHero" playsinline muted autoplay loop preload="none" width="540" height="960" poster="/assets/reto/RETO30-f3-poster.webp" data-src="/assets/reto/RETO30-f3-web.mp4"></video>
         <button class="lp-sound" type="button" aria-pressed="false" aria-label="Activar sonido">🔇 Activar sonido</button>
       </div>
       <p class="lp-hero__caption">53 segundos: un agente que revisa mi correo, construido en vivo con cronómetro.</p>
@@ -637,7 +670,7 @@
   <!-- FOOTER -->
   <footer class="lp-foot">
     <div class="lp-foot__inner">
-      <span class="lp-foot__brand">Flow<span>AI</span></span>
+      <span class="lp-foot__brand"><img src="/assets/marca/flow-chico-sobre-oscuro.svg" alt="Flow AI" width="72" height="23" /></span>
       <span>© <span id="year">2026</span> Flow AI · Francisco Vega · <a class="footer-priv" href="/privacidad/">Privacidad</a></span>
       <span>Convertimos empresas en AI-native.</span>
     </div>

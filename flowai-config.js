@@ -33,9 +33,11 @@ window.FLOW = {
   PRECIO_MXN_APROX: '900',
   MIEMBROS: '31',
 
-  /* Videos de la landing (bucket público `pauta` de Supabase). */
-  VIDEO_HERO_URL: 'https://gtdelcbwazcgnzohxmcl.supabase.co/storage/v1/object/public/pauta/reto30/RETO30-f3.mp4',
-  VIDEO_HERO_POSTER: 'https://gtdelcbwazcgnzohxmcl.supabase.co/storage/v1/object/public/pauta/reto30/RETO30-f3.jpg',
+  /* Videos de la landing. El hero se sirve local y ligero (540x960,
+     ~1.9 MB, 29-dic-2026); el original pesado sigue en el bucket
+     público `pauta` de Supabase (RETO30-f3.mp4 / .jpg), sin tocar. */
+  VIDEO_HERO_URL: '/assets/reto/RETO30-f3-web.mp4',
+  VIDEO_HERO_POSTER: '/assets/reto/RETO30-f3-poster.webp',
   VIDEO_VSL_URL: 'https://gtdelcbwazcgnzohxmcl.supabase.co/storage/v1/object/public/pauta/reto30/VSL-reto30.mp4',
 
   /* Interruptor de campaña.
