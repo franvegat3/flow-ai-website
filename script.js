@@ -40,7 +40,12 @@ if (!window.gsap || reduceMotion) {
   gsap.registerPlugin(ScrollTrigger);
 
   // Reveal con stagger por lotes (entrada suave, ease-out, ~50-70ms entre items)
-  ScrollTrigger.batch(".anim", {
+  // Lo que ya entra con animación CSS (el hero de la home, inicio.css) no
+  // espera a GSAP: así el título pinta desde el primer render (LCP).
+  const porRevelar = gsap.utils.toArray(".anim").filter(
+    (el) => getComputedStyle(el).animationName === "none"
+  );
+  ScrollTrigger.batch(porRevelar, {
     start: "top 88%",
     onEnter: (batch) =>
       gsap.to(batch, {

@@ -16,13 +16,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://flowaigroup.com/assets/og-reto.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="image" href="/assets/reto/RETO30-f3-poster.webp" type="image/webp" fetchpriority="high" />
-  <!-- Fuentes sin bloquear el primer render (display=swap ya estaba): -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" /></noscript>
+  <!-- Fuentes auto-hospedadas (mismos archivos de Google Fonts): las dos del primer pantallazo se precargan. -->
+  <link rel="preload" href="/assets/fuentes/inter-tight-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fuentes/eb-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fuentes/fuentes.css" />
   <link rel="stylesheet" href="reto.css" />
   <link rel="stylesheet" href="chat-reto.css">
   <link rel="icon" type="image/svg+xml" href="/assets/marca/flow-icono.svg" />
