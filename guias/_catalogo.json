@@ -5604,5 +5604,157 @@
    "prompts"
   ],
   "min": 6
+ },
+ {
+  "slug": "maquina-de-clips-de-twitch-con-claude-code",
+  "titulo": "Tu máquina de clips de Twitch con Claude Code",
+  "desc": "Saca clips verticales con subtítulos detectando picos del chat con TwitchDownloader y Whisper. Gratis en tu compu y con el prompt listo.",
+  "seo": "Cómo armar una máquina local de clips de Twitch con Claude Code, TwitchDownloaderCLI, FFmpeg y Whisper detectando picos del chat cada 10 segundos. Prompt listo para copiar. Guía de Francisco Vega, Flow AI.",
+  "lead": "El chat de un directo ya marca los mejores momentos por ti. Conecta TwitchDownloader y Whisper a Claude Code y saca una carpeta de clips verticales sin ver horas de video.",
+  "badge": "Claude Code",
+  "tool": [
+   "claude-code",
+   "video"
+  ],
+  "topic": [
+   "contenido",
+   "automatizacion"
+  ],
+  "min": 7
+ },
+ {
+  "slug": "videos-animados-con-claude-code",
+  "titulo": "Cómo hacer videos animados con Claude Code",
+  "desc": "Carpetas, herramientas abiertas, 3 estilos de animación y los 3 prompts exactos para pasar de un guion o voz a un video animado terminado.",
+  "seo": "Workflow completo para crear videos animados con Claude Code, HyperFrames, yt-dlp y earshot: estructura de carpetas, estilos de animación y los 3 prompts completos. Guía de Francisco Vega, Flow AI.",
+  "lead": "No necesitas After Effects para sacar motion graphics limpios. Arma tu carpeta Animador de IA, fija tu estilo con referencias y aprueba el storyboard antes de renderizar.",
+  "badge": "Creativo",
+  "tool": [
+   "claude-code",
+   "video"
+  ],
+  "topic": [
+   "contenido",
+   "creativo"
+  ],
+  "min": 8
+ },
+ {
+  "slug": "editar-videos-con-claude-code",
+  "titulo": "Cómo editar videos con Claude Code paso a paso",
+  "desc": "Estructura de carpetas, 3 estilos de edición, reglas de efectos de sonido y los 3 prompts completos para cortar, subtitular y animar tus videos.",
+  "seo": "Guía paso a paso para editar videos en local con Claude Code, Whisper, HyperFrames, FFmpeg y earshot: estilos de edición, efectos de sonido y los 3 prompts listos. Guía de Francisco Vega, Flow AI.",
+  "lead": "Suelta tu grabación cruda en una carpeta y deja que Claude quite silencios, ponga subtítulos sincronizados y agregue animaciones respetando tu estilo de edición.",
+  "badge": "Claude Code",
+  "tool": [
+   "claude-code",
+   "video"
+  ],
+  "topic": [
+   "contenido",
+   "automatizacion"
+  ],
+  "min": 8
+ },
+ {
+  "slug": "ecc-72-agentes-para-claude-code",
+  "titulo": "ECC: convierte a Claude Code en un equipo de agentes",
+  "desc": "El sistema abierto de Affaan Mustafa: planeación, pruebas, revisión independiente y memoria entre sesiones. Link oficial y prompt de instalación.",
+  "seo": "Qué es ECC (affaan-m/ECC), cómo instalar el plugin oficial ecc@ecc en Claude Code en dos líneas y el prompt para correr el ciclo completo de planeación, pruebas y revisión. Guía de Francisco Vega, Flow AI.",
+  "lead": "Si el mismo agente escribe y se revisa solo, siempre se saca diez. ECC divide el trabajo en especialistas con contexto fresco y guarda lo aprendido para el día siguiente.",
+  "badge": "Agentes",
+  "tool": [
+   "claude-code"
+  ],
+  "topic": [
+   "agentes",
+   "skills"
+  ],
+  "min": 6
+ },
+ {
+  "slug": "5-conectores-para-editar-videos-con-claude-code",
+  "titulo": "5 conectores gratis para editar videos con Claude Code",
+  "desc": "HyperFrames, Whisper, yt-dlp, mcp-for-blender y earshot: qué hace cada uno, sus links oficiales y el prompt maestro para instalarlos juntos.",
+  "seo": "Los 5 conectores gratuitos y de código abierto para editar videos con Claude Code: HyperFrames, Whisper, yt-dlp, mcp-for-blender y earshot, con prompt de instalación. Guía de Francisco Vega, Flow AI.",
+  "lead": "De fábrica Claude Code edita a ciegas y sin oídos. Con estas cinco herramientas abiertas anima, transcribe, estudia referencias, modela en 3D y diseña el audio.",
+  "badge": "Recursos",
+  "tool": [
+   "claude-code",
+   "video"
+  ],
+  "topic": [
+   "contenido",
+   "creativo"
+  ],
+  "min": 7
+ },
+ {
+  "slug": "12-funciones-nuevas-de-claude",
+  "titulo": "12 funciones nuevas de Claude y cómo prender cada una",
+  "desc": "Instalar como app, conectores, Sheets, Whiteboards, Meetings y otras 7 funciones recién lanzadas por Anthropic con los pasos para activarlas.",
+  "seo": "Las 12 funciones nuevas de Claude lanzadas entre noviembre y diciembre de 2026: Claude Apps, Sheets, Whiteboards, Meetings, Outlook, Plugins y más, con cómo activar cada una. Guía de Francisco Vega, Flow AI.",
+  "lead": "Claude dejó de ser solo una caja de texto. Aquí están las doce funciones más recientes de Anthropic, en qué plan vienen y dónde prender cada una.",
+  "badge": "Novedades",
+  "tool": [
+   "claude",
+   "claude-code"
+  ],
+  "topic": [
+   "novedades",
+   "productividad"
+  ],
+  "min": 8
+ },
+ {
+  "slug": "10-apps-que-puedes-hacer-hoy-con-claude",
+  "titulo": "10 apps que puedes hacer hoy con Claude Desktop",
+  "desc": "Instala artefactos como apps reales en Mac, Windows o Linux. Diez ideas prácticas de negocio y productividad con sus 10 prompts listos para copiar.",
+  "seo": "10 apps de escritorio que puedes crear hoy con Claude Apps (Instalar como app) en Mac, Windows o Linux, cada una con su prompt completo listo para copiar. Guía de Francisco Vega, Flow AI.",
+  "lead": "Lo que Claude arma en un chat ya se instala en tu computadora con ventana, ícono, notificaciones y atajos. Aquí tienes diez apps útiles con su prompt exacto.",
+  "badge": "Construye",
+  "tool": [
+   "claude"
+  ],
+  "topic": [
+   "productividad",
+   "negocio"
+  ],
+  "min": 10
+ },
+ {
+  "slug": "3-herramientas-gratis-de-sonido-para-claude-code",
+  "titulo": "3 herramientas gratis de sonido para Claude Code",
+  "desc": "Openverse, Real SFX y earshot: los links oficiales, en qué orden combinarlas y el prompt para que tus videos editados con IA suenen profesionales.",
+  "seo": "Cómo arreglar el audio de tus videos editados con Claude Code usando 3 herramientas gratuitas: Openverse, Real SFX y earshot, con links oficiales y prompt de instalación. Guía de Francisco Vega, Flow AI.",
+  "lead": "Claude edita bien la imagen, pero sin herramientas inventa el sonido. Combina un banco abierto de millones de audios, una skill de colocación exacta y oídos locales en CPU.",
+  "badge": "Recursos",
+  "tool": [
+   "claude-code",
+   "video"
+  ],
+  "topic": [
+   "contenido",
+   "creativo"
+  ],
+  "min": 6
+ },
+ {
+  "slug": "segundo-cerebro-independiente-para-cualquier-ia",
+  "titulo": "Cómo armar un segundo cerebro independiente de cualquier IA",
+  "desc": "Deja de perder tu contexto cuando cambia el modelo ganador. Estructura de carpetas en Markdown, AGENTS.md y prompts para usarlo con Claude o Gemini.",
+  "seo": "Guía paso a paso para armar un segundo cerebro en archivos Markdown separado de cualquier modelo de IA, con AGENTS.md, CLAUDE.md y GEMINI.md. Guía de Francisco Vega, Flow AI.",
+  "lead": "Hoy va ganando un modelo y en tres meses ganará otro. Guarda todo tu contexto en una carpeta de archivos planos y conéctala al modelo que te convenga cada día.",
+  "badge": "Flujo",
+  "tool": [
+   "claude",
+   "gemini",
+   "multi"
+  ],
+  "topic": [
+   "productividad",
+   "negocio"
+  ],
+  "min": 7
  }
 ]

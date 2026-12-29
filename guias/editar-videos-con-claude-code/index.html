@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo editar videos con Claude Code paso a paso — Guías Flow AI</title>
+  <meta name="description" content="Guía paso a paso para editar videos en local con Claude Code, Whisper, HyperFrames, FFmpeg y earshot: estilos de edición, efectos de sonido y los 3 prompts listos. Guía de Francisco Vega, Flow AI." />
+
+  <link rel="canonical" href="https://flowaigroup.com/guias/editar-videos-con-claude-code/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Cómo editar videos con Claude Code paso a paso" />
+  <meta property="og:description" content="Estructura de carpetas, 3 estilos de edición, reglas de efectos de sonido y los 3 prompts completos para cortar, subtitular y animar tus videos." />
+  <meta property="og:url" content="https://flowaigroup.com/guias/editar-videos-con-claude-code/" />
+  <meta property="og:image" content="https://flowaigroup.com/assets/og-guias.png" />
+  <meta property="og:locale" content="es_MX" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../guias.css" />
+  <link rel="icon" type="image/svg+xml" href="/assets/marca/flow-icono.svg" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img class="brand-logo" src="/assets/marca/flow-sobre-oscuro.svg" alt="Flow AI" width="104" height="33" />
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/reto/">Reto 30 días</a>
+        <a href="/guias/">Guías gratis</a>
+        <a href="/#soluciones">Soluciones</a>
+        <a href="/reto/" class="btn btn-sm btn-primary">Entrar al reto</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">☰</button>
+    </div>
+  </header>
+
+  <!-- CABECERA DE LA GUÍA -->
+  <section class="guide-head">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="crumb"><a href="/guias/">Guías gratuitas</a> <span aria-hidden="true">/</span> Contenido</p>
+      <div class="guide-tags"><span class="tag">Claude Code</span><span class="tag">Video e imagen</span><span class="tag">Contenido</span><span class="tag">Automatización</span></div>
+      <h1>Cómo editar videos con Claude Code paso a paso</h1>
+      <p class="lead">Suelta tu grabación cruda en una carpeta y deja que Claude quite silencios, ponga subtítulos sincronizados y agregue animaciones respetando tu estilo de edición.</p>
+      <p class="byline">Por Francisco Vega · Flow AI · Lectura de 8 minutos</p>
+    </div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <main class="container">
+    <article class="prose">
+
+<p>Editar un video hablado de sesenta segundos suele llevar más tiempo que grabarlo: quitar silencios, acomodar subtítulos que no tapen la cara, meter apoyo visual en los momentos clave y nivelar el audio. Con Claude Code en tu computadora puedes automatizar el 90% de ese trabajo repetitivo, siempre que le armes bien el taller desde el día uno.</p>
+
+      <p>En esta guía tienes todo lo que necesitas: la estructura de carpetas, los tres prompts completos para instalar herramientas, fijar tu estilo y editar tus grabaciones crudas, además de tres estilos de edición listos para copiar y las reglas básicas de efectos de sonido para que tus videos no suenen planos ni saturados.</p>
+
+      <h2>Paso 1: prepara tu carpeta de edición local</h2>
+
+      <p>Igual que con animación, esto corre en Claude Code de escritorio (<a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>), nunca en la versión web. Crea una carpeta llamada <code>Editor de IA</code> y adentro haz tres subcarpetas:</p>
+
+      <ul>
+        <li><code>Videos crudos</code>: donde sueltas el archivo directo de tu celular o cámara, sin cortar nada.</li>
+        <li><code>Referencias</code>: donde guardas los links o ejemplos de creadores cuyo ritmo y subtítulos te gustan, más tu archivo de estilo.</li>
+        <li><code>Exports</code>: donde Claude deja cada versión editada lista para revisar.</li>
+      </ul>
+
+      <h2>Paso 2: instala el kit de edición con el Prompt 1</h2>
+
+      <p>Claude edita combinando cinco piezas gratuitas y abiertas: <strong>Whisper</strong> (<a href="https://github.com/openai/whisper" target="_blank" rel="noopener">openai/whisper</a>) para escuchar tu grabación palabra por palabra, <strong>FFmpeg</strong> (<a href="https://ffmpeg.org/" target="_blank" rel="noopener">ffmpeg.org</a>) para cortar silencios y ensamblar video, <strong>HyperFrames</strong> (<a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">heygen-com/hyperframes</a>) para subtítulos animados y gráficas, <strong>yt-dlp</strong> (<a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">yt-dlp/yt-dlp</a>) para estudiar referencias, y <strong>earshot</strong> (<a href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener">Leonxlnx/earshot</a>) junto con <strong>Real SFX</strong> (<a href="https://github.com/Clipwing/skills/tree/main/skills/real-sfx" target="_blank" rel="noopener">Clipwing/skills</a>) para el diseño sonoro.</p>
+
+      <pre><code>Vas a trabajar dentro de esta carpeta "Editor de IA" como mi editor de video en local.
+
+Verifica e instala lo siguiente en mi computadora:
+1. Comprueba Python 3, Node.js y FFmpeg. Si falta alguno, ayúdame a instalarlo.
+2. Instala Whisper (o faster-whisper) para transcripción con marcas de tiempo por palabra.
+3. Instala HyperFrames como skill con: npx skills add heygen-com/hyperframes
+4. Instala yt-dlp para poder analizar videos de referencia.
+5. Instala earshot (https://github.com/Leonxlnx/earshot) para efectos de sonido y evaluación de audio.
+6. Confirma que existen las carpetas "Videos crudos", "Referencias" y "Exports".
+
+Cuando termines, muéstrame qué quedó listo y haz una prueba rápida confirmando que Whisper y FFmpeg responden bien.</code></pre>
+
+      <h2>Paso 3: define tus estilos de edición</h2>
+
+      <p>La diferencia entre un video que la gente desliza al segundo dos y uno que se queda viendo está en las decisiones repetibles: cuándo cortar, cómo entran los subtítulos y cada cuánto cambia algo en pantalla. Copia uno de estos tres estilos en <code>Referencias/estilo-edicion.md</code> o usa el Prompt 2 para extraer el de un creador que ya admires.</p>
+
+      <div class="plugin-card">
+        <h3>1. Directo y Limpio (estilo educativo)</h3>
+        <p>Cortes secos que eliminan silencios mayores a 0.35 segundos y muletillas largas. Zoom sutil del 100% al 108% cada vez que cambia una idea. Subtítulos blancos en sans-serif bold, máximo tres palabras por línea, ubicados en el tercio medio-bajo sin tapar los botones de Instagram o TikTok. Tarjeta visual simple solo cuando se nombra un número o herramienta.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> fundadores, expertos, consultores y contenido de autoridad.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>2. Ritmo Alto con Apoyo Visual</h3>
+        <p>Silencios cortados a 0.2 segundos. Cada tres a cuatro segundos entra un elemento gráfico en HyperFrames: una palabra clave grande, una comparación en dos columnas o una captura anotada. Subtítulos dinámicos que resaltan la palabra activa con tu color de marca.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> tutoriales rápidos de IA, noticias de industria y listas numeradas.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>3. Conversacional Minimalista</h3>
+        <p>Conserva pausas naturales de hasta 0.5 segundos para que no suene robotizado. Cero efectos llamativos; subtítulos pequeños y limpios, una sola barra de título discreta en los primeros tres segundos para contextualizar el tema y audio cálido sin música invasiva.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> reflexiones, historias personales y clips sacados de entrevistas o podcasts.</p>
+      </div>
+
+      <h3>Prompt 2: extraer el estilo de tus referencias</h3>
+
+      <pre><code>Analiza los videos o links que dejé en la carpeta Referencias:
+[pega aquí 2 o 3 links de Reels o Shorts cuya edición te guste]
+
+Descárgalos con yt-dlp, extrae fotogramas y mide:
+1. Cada cuántos segundos hay un corte o cambio visual.
+2. Posición, tamaño, tipografía y cantidad de palabras por bloque de los subtítulos.
+3. Qué tipo de apoyos gráficos usan (tarjetas, flechas, texto completo, zoom).
+4. Cómo manejan la música de fondo y los efectos de sonido.
+
+Guarda las reglas resultantes en Referencias/estilo-edicion.md para aplicarlo de forma consistente a mis videos crudos.</code></pre>
+
+      <h2>Reglas de efectos de sonido para que no suene amateur</h2>
+
+      <p>La mayoría arruina un buen video metiendo efectos fuertes en cada corte. Menos es más. Sigue estas cuatro reglas en tu flujo:</p>
+
+      <ul>
+        <li><strong>Un efecto por cambio real, no por frase.</strong> Usa un <code>whoosh</code> suave cuando entra una tarjeta nueva o cambia de bloque, un <code>pop</code> o <code>click</code> discreto cuando aparece un texto o número clave, y un <code>riser</code> corto solo antes del punto más importante.</li>
+        <li><strong>Respeta la jerarquía de volumen.</strong> La voz manda siempre. Los efectos de sonido van entre 12 y 18 dB por debajo de la voz, y la música de fondo entre 20 y 26 dB por debajo para que nunca compita con lo que dices.</li>
+        <li><strong>Prefiere grabaciones reales.</strong> Busca en <a href="https://openverse.org/" target="_blank" rel="noopener">Openverse</a> (revisando la licencia de cada archivo) o usa Real SFX y earshot en lugar de tonos sintéticos estridentes.</li>
+        <li><strong>Corta el efecto justo donde acaba la transición.</strong> Una cola larga de sonido encima de la siguiente frase ensucia el ritmo.</li>
+      </ul>
+
+      <div class="cta-curso">
+        <p><strong>El día 15 del reto armas tu máquina de contenido completa:</strong> desde investigar qué temas jalan hasta bajar el guion y producir piezas terminadas cada semana. <a href="/reto/">Ver el reto →</a></p>
+      </div>
+
+      <h2>Paso 4: edita tu video crudo con el Prompt 3</h2>
+
+      <p>Suelta tu grabación en <code>Videos crudos</code> y pega este prompt en Claude Code:</p>
+
+      <pre><code>Toma el video [nombre-del-archivo.mp4] de la carpeta "Videos crudos" y edítalo siguiendo Referencias/estilo-edicion.md.
+
+Hazlo en este orden:
+1. Transcribe el audio completo con Whisper obteniendo tiempos exactos por palabra.
+2. Detecta silencios largos, repeticiones o tomas falsas y muéstrame la lista de cortes propuestos antes de renderizar.
+3. Una vez que confirme los cortes, genera el corte limpio con FFmpeg en 1080x1920 y normaliza la voz.
+4. Agrega los subtítulos y las animaciones clave con HyperFrames respetando las zonas seguras de Reels y TikTok (sin tapar márgenes derecho e inferior).
+5. Coloca efectos de sonido sutiles solo en los cambios de bloque o aparición de gráficas usando earshot, cuidando que queden muy por debajo de la voz.
+6. Exporta el archivo final en Exports/ y dime qué partes debería revisar. Si quiero cambiar un corte, un subtítulo o un efecto, lo ajustaremos directo sobre este proyecto.</code></pre>
+
+      <h2>Cómo se ve en una operación real</h2>
+
+      <p>Un creador o director comercial que graba diez videos de un minuto el lunes por la mañana suele esperar tres días a que regresen de edición. Con esta carpeta armada, deja los diez archivos en <code>Videos crudos</code>, aprueba los cortes propuestos en diez minutos y Claude procesa subtítulos, gráficas y audio mientras el equipo trabaja en otra cosa. Si un subtítulo quedó mal escrito o un corte se siente brusco, se corrige con una sola instrucción de texto.</p>
+
+      <h2>El error que comete todo el mundo</h2>
+
+      <p>Grabar con mal audio esperando que la IA lo salve en edición. Whisper transcribe peor cuando hay eco o ruido de calle, los cortes de silencio se comen finales de palabra y ningún efecto arregla una voz lejana. Un micrófono de solapa sencillo y un cuarto sin eco duplican la calidad de todo este flujo. Si quieres profundizar en el audio, revisa <a href="/guias/3-herramientas-gratis-de-sonido-para-claude-code/">las 3 herramientas gratis de sonido</a>.</p>
+
+      <!-- CTA al reto: va justo donde se acaba de leer la guía,
+           que es el único momento en que alguien ya vio de qué
+           tamaño es lo que sé y todavía tiene el tema en la cabeza. -->
+      <aside class="cta-reto">
+        <p class="cta-reto-ojo">Reto 30 Días de IA</p>
+        <h3>Esta guía te enseña uno. El reto te hace construir treinta.</h3>
+        <p class="cta-reto-sub">Un sistema por día durante un mes, con la demostración en pantalla y el archivo listo para conectarlo a lo tuyo. Dentro de Flow AI Academy, en español, desde $<span data-precio>49</span> USD <span data-periodo>al mes</span>.</p>
+        <div class="cta-reto-fila">
+          <a href="/reto/" class="btn btn-primary">Ver el reto</a>
+          <span class="cta-reto-nota">Empiezas con la prueba gratis. Cancelas con un clic.</span>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <h4>Combínala con estas</h4>
+        <div class="stack-links">
+          <a href="/guias/que-no-se-note-que-lo-escribio-la-ia/" class="stack-link">
+            <span>Que no se note que lo escribió la IA →</span>
+            <small>Wikipedia tiene una página con las señales de un texto escrito por IA. Dos prompts la convierten en reglas permanentes para Claude o ChatGPT.</small>
+          </a>
+          <a href="/guias/skill-que-ve-youtube-por-ti/" class="stack-link">
+            <span>La skill que ve YouTube por ti →</span>
+            <small>Una skill que se ve el video completo —lo visual y el audio— para que puedas hacerle ingeniería inversa a un creador viral y sacar el paso a paso de cualquier video.</small>
+          </a>
+          <a href="/guias/" class="stack-link">
+            <span>Ver todas las guías →</span>
+            <small>La biblioteca completa de Flow AI, filtrable por herramienta y por tema.</small>
+          </a>
+          <a href="/#contacto" class="stack-link">
+            <span>Que lo implementemos contigo →</span>
+            <small>Si quieres esto dentro de tu operación y no solo en tu cuenta personal.</small>
+          </a>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- CAPTURA -->
+    <section class="optin">
+      <h2>Una guía nueva cada semana</h2>
+      <p>Sistemas de IA que ya están corriendo en operaciones reales, explicados paso a paso. Sin relleno y sin teoría.</p>
+      <form class="optin-form" data-fuente="guia" novalidate>
+        <input type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required aria-label="Tu correo" />
+        <button type="submit" class="btn btn-primary">Recibir las guías</button>
+      </form>
+      <p class="optin-msg" role="status" aria-live="polite"></p>
+      <p class="optin-note">Se cancela con un clic. Tu correo no se comparte con nadie.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand"><img class="brand-logo" src="/assets/marca/flow-chico-sobre-oscuro.svg" alt="Flow AI" width="72" height="23" /></span>
+      <span>© <span id="year"></span> Flow AI · Francisco Vega · <a class="footer-priv" href="/privacidad/">Privacidad</a></span>
+      <span class="footer-tag">Convertimos empresas en AI-native.</span>
+    </div>
+  </footer>
+
+  <script src="../../flowai-config.js"></script>
+  <script src="../../atribucion.js"></script>
+  <script src="../../datos.js"></script>
+  <script src="../../tracking.js"></script>
+  <script src="../../flowai.js"></script>
+  <script src="../guias.js"></script>
+  <script src="../../reto-popup.js"></script>
+  <script src="../../optin.js"></script>
+</body>
+</html>

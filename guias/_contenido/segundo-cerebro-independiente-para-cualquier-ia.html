@@ -1,0 +1,85 @@
+      <p>En la carrera de los modelos de IA, el primer lugar cambia cada pocos meses. En noviembre de 2026 Google rebasó a Claude en gasto dentro de OpenRouter gracias al lanzamiento de Gemini 4 Neon, compitiendo fuerte en inteligencia, velocidad y costo frente a Opus 5.5. Mañana volverá a cambiar el líder, y seis meses después saldrá otro modelo todavía mejor.</p>
+
+      <p>Si tu negocio, tus procesos y tu contexto viven atrapados dentro del historial de chats de una sola aplicación, cada vez que sale un modelo mejor pierdes todo lo que ya le habías enseñado. La salida no es casarte con un proveedor ni mudarte cada mes: es construir un <strong>segundo cerebro independiente</strong> en una carpeta local de archivos de texto plano que cualquier modelo pueda leer hoy y dentro de dos años.</p>
+
+      <h2>La regla de oro: contexto tuyo, modelo intercambiable</h2>
+
+      <p>Un segundo cerebro que sobrevive a los cambios de modelo cumple tres condiciones simples:</p>
+
+      <ul>
+        <li><strong>Vive en archivos Markdown (<code>.md</code>) en tu computadora.</strong> Texto plano puro. No depende de formatos cerrados, bases de datos propietarias ni de que una app siga existiendo.</li>
+        <li><strong>Está organizado por carpetas claras de tu operación.</strong> Quién eres, cómo hablas, tus clientes, tus proyectos activos y tus procesos repetibles.</li>
+        <li><strong>Tiene un archivo mapa en la raíz.</strong> Un índice corto que le explica a cualquier modelo —Claude Code, Gemini CLI, Codex o el que salga mañana— qué hay en cada carpeta y qué reglas debe seguir al trabajar contigo.</li>
+      </ul>
+
+      <h2>Paso 1: arma la estructura base de tu carpeta</h2>
+
+      <p>Crea una carpeta llamada <code>mi-cerebro</code> (puedes abrirla con <a href="https://obsidian.md/" target="_blank" rel="noopener">Obsidian</a> si te gusta ver tus notas bonitas, o con cualquier editor de texto). Adentro crea exactamente estas cinco subcarpetas y un archivo índice:</p>
+
+      <pre><code>mi-cerebro/
+├── AGENTS.md           # Mapa maestro para cualquier modelo (y enlace a CLAUDE.md / GEMINI.md)
+├── 01-identidad/
+│   ├── sobre-mi.md     # Quién eres, qué haces, decisiones y estilo de trabajo
+│   └── voz.md          # Cómo escribes, qué palabras usas y cuáles evitas
+├── 02-negocio/
+│   ├── oferta.md       # Productos, servicios, precios y cliente ideal
+│   └── procesos.md     # Cómo operas ventas, entregas y soporte
+├── 03-clientes/
+│   └── plantilla-cliente.md
+├── 04-proyectos/
+│   └── activos.md      # Lista viva de lo que está corriendo esta semana
+└── 05-aprendizajes/
+    └── decisiones.md   # Qué funcionó, qué falló y por qué</code></pre>
+
+      <div class="callout-box">
+        <p><strong>El truco para usar dos modelos sobre la misma carpeta:</strong> mantén tus instrucciones principales en un solo archivo (<code>AGENTS.md</code>) y haz que <code>CLAUDE.md</code> y <code>GEMINI.md</code> apunten a ese mismo archivo (o usa un enlace simbólico). Así actualizas tus reglas una sola vez y tanto Claude como Gemini leen exactamente el mismo contexto.</p>
+      </div>
+
+      <h2>Paso 2: llena lo mínimo viable en 30 minutos</h2>
+
+      <p>No intentes documentar toda tu vida el primer día. Solo cuatro archivos generan el 80% del valor desde la primera semana:</p>
+
+      <ol>
+        <li><strong><code>01-identidad/sobre-mi.md</code>:</strong> tu rol, tu empresa, tus metas de los próximos 90 días y cómo te gusta recibir respuestas (cortas, directas, con opciones). Si quieres una plantilla profunda, revisa <a href="/guias/archivo-sobre-mi/">la guía del archivo "sobre mí"</a>.</li>
+        <li><strong><code>01-identidad/voz.md</code>:</strong> pega tres mensajes reales que tú hayas escrito (un correo, un mensaje de WhatsApp y una publicación) y anota cinco frases que nunca dirías.</li>
+        <li><strong><code>02-negocio/oferta.md</code>:</strong> qué vendes, cuánto cuesta, qué problema resuelve y cuáles son las tres objeciones más comunes de tus clientes.</li>
+        <li><strong><code>04-proyectos/activos.md</code>:</strong> tus cinco prioridades reales de esta semana, con estatus y siguiente paso.</li>
+      </ol>
+
+      <h2>Paso 3: crea el cerebro y llénalo con una entrevista</h2>
+
+      <p>En lugar de quedarte viendo una hoja en blanco, abre tu carpeta vacía en Claude Code o Gemini y pega este prompt para que el propio modelo arme las carpetas y te entreviste:</p>
+
+      <pre><code>Quiero construir mi segundo cerebro independiente de cualquier modelo de IA dentro de esta carpeta.
+
+Haz esto en dos fases:
+Fase 1 (estructura):
+- Crea las carpetas 01-identidad, 02-negocio, 03-clientes, 04-proyectos y 05-aprendizajes.
+- Crea el archivo maestro AGENTS.md explicando el mapa de la carpeta, y crea CLAUDE.md y GEMINI.md indicando que lean primero AGENTS.md antes de responder.
+
+Fase 2 (entrevista para llenarlo):
+- Hazme 12 preguntas, UNA A LA VEZ, para capturar: quién soy, cómo funciona mi negocio, cómo hablo y cuáles son mis 3 proyectos clave actuales.
+- Cuando termine de contestar, redacta los archivos sobre-mi.md, voz.md, oferta.md y activos.md en español claro y directo, sin relleno.
+- Muéstrame un resumen de lo que guardaste y dime qué faltó.</code></pre>
+
+      <h2>Paso 4: cómo mandar el mismo contexto al modelo que vaya ganando</h2>
+
+      <p>Una vez que tu carpeta vive en tu computadora, el flujo diario cambia por completo:</p>
+
+      <ul>
+        <li><strong>Para programar, revisar código o automatizar archivos:</strong> abres la carpeta con el agente que mejor rinda en código hoy (por ejemplo Claude Code) y ya conoce tus proyectos sin explicarle nada.</li>
+        <li><strong>Para tareas rápidas, análisis largo o investigación barata:</strong> apuntas a la misma carpeta desde Gemini (o vía <a href="https://openrouter.ai/" target="_blank" rel="noopener">OpenRouter</a> si usas herramientas multi-modelo) y obtiene el mismo contexto al instante.</li>
+        <li><strong>Para respaldarlo gratis:</strong> guarda tu carpeta en un repositorio privado de Git (sin contraseñas ni llaves) o en tu nube personal. Así nunca pierdes historial aunque cambies de computadora.</li>
+      </ul>
+
+      <div class="cta-curso">
+        <p><strong>En los primeros días del Reto 30 Días de IA armas tu segundo cerebro desde cero:</strong> con estructura, memoria viva y agentes que lo consultan todos los días. <a href="/reto/">Ver el reto →</a></p>
+      </div>
+
+      <h2>Cómo se ve en una operación real</h2>
+
+      <p>Un director comercial lleva sus veinte cuentas principales dentro de <code>03-clientes/</code>, un archivo Markdown por cliente con historial de juntas, precios acordados y objeciones. Antes de una llamada importante, le pide al modelo más rápido del momento que lea el archivo del cliente y <code>oferta.md</code> y le prepare tres argumentos de cierre en diez segundos. Si mañana cambia de suscripción o combina dos modelos, sus veinte expedientes siguen intactos en su disco.</p>
+
+      <h2>El error que comete todo el mundo</h2>
+
+      <p>Meter contraseñas, llaves de API o datos bancarios dentro de las notas del segundo cerebro, o acumular cientos de artículos guardados que nadie actualiza. Tu segundo cerebro no es un archivo muerto ni una bóveda de contraseñas: es un manual vivo de tu trabajo actual. Dedica diez minutos cada viernes a actualizar <code>activos.md</code> y archivar lo terminado. Si quieres comparar este enfoque con Proyectos de Claude y Obsidian, lee <a href="/guias/3-formas-de-segundo-cerebro/">3 formas de armar un segundo cerebro con IA</a>.</p>

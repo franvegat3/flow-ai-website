@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 conectores gratis para editar videos con Claude Code — Guías Flow AI</title>
+  <meta name="description" content="Los 5 conectores gratuitos y de código abierto para editar videos con Claude Code: HyperFrames, Whisper, yt-dlp, mcp-for-blender y earshot, con prompt de instalación. Guía de Francisco Vega, Flow AI." />
+
+  <link rel="canonical" href="https://flowaigroup.com/guias/5-conectores-para-editar-videos-con-claude-code/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="5 conectores gratis para editar videos con Claude Code" />
+  <meta property="og:description" content="HyperFrames, Whisper, yt-dlp, mcp-for-blender y earshot: qué hace cada uno, sus links oficiales y el prompt maestro para instalarlos juntos." />
+  <meta property="og:url" content="https://flowaigroup.com/guias/5-conectores-para-editar-videos-con-claude-code/" />
+  <meta property="og:image" content="https://flowaigroup.com/assets/og-guias.png" />
+  <meta property="og:locale" content="es_MX" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../guias.css" />
+  <link rel="icon" type="image/svg+xml" href="/assets/marca/flow-icono.svg" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img class="brand-logo" src="/assets/marca/flow-sobre-oscuro.svg" alt="Flow AI" width="104" height="33" />
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/reto/">Reto 30 días</a>
+        <a href="/guias/">Guías gratis</a>
+        <a href="/#soluciones">Soluciones</a>
+        <a href="/reto/" class="btn btn-sm btn-primary">Entrar al reto</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">☰</button>
+    </div>
+  </header>
+
+  <!-- CABECERA DE LA GUÍA -->
+  <section class="guide-head">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="crumb"><a href="/guias/">Guías gratuitas</a> <span aria-hidden="true">/</span> Contenido</p>
+      <div class="guide-tags"><span class="tag">Claude Code</span><span class="tag">Video e imagen</span><span class="tag">Contenido</span><span class="tag">Creativo</span></div>
+      <h1>5 conectores gratis para editar videos con Claude Code</h1>
+      <p class="lead">De fábrica Claude Code edita a ciegas y sin oídos. Con estas cinco herramientas abiertas anima, transcribe, estudia referencias, modela en 3D y diseña el audio.</p>
+      <p class="byline">Por Francisco Vega · Flow AI · Lectura de 7 minutos</p>
+    </div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <main class="container">
+    <article class="prose">
+
+<p>Cuando le pides a Claude Code que edite un video tal como viene de fábrica, trabaja a ciegas y sin oídos. Puede escribir un comando de FFmpeg para cortar un archivo, pero no sabe dónde dejaste un silencio, no puede ver cómo edita tu creador favorito ni escucha si la música se comió tu voz.</p>
+
+      <p>Esos cinco límites se resuelven conectándole cinco herramientas gratuitas y de código abierto. Una vez instaladas en tu computadora, Claude anima, transcribe palabra por palabra, estudia referencias cuadro por cuadro, modela escenas en 3D y diseña el audio con criterio. Aquí tienes las cinco con sus enlaces oficiales y el prompt maestro para instalarlas juntas.</p>
+
+      <h2>Los 5 conectores gratis para tu estudio en Claude Code</h2>
+
+      <div class="plugin-card">
+        <h3>1. HyperFrames <code>heygen-com/hyperframes</code></h3>
+        <p>Convierte a Claude en tu animador. Es un framework abierto de HeyGen (licencia Apache 2.0) que transforma HTML, CSS y animaciones en videos MP4 cuadro por cuadro: títulos, gráficas, transiciones y subtítulos listos para exportar sin abrir After Effects ni Premiere. Repositorio oficial: <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">github.com/heygen-com/hyperframes</a>.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> creadores y equipos de marketing que quieren motion graphics editables desde texto.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>2. Whisper <code>openai/whisper</code></h3>
+        <p>Le da oídos a Claude para el habla. Transcribe tu grabación palabra por palabra con el segundo exacto de cada una. Con esa pista de tiempo, Claude elimina silencios largos, coloca los subtítulos sincronizados y dispara cada animación justo cuando dices la palabra clave. Repositorio oficial: <a href="https://github.com/openai/whisper" target="_blank" rel="noopener">github.com/openai/whisper</a> (también puedes usar <code>faster-whisper</code> para correr más rápido en CPU).</p>
+        <p class="plugin-for"><strong>Para quién:</strong> cualquiera que edita videos hablados, entrevistas, reels educativos o webinars.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>3. yt-dlp <code>yt-dlp/yt-dlp</code></h3>
+        <p>Le da ojos para aprender de lo que ya funciona. En lugar de intentar describir con palabras el ritmo que quieres, le pasas el enlace de un video de referencia. Claude lo descarga en local, extrae fotogramas clave y analiza los cortes, la tipografía y el ritmo para replicar la estructura adaptada a tu marca. Repositorio oficial: <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">github.com/yt-dlp/yt-dlp</a>.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> quien quiere dejar de adivinar formatos y copiar la mecánica visual de videos que ya retienen.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>4. Conector de Blender <code>mcp-for-blender</code></h3>
+        <p>Le abre a Claude un estudio completo de 3D a través del protocolo MCP. Te permite pedir escenarios, objetos, iluminación y movimientos de cámara directamente dentro de Blender, sin saber modelar en 3D. El paquete oficial en PyPI es <code>mcp-for-blender</code> (antes llamado <code>blender-mcp</code>) y su único repositorio oficial es <a href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener">github.com/ahujasid/mcp-for-blender</a>.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> lanzamientos de producto, demos visuales y piezas que necesitan un toque 3D sin contratar un estudio.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>5. earshot <code>Leonxlnx/earshot</code></h3>
+        <p>Convierte a Claude en tu ingeniero de sonido. Corre en tu CPU sin modelos pesados, trae un catálogo abierto de cientos de diseños sonoros, genera efectos desde código y además escucha el archivo final para evaluar si el nivel de volumen y el encaje funcionan. Funciona como CLI, paquete de Python, servidor MCP y plugin de Claude Code. Repositorio oficial: <a href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener">github.com/Leonxlnx/earshot</a>.</p>
+        <p class="plugin-for"><strong>Para quién:</strong> cualquier editor con IA cansado de videos mudos o con efectos genéricos fuera de volumen.</p>
+      </div>
+
+      <div class="callout-box">
+        <p><strong>Lo honesto sobre el costo:</strong> las cinco herramientas son gratuitas y de código abierto, y corren en tu computadora. Lo que sí cuesta es Claude Code (necesitas plan Pro, Max o API de Anthropic) y, si usas el conector de Blender, tener instalado Blender gratis desde <a href="https://www.blender.org/" target="_blank" rel="noopener">blender.org</a>.</p>
+      </div>
+
+      <h2>El prompt maestro para instalar los 5 de una vez</h2>
+
+      <p>Crea una carpeta para tu estudio de video, ábrela en Claude Code de escritorio y pega este prompt. Claude verificará tu sistema operativo (Mac o Windows), instalará cada herramienta desde su fuente oficial y probará que las cinco respondan antes de empezar a editar.</p>
+
+      <pre><code>Quiero configurar esta computadora como mi estudio completo de edición de video con Claude Code instalando estas 5 herramientas gratuitas desde sus fuentes oficiales. Hazlo en orden, verificando cada paso antes de pasar al siguiente:
+
+1. Requisitos base: verifica que tengo Python 3, Node.js, uv (o pip) y FFmpeg. Si falta alguno, instálalo o dame el comando exacto para mi sistema operativo.
+2. HyperFrames (https://github.com/heygen-com/hyperframes): instala la skill con "npx skills add heygen-com/hyperframes" y confirma que el CLI de HyperFrames responde.
+3. Whisper (https://github.com/openai/whisper): instala faster-whisper (o openai-whisper si no hay GPU) en un entorno virtual limpio y verifica que importa correctamente.
+4. yt-dlp (https://github.com/yt-dlp/yt-dlp): instálalo y verifica la versión con "yt-dlp --version".
+5. Conector de Blender (https://github.com/ahujasid/mcp-for-blender): configura el servidor MCP usando el paquete oficial "mcp-for-blender" (solo desde el repo oficial) y dime si ya tengo Blender instalado y cómo activar el addon dentro de Blender.
+6. earshot (https://github.com/Leonxlnx/earshot): instálalo siguiendo su README oficial y haz una prueba rápida generando un efecto corto para confirmar que corre en mi CPU.
+
+Al final, entrégame una tabla de verificación con: herramienta, versión instalada, estado (listo o qué falta) y un comando de prueba para cada una.</code></pre>
+
+      <div class="cta-curso">
+        <p><strong>El día 26 del reto ves el flujo completo de video e imagen con IA:</strong> qué piezas conectar y cómo llevar una idea hasta un anuncio o reel listo para subir. <a href="/reto/">Ver el reto →</a></p>
+      </div>
+
+      <h2>Cómo se ve en una operación real</h2>
+
+      <p>Un equipo de contenido que publica dos videos diarios antes brincaba entre cuatro programas: uno para transcribir, otro para cortar, otro para subtítulos y un banco aparte para efectos. Con estos cinco conectores montados en una sola carpeta, el productor suelta el video crudo, le pasa un enlace de referencia y recibe un primer corte con silencios eliminados, gráficas en HyperFrames y audio nivelado en menos de quince minutos. Solo ajusta detalles finos antes de exportar.</p>
+
+      <h2>El error que comete todo el mundo</h2>
+
+      <p>Querer probar los cinco conectores a la vez en el primer video y rendirse si Blender da un error de configuración. Empieza hoy con los tres que resuelven el 90% de tus ediciones diarias: Whisper, HyperFrames y earshot. Cuando ya saques tu primer video limpio con esos tres, suma yt-dlp para referencias y deja Blender para piezas especiales. Si quieres los prompts exactos de edición, pasa por <a href="/guias/editar-videos-con-claude-code/">la guía para editar videos con Claude Code</a> y la de <a href="/guias/videos-animados-con-claude-code/">videos animados con Claude Code</a>.</p>
+
+      <!-- CTA al reto: va justo donde se acaba de leer la guía,
+           que es el único momento en que alguien ya vio de qué
+           tamaño es lo que sé y todavía tiene el tema en la cabeza. -->
+      <aside class="cta-reto">
+        <p class="cta-reto-ojo">Reto 30 Días de IA</p>
+        <h3>Esta guía te enseña uno. El reto te hace construir treinta.</h3>
+        <p class="cta-reto-sub">Un sistema por día durante un mes, con la demostración en pantalla y el archivo listo para conectarlo a lo tuyo. Dentro de Flow AI Academy, en español, desde $<span data-precio>49</span> USD <span data-periodo>al mes</span>.</p>
+        <div class="cta-reto-fila">
+          <a href="/reto/" class="btn btn-primary">Ver el reto</a>
+          <span class="cta-reto-nota">Empiezas con la prueba gratis. Cancelas con un clic.</span>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <h4>Combínala con estas</h4>
+        <div class="stack-links">
+          <a href="/guias/codigos-para-editar-tus-fotos-con-chatgpt/" class="stack-link">
+            <span>10 códigos de una palabra para editar tus fotos con ChatGPT →</span>
+            <small>Pro Shot, Blueprint, Exploded View, Color Enhance y 6 más. Subes tu foto, escribes una palabra y listo. Con 10 extra y cuándo cada uno falla.</small>
+          </a>
+          <a href="/guias/tu-foto-profesional-sin-que-se-vea-falsa/" class="stack-link">
+            <span>Tu foto profesional con IA, sin que se vea falsa →</span>
+            <small>El método de dos pasos: le sacas la receta en JSON a una foto profesional y se la aplicas a una foto tuya, respetando tu cara. Con los dos prompts completos.</small>
+          </a>
+          <a href="/guias/" class="stack-link">
+            <span>Ver todas las guías →</span>
+            <small>La biblioteca completa de Flow AI, filtrable por herramienta y por tema.</small>
+          </a>
+          <a href="/#contacto" class="stack-link">
+            <span>Que lo implementemos contigo →</span>
+            <small>Si quieres esto dentro de tu operación y no solo en tu cuenta personal.</small>
+          </a>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- CAPTURA -->
+    <section class="optin">
+      <h2>Una guía nueva cada semana</h2>
+      <p>Sistemas de IA que ya están corriendo en operaciones reales, explicados paso a paso. Sin relleno y sin teoría.</p>
+      <form class="optin-form" data-fuente="guia" novalidate>
+        <input type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required aria-label="Tu correo" />
+        <button type="submit" class="btn btn-primary">Recibir las guías</button>
+      </form>
+      <p class="optin-msg" role="status" aria-live="polite"></p>
+      <p class="optin-note">Se cancela con un clic. Tu correo no se comparte con nadie.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand"><img class="brand-logo" src="/assets/marca/flow-chico-sobre-oscuro.svg" alt="Flow AI" width="72" height="23" /></span>
+      <span>© <span id="year"></span> Flow AI · Francisco Vega · <a class="footer-priv" href="/privacidad/">Privacidad</a></span>
+      <span class="footer-tag">Convertimos empresas en AI-native.</span>
+    </div>
+  </footer>
+
+  <script src="../../flowai-config.js"></script>
+  <script src="../../atribucion.js"></script>
+  <script src="../../datos.js"></script>
+  <script src="../../tracking.js"></script>
+  <script src="../../flowai.js"></script>
+  <script src="../guias.js"></script>
+  <script src="../../reto-popup.js"></script>
+  <script src="../../optin.js"></script>
+</body>
+</html>

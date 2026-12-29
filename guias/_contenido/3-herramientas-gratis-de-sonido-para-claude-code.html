@@ -1,0 +1,55 @@
+      <p>Si ya editas videos con Claude Code habrás notado el mismo patrón: los cortes salen limpios, los subtítulos caen a tiempo y las gráficas se ven bien, pero el audio se siente vacío o artificial. La razón es simple: un modelo de texto no puede oír. Si le pides efectos de sonido sin darle herramientas reales, inventa tonos sintéticos o mete cualquier archivo sin medir el volumen.</p>
+
+      <p>Estas tres herramientas gratuitas arreglan ese problema de raíz. En conjunto le dan a Claude un banco abierto de millones de grabaciones, una skill que coloca sonidos reales en el cuadro exacto y un motor local que genera y escucha el audio para calificarlo antes de entregarte el video.</p>
+
+      <h2>Las 3 herramientas gratis de sonido y en qué orden van</h2>
+
+      <div class="plugin-card">
+        <h3>1. Openverse <code>api.openverse.org</code></h3>
+        <p>Es el buscador abierto de medios con licencia Creative Commons y dominio público mantenido por WordPress. Reúne millones de archivos de audio y efectos de sonido reales. Claude puede consultar su API pública (<a href="https://api.openverse.org/v1/audio/" target="_blank" rel="noopener">api.openverse.org/v1/audio/</a>) o buscar en <a href="https://openverse.org/" target="_blank" rel="noopener">openverse.org</a> sin necesidad de registrarte para búsquedas básicas.</p>
+        <p class="plugin-for"><strong>Por qué va primero:</strong> te da variedad real de grabaciones (ambientes, transiciones, golpes, texturas) que luego se combinan con tus librerías locales.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>2. Real SFX <code>Clipwing/skills</code></h3>
+        <p>Es una skill gratuita y abierta para Claude Code alojada en <a href="https://github.com/Clipwing/skills/tree/main/skills/real-sfx" target="_blank" rel="noopener">github.com/Clipwing/skills/tree/main/skills/real-sfx</a>. Su regla central es no usar sonidos sintetizados: lee tu composición (por ejemplo un proyecto de HyperFrames o una grabación de pantalla), detecta cada momento que pide acento sonoro —clics, escritura, entradas de texto, transiciones— y coloca grabaciones reales en el cuadro exacto, respetando tu voz y tu música.</p>
+        <p class="plugin-for"><strong>Lo honesto:</strong> el paquete base de interfaz que trae de fábrica tiene un catálogo chico (78 sonidos de UI), por eso conviene emparejarlo con Openverse o tu propia carpeta de librerías.</p>
+      </div>
+
+      <div class="plugin-card">
+        <h3>3. earshot <code>Leonxlnx/earshot</code></h3>
+        <p>Proyecto de código abierto disponible en <a href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener">github.com/Leonxlnx/earshot</a>. Corre en el CPU de tu computadora como línea de comandos, paquete de Python, servidor MCP o plugin de Claude Code. Trae un catálogo de 922 diseños sonoros que renderiza desde código (incluidos whooshes, impactos y pasos), construye sonidos nuevos combinando grabaciones y además usa un modelo de escucha para evaluar cualquier archivo de audio y decirle a Claude en palabras y números si encaja o qué está fuera de lugar.</p>
+        <p class="plugin-for"><strong>Por qué cierra el círculo:</strong> le da oídos reales a Claude para auditar niveles (LUFS), picos y limpieza antes de exportar tu MP4.</p>
+      </div>
+
+      <div class="callout-box">
+        <p><strong>Revisa siempre la licencia antes de publicar:</strong> en Openverse conviven archivos de dominio público (CC0) con licencias que piden atribución (CC BY) o prohíben uso comercial (CC BY-NC). Pídele a Claude que filtre por <code>license=cc0</code> cuando hagas piezas comerciales o anuncios pagados.</p>
+      </div>
+
+      <h2>Prompt listo para instalar y conectar las 3 en Claude Code</h2>
+
+      <p>Abre la carpeta donde editas tus videos en Claude Code de escritorio y pega este prompt para dejar las tres herramientas configuradas y probadas:</p>
+
+      <pre><code>Quiero configurar estas 3 herramientas gratuitas de diseño sonoro en mi entorno local de Claude Code para mejorar el audio de mis videos:
+
+1. Openverse (https://api.openverse.org/v1/audio/):
+   - Crea un script corto en Python (buscar_sonido.py) que reciba una búsqueda en inglés y descargue resultados filtrados por licencia CC0 (dominio público) en una carpeta local /libreria_sfx, guardando en un archivo licencias.txt la URL y licencia de cada archivo descargado.
+2. Real SFX (https://github.com/Clipwing/skills/tree/main/skills/real-sfx):
+   - Instala la skill real-sfx en mi carpeta de skills de Claude Code y configúrala para que use /libreria_sfx como librería principal junto con los sonidos de interfaz.
+3. earshot (https://github.com/Leonxlnx/earshot):
+   - Instálalo siguiendo su README oficial en mi computadora y confirma si queda listo como CLI y/o servidor MCP para Claude Code.
+   - Haz una prueba generando un efecto corto ("subtle clean whoosh transition") y muéstrame su lectura de duración y nivel LUFS.
+
+Al terminar, entrégame una lista de verificación con los comandos de prueba y cómo invocar las 3 herramientas al editar mi siguiente video.</code></pre>
+
+      <div class="cta-curso">
+        <p><strong>El día 26 del reto cubre producción de video e imagen con IA de punta a punta:</strong> desde el guion hasta dejar un video publicable con buena imagen y buen audio. <a href="/reto/">Ver el reto →</a></p>
+      </div>
+
+      <h2>Cómo se ve en una operación real</h2>
+
+      <p>Un creador que saca demos de software en HyperFrames antes publicaba videos mudos con música genérica encima porque agregar efectos a mano en Premiere le tomaba una hora por reel. Con Openverse filtrando pistas CC0, Real SFX ubicando cada clic y transición en el cuadro exacto y earshot midiendo que la voz mande sobre los efectos, el diseño sonoro pasa a ser el último paso automático antes de exportar: cinco minutos de revisión en lugar de una hora de línea de tiempo.</p>
+
+      <h2>El error que comete todo el mundo</h2>
+
+      <p>Llenar el video de efectos fuertes para "que se note la edición". Un buen diseño sonoro casi no se nota de forma consciente: simplemente hace que el video se sienta profesional y fácil de ver. Mantén los efectos discretos, muy por debajo de tu voz, y úsalos solo cuando algo realmente cambia en pantalla. Si quieres ver el resto del estudio completo, revisa <a href="/guias/5-conectores-para-editar-videos-con-claude-code/">los 5 conectores para editar videos con Claude Code</a> y <a href="/guias/editar-videos-con-claude-code/">la guía para editar videos con Claude Code</a>.</p>
