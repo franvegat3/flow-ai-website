@@ -126,9 +126,10 @@
 .field select option { background: var(--bg-3); color: var(--ink); }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .field.is-invalid input, .field.is-invalid select, .field.is-invalid textarea { border-color: #f87171; }
-.form-error { font-size: 14px; color: #f87171; margin: -2px 0 12px; }
+.syllabus .field-error { font-size: 14px; line-height: 1.4; color: #f87171; margin-top: 6px; }
 .quote .btn-primary { width: 100%; margin-top: 6px; }
 .quote-foot { margin-top: 14px; font-size: 13px; color: var(--ink-mut); text-align: center; }
+.quote-foot + .quote-foot { margin-top: 4px; }
 
 /* ---------- Footer ---------- */
 .footer-links a { color: var(--ink-mut); margin-left: 16px; transition: color .2s; }
@@ -334,6 +335,25 @@ html, body { overflow-x: clip; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn:active { transform: none; }
+}
+
+/* Títulos con renglones parejos; botones largos que pueden partirse
+   en pantallas angostas en vez de salirse; columnas que sí se encogen. */
+h1, h2, h3 { text-wrap: balance; }
+.quote .btn-primary { border: 0; }
+.quote .btn-primary, .detail-cta .btn { white-space: normal; text-align: center; line-height: 1.25; }
+.detail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.syllabus li { grid-template-columns: 40px minmax(0, 1fr); }
+.syllabus-foot { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+.field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mini-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 980px) {
+  .detail, .cards-3 { grid-template-columns: minmax(0, 1fr); }
+  .mini-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .syllabus-foot, .field-row { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Lo que los scripts esconden con el atributo hidden se queda escondido. */

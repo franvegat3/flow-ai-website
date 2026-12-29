@@ -31,7 +31,7 @@
   var panel = el('div', 'cr-panel'); panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Chat del Reto 30 Días'); panel.hidden = true;
   var cab = el('div', 'cr-cab');
   cab.appendChild(el('div', 'cr-cab__logo', 'FA'));
-  var cabTxt = el('div', 'cr-cab__txt'); cabTxt.appendChild(el('b', null, 'Flow AI · Reto 30 Días')); cabTxt.appendChild(el('span', null, 'Consultas sobre el reto, Flow AI o Fran'));
+  var cabTxt = el('div', 'cr-cab__txt'); cabTxt.appendChild(el('b', null, 'Flow AI, Reto 30 Días')); cabTxt.appendChild(el('span', null, 'Consultas sobre el reto, Flow AI o Fran'));
   cab.appendChild(cabTxt);
   var cerrar = el('button', 'cr-cerrar', '×'); cerrar.type = 'button'; cerrar.setAttribute('aria-label', 'Cerrar chat'); cab.appendChild(cerrar);
   var msgs = el('div', 'cr-msgs'); msgs.setAttribute('aria-live', 'polite');
@@ -43,7 +43,14 @@
   form.appendChild(input); form.appendChild(enviar);
   var pie = el('div', 'cr-pie'); pie.appendChild(document.createTextNode('Al usar el chat acepta el ')); var a = el('a', null, 'aviso de privacidad'); a.href = '/privacidad/'; a.target = '_blank'; a.rel = 'noopener'; pie.appendChild(a); pie.appendChild(document.createTextNode('.'));
   panel.appendChild(cab); panel.appendChild(msgs); panel.appendChild(chips); panel.appendChild(ts); panel.appendChild(form); panel.appendChild(pie);
-  document.body.appendChild(panel); document.body.appendChild(burbuja);
+  /* Los estilos se piden desde aquí para que no bloqueen el primer pintado.
+     El chat entra a la página cuando ya llegaron: nunca se ve sin estilo. */
+  var montado = false;
+  function montar() { if (montado) return; montado = true; document.body.appendChild(panel); document.body.appendChild(burbuja); revisarBarra(); }
+  var css = document.createElement('link'); css.rel = 'stylesheet';
+  css.href = me && me.src ? me.src.replace(/chat-reto\.js(\?.*)?$/, 'chat-reto.css') : '/reto/chat-reto.css';
+  css.onload = montar; css.onerror = montar;
+  document.head.appendChild(css);
 
   function pintar(rol, texto) { var m = el('div', 'cr-msg cr-msg--' + rol, texto); msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight; return m; }
   function escribiendo(on) {

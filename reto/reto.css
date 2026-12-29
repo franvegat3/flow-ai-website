@@ -51,7 +51,7 @@
   font-size: 1.125rem;
   line-height: 1.7;
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 .lp-page h1, .lp-page h2, .lp-page h3, .lp-page p, .lp-page ul { margin-top: 0; }
 .lp-page img { max-width: 100%; display: block; }
@@ -312,7 +312,7 @@
 .lp-founder__body p strong { color: var(--lp-text); }
 
 /* ---------- Trayectoria ---------- */
-.lp-track-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+.lp-track-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
 .lp-track {
   background: var(--lp-ink-3); border: 1px solid var(--lp-line); border-radius: 14px;
   padding: clamp(1.4rem, 2.4vw, 1.9rem); display: flex; flex-direction: column;
@@ -352,7 +352,7 @@
 /* ---------- El paquete ---------- */
 .lp-offer-list { display: grid; gap: 1.4rem; }
 .lp-offer {
-  display: grid; grid-template-columns: 96px 1fr; gap: 1.6rem;
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1.6rem;
   background: var(--lp-ink-3); border: 1px solid var(--lp-line); border-radius: 14px;
   padding: clamp(1.6rem, 3vw, 2.4rem);
 }
@@ -381,14 +381,14 @@
 .lp-leave b { color: var(--fa-blue); }
 
 /* ---------- Cómo funcionan los 30 días ---------- */
-.lp-out-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+.lp-out-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
 .lp-out { background: var(--lp-ink-3); border: 1px solid var(--lp-line); border-radius: 14px; padding: clamp(1.5rem, 2.6vw, 2rem); }
 .lp-out__num { font-family: 'Inter Tight', sans-serif; font-size: 1.7rem; color: var(--fa-blue); line-height: 1; margin-bottom: 0.7rem; }
 .lp-out__title { font-family: 'Inter Tight', sans-serif; font-weight: 400; font-size: clamp(1.15rem, 2vw, 1.45rem); text-transform: uppercase; line-height: 1.16; margin-bottom: 0.5rem; }
 .lp-out p { color: var(--lp-muted); line-height: 1.55; margin: 0; font-size: 1.06rem; }
 
 /* ---------- Bonos ---------- */
-.lp-bonus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+.lp-bonus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
 .lp-bonus {
   background: var(--lp-ink-3); border: 1px solid var(--lp-line); border-radius: 14px;
   padding: clamp(1.5rem, 2.6vw, 2rem); display: flex; flex-direction: column;
@@ -414,7 +414,7 @@
 .lp-bonus__value s { color: var(--lp-faint); text-decoration: line-through; margin-right: 0.4rem; }
 
 /* ---------- Precio ---------- */
-.lp-price-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(1.4rem, 3.5vw, 2.6rem); align-items: stretch; }
+.lp-price-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(1.4rem, 3.5vw, 2.6rem); align-items: stretch; }
 .lp-value { background: var(--lp-ink-3); border: 1px solid var(--lp-line); border-radius: 14px; padding: clamp(1.6rem, 3vw, 2.2rem); }
 .lp-value__group {
   font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 0.74rem;
@@ -473,7 +473,7 @@
 .lp-fineprint { font-size: 0.88rem; color: var(--lp-faint); margin-top: 1.2rem; max-width: 740px; line-height: 1.55; text-align: center; margin-left: auto; margin-right: auto; }
 
 /* ---------- Para quién sí / para quién no ---------- */
-.lp-fit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+.lp-fit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .lp-fit { border-radius: 14px; padding: clamp(1.6rem, 3vw, 2.2rem); border: 1px solid var(--lp-line); background: var(--lp-ink-3); }
 .lp-fit--no { background: var(--lp-ink-2); }
 .lp-fit ul { list-style: none; padding: 0; margin: 1rem 0 0; }
@@ -549,11 +549,11 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
-  .lp-hero { grid-template-columns: 1fr; min-height: 0; }
+  .lp-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .lp-hero__media { height: 64vw; min-height: 0; max-height: 520px; order: -1; }
   .lp-hero__media::after { background: linear-gradient(0deg, var(--lp-ink) 0%, rgba(211,223,218,0) 55%); }
-  .lp-bonus-grid, .lp-price-grid, .lp-fit-grid, .lp-founder { grid-template-columns: 1fr; }
-  .lp-out-grid, .lp-track-grid, .lp-results__grid { grid-template-columns: repeat(2, 1fr); }
+  .lp-bonus-grid, .lp-price-grid, .lp-fit-grid, .lp-founder { grid-template-columns: minmax(0, 1fr); }
+  .lp-out-grid, .lp-track-grid, .lp-results__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-price-card, .lp-founder__media { position: static; }
 }
 @media (max-width: 760px) {
@@ -573,8 +573,8 @@
      tipografía los acomoda sin tocar el diseño. */
   .lp-value__row { font-size: 0.95rem; padding: 0.55rem 0; gap: 0.7rem; }
   .lp-value__row b { font-size: 0.9rem; }
-  .lp-offer { grid-template-columns: 1fr; gap: 0.5rem; }
-  .lp-out-grid, .lp-track-grid, .lp-bonus-grid, .lp-results__grid { grid-template-columns: 1fr; }
+  .lp-offer { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .lp-out-grid, .lp-track-grid, .lp-bonus-grid, .lp-results__grid { grid-template-columns: minmax(0, 1fr); }
   .lp-btn { width: 100%; }
   .lp-buybar__txt { font-size: 0.85rem; text-align: center; }
 }
@@ -626,7 +626,7 @@
 .lp-proof { background: #060F15; color: #D3DFDA; padding: 1.1rem 0; }
 .lp-proof ul {
   list-style: none; margin: 0 auto; padding: 0 2.2rem; max-width: 1140px;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem 1.6rem;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem 1.6rem;
 }
 .lp-proof li { font-size: 0.95rem; line-height: 1.4; padding-left: 1.1rem; position: relative; color: rgba(211,223,218,0.82); }
 .lp-proof li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--fa-blue-bright); }
@@ -641,7 +641,7 @@
 .lp-track__press q { font-family: 'EB Garamond', serif; font-style: italic; quotes: "\201C" "\201D"; }
 
 /* Semana 1, día por día. */
-.lp-week { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
+.lp-week { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
 .lp-week__card { background: var(--lp-ink-3); border: 1px solid var(--lp-line); border-radius: 12px; padding: 1.2rem 1.25rem; border-top: 4px solid var(--fa-blue); }
 .lp-week__num { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fa-blue); margin-bottom: 0.4rem; }
 .lp-week__title { font-family: 'Inter Tight', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.12; margin-bottom: 0.5rem; }
@@ -649,7 +649,7 @@
 
 /* Los 30 días, uno por uno. */
 .lp-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 2rem; margin-top: 2rem; }
-.lp-index__item { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.8rem; padding: 0.75rem 0; border-bottom: 1px solid var(--lp-line); align-items: baseline; }
+.lp-index__item { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0.8rem; padding: 0.75rem 0; border-bottom: 1px solid var(--lp-line); align-items: baseline; }
 .lp-index__num { font-family: 'Inter Tight', sans-serif; font-size: 1.5rem; color: var(--fa-blue); line-height: 1; }
 .lp-index__title { font-family: 'Inter Tight', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.02rem, 1.5vw, 1.2rem); line-height: 1.1; margin: 0; }
 .lp-index__desc { margin: 0.2rem 0 0; color: var(--lp-muted); font-size: 0.95rem; line-height: 1.45; }
@@ -677,9 +677,9 @@
 .lp-btn--oscuro:hover { border-color: var(--lp-text); background: rgba(6,15,21,0.05); color: var(--lp-text); }
 
 @media (max-width: 980px) {
-  .lp-proof ul { grid-template-columns: repeat(2, 1fr); }
-  .lp-week { grid-template-columns: repeat(2, 1fr); }
-  .lp-index { grid-template-columns: 1fr; }
+  .lp-proof ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-week { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-index { grid-template-columns: minmax(0, 1fr); }
   /* El video va después del texto en móvil y el alto lo manda el marco. */
   .lp-hero__media--video { height: auto; max-height: none; order: 0; padding: 0 1.3rem 2.4rem; }
 }
@@ -690,8 +690,8 @@
 }
 @media (max-width: 600px) {
   .lp-nav .lp-btn { width: auto; }
-  .lp-proof ul { grid-template-columns: 1fr; gap: 0.5rem; padding-left: 1.3rem; padding-right: 1.3rem; }
-  .lp-week { grid-template-columns: 1fr; }
+  .lp-proof ul { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding-left: 1.3rem; padding-right: 1.3rem; }
+  .lp-week { grid-template-columns: minmax(0, 1fr); }
   .lp-btn--oscuro { margin-left: 0; margin-top: 0.6rem; }
 }
 
@@ -926,3 +926,12 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .lp-btn:active { transform: none; }
 }
+
+/* Títulos y preguntas con renglones parejos. */
+.lp-page h1, .lp-page h2, .lp-page h3, .lp-kicker-line, .lp-savings, .lp-faq summary { text-wrap: balance; }
+/* Renglones de lectura: hasta ~75 caracteres. */
+.lp-faq details p { max-width: 62ch; }
+.lp-ps__body p { max-width: 58ch; }
+.lp-fineprint { max-width: 62ch; }
+.lp-lead { text-wrap: pretty; }
+.lp-optin > p { max-width: 56ch; text-wrap: pretty; margin-left: auto; margin-right: auto; }

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Reto 30 Días de IA | Flow AI</title>
   <meta name="description" content="Construye tu primer agente de IA esta semana y uno nuevo cada día durante 30 días. 20 minutos al día, sin código, en español. Con Francisco Vega, Head of AI en Revolution." />
 
@@ -19,9 +20,13 @@
   <!-- Fuentes auto-hospedadas (mismos archivos de Google Fonts): las dos del primer pantallazo se precargan. -->
   <link rel="preload" href="/assets/fuentes/inter-tight-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fuentes/eb-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/fuentes/fuentes.css" />
+  <!-- Solo el alfabeto latino de fuentes.css, en línea: un archivo menos que bloquee el primer pintado. -->
+  <style>
+    @font-face{font-family:'EB Garamond';font-style:italic;font-weight:400 500;font-display:swap;src:url(/assets/fuentes/eb-garamond-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fuentes/eb-garamond-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fuentes/inter-tight-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  </style>
   <link rel="stylesheet" href="reto.css" />
-  <link rel="stylesheet" href="chat-reto.css">
   <link rel="icon" type="image/svg+xml" href="/assets/marca/flow-icono.svg" />
   <script type="application/ld+json">
 {
@@ -60,8 +65,8 @@
 
   <!-- BARRA DE URGENCIA -->
   <div class="lp-urgency">
-    <span>⚡ Inscripciones abiertas · tu día 1 empieza hoy</span>
-    <span><b><span data-solo-trial>Empiezas con <span data-trial-dias>7</span> días gratis</span><span data-sin-trial hidden>$49 USD al mes · cancelas con un clic</span></b></span>
+    <span>Inscripciones abiertas: tu día 1 empieza hoy</span>
+    <span><b><span data-solo-trial>Empiezas con <span data-trial-dias>7</span> días gratis</span><span data-sin-trial hidden>$49 USD al mes, cancelas con un clic</span></b></span>
   </div>
 
   <!-- NAV -->
@@ -81,7 +86,7 @@
   <!-- HERO -->
   <section class="lp-hero">
     <div class="lp-hero__left">
-      <span class="lp-hero__badge">Reto 30 Días de IA · Flow AI Academy</span>
+      <span class="lp-hero__badge">Reto 30 Días de IA, en Flow AI Academy</span>
       <p class="lp-hero__kicker">Una vez es suerte. Treinta es un sistema.</p>
       <h1 class="lp-hero__title">
         <span class="line">Construye tu primer</span>
@@ -90,14 +95,14 @@
       </h1>
       <p class="lp-hero__sub">20 minutos al día, sin escribir código, en español. Te llevo de la mano a construir los mismos agentes, flujos y sistemas de IA que hoy uso para correr mi negocio y el área de IA de un fondo de inversión. Treinta días, treinta construcciones, una por día.</p>
       <div class="lp-cta">
-        <a href="#precio" class="lp-btn lp-btn--primary lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días →" data-txt-sin="Entrar al reto →">Empezar gratis 7 días →</a>
-        <p class="lp-offerline"><span data-solo-trial><b><span data-trial-dias>7</span> días gratis</b> · luego </span>$<span data-precio>49</span> USD (~$<span data-precio-mxn>900</span> MXN) <span data-periodo>al mes</span><span data-solo-trial> · Skool te avisa 3 días antes del primer cobro</span> · cancelas con un clic</p>
+        <a href="#precio" class="lp-btn lp-btn--primary lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días" data-txt-sin="Entrar al reto">Empezar gratis 7 días</a>
+        <p class="lp-offerline"><span data-solo-trial><b><span data-trial-dias>7</span> días gratis</b>, luego </span>$<span data-precio>49</span> USD (~$<span data-precio-mxn>900</span> MXN) <span data-periodo>al mes</span><span data-solo-trial>. Skool te avisa 3 días antes del primer cobro y cancelas con un clic</span><span data-sin-trial hidden>, cancelas con un clic</span></p>
       </div>
     </div>
     <div class="lp-hero__media lp-hero__media--video">
       <div class="lp-phone">
         <video id="videoHero" playsinline muted autoplay loop preload="none" width="540" height="960" poster="/assets/reto/RETO30-f3-poster.webp" data-src="/assets/reto/RETO30-f3-web.mp4"></video>
-        <button class="lp-sound" type="button" aria-pressed="false" aria-label="Activar sonido">🔇 Activar sonido</button>
+        <button class="lp-sound" type="button" aria-pressed="false">Activar sonido</button>
       </div>
       <p class="lp-hero__caption">53 segundos: un agente que revisa mi correo, construido en vivo con cronómetro.</p>
     </div>
@@ -116,16 +121,16 @@
   <!-- MARQUESINA -->
   <div class="lp-statbar" aria-label="Qué incluye el reto">
     <dl class="lp-statbar__track">
-      <div class="lp-statcard"><dt>30 Días</dt><dd>una construcción por día</dd></div>
-      <div class="lp-statcard"><dt>Videos Largos</dt><dd>+ demos reales en pantalla</dd></div>
+      <div class="lp-statcard"><dt>30 días</dt><dd>una construcción por día</dd></div>
+      <div class="lp-statcard"><dt>Videos largos</dt><dd>+ demos reales en pantalla</dd></div>
       <div class="lp-statcard"><dt>Construyes</dt><dd>prompts, skills y agentes</dd></div>
       <div class="lp-statcard"><dt>Comunidad</dt><dd>con dueños y operadores</dd></div>
-      <div class="lp-statcard"><dt>Todo En Español</dt><dd>hecho con casos de acá</dd></div>
-      <div class="lp-statcard" aria-hidden="true"><dt>30 Días</dt><dd>una construcción por día</dd></div>
-      <div class="lp-statcard" aria-hidden="true"><dt>Videos Largos</dt><dd>+ demos reales en pantalla</dd></div>
+      <div class="lp-statcard"><dt>Todo en español</dt><dd>hecho con casos de acá</dd></div>
+      <div class="lp-statcard" aria-hidden="true"><dt>30 días</dt><dd>una construcción por día</dd></div>
+      <div class="lp-statcard" aria-hidden="true"><dt>Videos largos</dt><dd>+ demos reales en pantalla</dd></div>
       <div class="lp-statcard" aria-hidden="true"><dt>Construyes</dt><dd>prompts, skills y agentes</dd></div>
       <div class="lp-statcard" aria-hidden="true"><dt>Comunidad</dt><dd>con dueños y operadores</dd></div>
-      <div class="lp-statcard" aria-hidden="true"><dt>Todo En Español</dt><dd>hecho con casos de acá</dd></div>
+      <div class="lp-statcard" aria-hidden="true"><dt>Todo en español</dt><dd>hecho con casos de acá</dd></div>
     </dl>
   </div>
 
@@ -142,8 +147,8 @@
   <section class="lp-section lp-band-2" id="semana1">
     <div class="lp-container">
       <div class="lp-section__head">
-        <p class="lp-eyebrow" data-solo-trial>// Lo que construyes en tus <span data-trial-dias>7</span> días gratis</p>
-        <p class="lp-eyebrow" data-sin-trial hidden>// Lo que construyes en tu primera semana</p>
+        <p class="lp-eyebrow" data-solo-trial>Lo que construyes en tus <span data-trial-dias>7</span> días gratis</p>
+        <p class="lp-eyebrow" data-sin-trial hidden>Lo que construyes en tu primera semana</p>
         <h2 class="lp-h2">Tu primera semana, <span class="cursiva">día por día.</span></h2>
         <p class="lp-lead">No es una semana de introducción. El día 4 ya tienes un agente funcionando; el día 7, un consejo de asesores que te contradice cuando hace falta.</p>
       </div>
@@ -157,8 +162,8 @@
 <article class="lp-week__card"><p class="lp-week__num">Día 7</p><h3 class="lp-week__title">Deja de confiar a ciegas</h3><p>Un consejo de 5 asesores que se critican entre sí antes de contestarte.</p></article>
       </div>
       <div class="lp-cta lp-cta--center">
-        <a href="#precio" class="lp-btn lp-btn--primary lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días →" data-txt-sin="Entrar al reto →">Empezar gratis 7 días →</a>
-        <p class="lp-micro"><span data-solo-trial>Hoy no pagas nada · </span>cancelas con un clic</p>
+        <a href="#precio" class="lp-btn lp-btn--primary lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días" data-txt-sin="Entrar al reto">Empezar gratis 7 días</a>
+        <p class="lp-micro"><span data-solo-trial>Hoy no pagas nada y cancelas con un clic</span><span data-sin-trial hidden>Cancelas con un clic</span></p>
       </div>
     </div>
   </section>
@@ -200,11 +205,11 @@
       </div>
       <div class="lp-vsl">
         <div class="lp-vsl__head">
-          <p class="lp-eyebrow">// La presentación completa, 5 minutos</p>
+          <p class="lp-eyebrow">La presentación completa, 5 minutos</p>
           <h3>Qué es el reto, qué construyes y por qué cuesta $<span data-precio>49</span>.</h3>
         </div>
         <div class="lp-vsl__frame">
-          <video id="videoVsl" controls playsinline preload="none" poster="../assets/vsl-poster.jpg" data-src="https://gtdelcbwazcgnzohxmcl.supabase.co/storage/v1/object/public/pauta/reto30/VSL-reto30.mp4"></video>
+          <video id="videoVsl" controls playsinline preload="none" poster="../assets/vsl-poster.webp" data-src="https://gtdelcbwazcgnzohxmcl.supabase.co/storage/v1/object/public/pauta/reto30/VSL-reto30.mp4"></video>
         </div>
       </div>
     </div>
@@ -223,19 +228,19 @@
           <p class="lp-track__tag">Contenido y medios</p>
           <h3 class="lp-track__name">Oso Trava</h3>
           <p class="lp-track__desc">Creador de <strong>Cracks</strong>, uno de los podcasts de negocios más grandes de Latinoamérica, donde ha entrevistado a figuras como Carlos Slim.</p>
-          <p class="lp-track__press"><span>Emprendedor · Shark Tank México</span><q>Oso Trava se estrena como tiburón en Shark Tank México</q></p>
+          <p class="lp-track__press"><span>Emprendedor, Shark Tank México</span><q>Oso Trava se estrena como tiburón en Shark Tank México</q></p>
         </article>
         <article class="lp-track">
           <p class="lp-track__tag">Tecnología</p>
           <h3 class="lp-track__name">Poncho de los Ríos</h3>
           <p class="lp-track__desc">Fundador de <strong>Nowports</strong>, uno de los primeros unicornios de México: una empresa valuada en más de mil millones de dólares.</p>
-          <p class="lp-track__press"><span>El Cronista · marzo 2026</span><q>Ex CEO del unicornio Nowports conquista Silicon Valley y a16z lidera ronda de 6 MDD para su nueva startup de IA</q></p>
+          <p class="lp-track__press"><span>El Cronista, marzo 2026</span><q>Ex CEO del unicornio Nowports conquista Silicon Valley y a16z lidera ronda de 6 MDD para su nueva startup de IA</q></p>
         </article>
         <article class="lp-track">
           <p class="lp-track__tag">Inversión</p>
           <h3 class="lp-track__name">Javier Morodo</h3>
           <p class="lp-track__desc">Lideró la digitalización de <strong>GBM</strong> y fue CPO de <strong>Bitso</strong>, unicornio de más de mil millones de dólares. Hoy soy su Head of AI.</p>
-          <p class="lp-track__press"><span>Alto Nivel · mayo 2021</span><q>Bitso ficha a Javier Martínez Morodo, de GBM, para liderar el crecimiento de criptomonedas en Latam</q></p>
+          <p class="lp-track__press"><span>Alto Nivel, mayo 2021</span><q>Bitso ficha a Javier Martínez Morodo, de GBM, para liderar el crecimiento de criptomonedas en Latam</q></p>
         </article>
       </div>
     </div>
@@ -264,7 +269,7 @@
 <div class="lp-index__item"><span class="lp-index__num">13</span><div><h3 class="lp-index__title">Claude Design</h3><p class="lp-index__desc">Presentaciones, animaciones y sitios con tu marca. Tú sigues siendo el director.</p></div></div>
 <div class="lp-index__item"><span class="lp-index__num">14</span><div><h3 class="lp-index__title">Artifacts</h3><p class="lp-index__desc">Mini apps que armas en 10 minutos, viven en tu Claude y se comparten. Sin desplegar nada.</p></div></div>
 <div class="lp-index__item"><span class="lp-index__num">15</span><div><h3 class="lp-index__title">Sistema de contenido para redes</h3><p class="lp-index__desc">De idea a guion a video publicable, con la IA cargando el trabajo pesado y el criterio del lado humano.</p></div></div>
-<div class="lp-index__divider">Días 16 a 30 · se libera uno nuevo cada día</div>
+<div class="lp-index__divider">Días 16 a 30: se libera uno nuevo cada día</div>
 <div class="lp-index__item lp-index__item--next"><span class="lp-index__num">16</span><div><h3 class="lp-index__title">Tu asistente ejecutivo</h3><p class="lp-index__desc">Agenda, correo y pendientes en un solo agente que te reporta cada mañana.</p></div></div>
 <div class="lp-index__item lp-index__item--next"><span class="lp-index__num">17</span><div><h3 class="lp-index__title">El agente de correo</h3><p class="lp-index__desc">Triage de la bandeja y borradores en tu voz, listos para revisar.</p></div></div>
 <div class="lp-index__item lp-index__item--next"><span class="lp-index__num">18</span><div><h3 class="lp-index__title">Atención a clientes con IA</h3><p class="lp-index__desc">Respuestas en WhatsApp y correo con tu contexto, sin que suenen a robot.</p></div></div>
@@ -282,8 +287,8 @@
 <div class="lp-index__item lp-index__item--next"><span class="lp-index__num">30</span><div><h3 class="lp-index__title">Sesión final: un negocio real</h3><p class="lp-index__desc">Desmenuzamos un negocio en vivo y aplicamos todo lo construido.</p></div></div>
       </div>
       <div class="lp-cta lp-cta--center">
-        <a href="#precio" class="lp-btn lp-btn--primary lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días →" data-txt-sin="Entrar al reto →">Empezar gratis 7 días →</a>
-        <p class="lp-micro"><span data-solo-trial>Hoy no pagas nada · </span>cancelas con un clic</p>
+        <a href="#precio" class="lp-btn lp-btn--primary lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días" data-txt-sin="Entrar al reto">Empezar gratis 7 días</a>
+        <p class="lp-micro"><span data-solo-trial>Hoy no pagas nada y cancelas con un clic</span><span data-sin-trial hidden>Cancelas con un clic</span></p>
       </div>
     </div>
   </section>
@@ -333,7 +338,7 @@
           <h3 class="lp-bonus__title">10+ agentes listos para usar</h3>
           <p class="lp-bonus__sub">Más de diez asistentes de IA ya armados, tuyos.</p>
           <p class="lp-bonus__body">Son asistentes que ya construí y uso: pauta en Meta, pauta en Google, correo, atención a clientes, asistente ejecutivo, contenido y redes, y un socio estratégico. Cada uno viene con sus instrucciones y ejemplos, así que nada más le metes tu información y lo usas. Asistentes completos, no prompts sueltos.</p>
-          <p class="lp-bonus__value"><s>$380 USD</s> · Incluido</p>
+          <p class="lp-bonus__value"><s>$380 USD</s> Incluido</p>
         </article>
 
         <article class="lp-bonus">
@@ -341,7 +346,7 @@
           <h3 class="lp-bonus__title">Claude a fondo</h3>
           <p class="lp-bonus__sub">Un recorrido completo por la IA con la que corro casi todo.</p>
           <p class="lp-bonus__body">Te llevo por Claude de principio a fin: proyectos, archivos, instrucciones personalizadas y las funciones que casi nadie toca. Al terminar le vas a sacar respuestas muchísimo mejores de las que te da hoy.</p>
-          <p class="lp-bonus__value"><s>$97 USD</s> · Incluido</p>
+          <p class="lp-bonus__value"><s>$97 USD</s> Incluido</p>
         </article>
 
         <article class="lp-bonus">
@@ -349,7 +354,7 @@
           <h3 class="lp-bonus__title">Cómo hacer que la IA escriba como tú</h3>
           <p class="lp-bonus__sub">Entrena la IA en tu voz para que lo escrito suene a ti.</p>
           <p class="lp-bonus__body">El proceso exacto que uso para que la IA escriba con mi voz en vez de esa papilla genérica de IA. Lo configuras una vez con los ejemplos correctos, y tus correos, posts y contenido salen sonando a que los escribiste tú.</p>
-          <p class="lp-bonus__value"><s>$77 USD</s> · Incluido</p>
+          <p class="lp-bonus__value"><s>$77 USD</s> Incluido</p>
         </article>
 
         <article class="lp-bonus">
@@ -357,7 +362,7 @@
           <h3 class="lp-bonus__title">Cómo construir software y sitios con IA</h3>
           <p class="lp-bonus__sub">Arma un sitio que funciona, o una app simple, sin escribir código.</p>
           <p class="lp-bonus__body">Te llevo paso por paso a construir tu propio sitio o un software sencillo con IA, sin programador. Eso que normalmente le pagarías miles de pesos a un freelancer, lo haces tú en un fin de semana.</p>
-          <p class="lp-bonus__value"><s>$147 USD</s> · Incluido</p>
+          <p class="lp-bonus__value"><s>$147 USD</s> Incluido</p>
         </article>
 
         <article class="lp-bonus">
@@ -365,7 +370,7 @@
           <h3 class="lp-bonus__title">Agentes corriendo en automático</h3>
           <p class="lp-bonus__sub">Deja tareas de IA agendadas, aunque tu compu esté apagada.</p>
           <p class="lp-bonus__body">A fondo en el setup que uso para correr agentes y tareas recurrentes solas, en segundo plano. Tu IA sigue trabajando mientras tú duermes, y el reporte te llega hecho.</p>
-          <p class="lp-bonus__value"><s>$97 USD</s> · Incluido</p>
+          <p class="lp-bonus__value"><s>$97 USD</s> Incluido</p>
         </article>
 
         <article class="lp-bonus">
@@ -373,7 +378,7 @@
           <h3 class="lp-bonus__title">Kit de contenido y video con IA</h3>
           <p class="lp-bonus__sub">Paso por paso con las apps exactas que uso para hacer video e imagen.</p>
           <p class="lp-bonus__body">Cuál herramienta va para qué (Higgsfield, Kling, Sora, Veo, ElevenLabs, Suno) y los pasos exactos para convertir una idea en un video, una imagen o un anuncio terminado. Así haces tu propio contenido sin contratar a nadie.</p>
-          <p class="lp-bonus__value"><s>$77 USD</s> · Incluido</p>
+          <p class="lp-bonus__value"><s>$77 USD</s> Incluido</p>
         </article>
 
         <article class="lp-bonus">
@@ -381,7 +386,7 @@
           <h3 class="lp-bonus__title">Herramienta de inteligencia de competencia</h3>
           <p class="lp-bonus__sub">Ve todo lo que tu competencia publica y todo lo que trae en pauta, en un solo lugar.</p>
           <p class="lp-bonus__body">Te llevo por las herramientas que juntan los posts y los anuncios de tus competidores automáticamente, para que veas qué les está funcionando y hagas tu propia versión en vez de adivinar.</p>
-          <p class="lp-bonus__value"><s>$47 USD</s> · Incluido</p>
+          <p class="lp-bonus__value"><s>$47 USD</s> Incluido</p>
         </article>
 
         <article class="lp-bonus">
@@ -389,7 +394,7 @@
           <h3 class="lp-bonus__title">368 guías de IA, escritas y publicadas</h3>
           <p class="lp-bonus__sub">La biblioteca completa, gratis y abierta, para consultar mientras construyes.</p>
           <p class="lp-bonus__body">Ya publiqué 368 guías paso a paso de IA en el sitio. Son tu material de consulta durante el reto: cuando te trabes en algo puntual, seguro ya hay una guía escrita de eso.</p>
-          <p class="lp-bonus__value"><s>$47 USD</s> · Incluido</p>
+          <p class="lp-bonus__value"><s>$47 USD</s> Incluido</p>
         </article>
 
         <article class="lp-bonus">
@@ -397,7 +402,7 @@
           <h3 class="lp-bonus__title">Comunidad y red de contactos</h3>
           <p class="lp-bonus__sub">Nunca te quedas trabado solo. Conoces a gente construyendo con IA.</p>
           <p class="lp-bonus__body">Una comunidad activa donde respondo tus preguntas y donde conoces y te conectas con otros dueños de negocio y operadores usando IA. Comparte lo que estás armando, destrábate y aprende de lo que están construyendo los demás.</p>
-          <p class="lp-bonus__value"><s>$300 USD</s> · Incluido</p>
+          <p class="lp-bonus__value"><s>$300 USD</s> Incluido</p>
         </article>
 
         <article class="lp-bonus">
@@ -405,7 +410,7 @@
           <h3 class="lp-bonus__title">Acceso a las lecciones nuevas</h3>
           <p class="lp-bonus__sub">Todo queda arriba, y lo que agrego después también te toca.</p>
           <p class="lp-bonus__body">Los videos, las lecciones, las plantillas y los agentes viven en un solo lugar al que entras cuando quieras. Y mientras seas miembro, lo que voy agregando entra sin costo extra: cuando sale un modelo o una herramienta nueva, la lección aparece adentro.</p>
-          <p class="lp-bonus__value"><s>$247 USD</s> · Incluido</p>
+          <p class="lp-bonus__value"><s>$247 USD</s> Incluido</p>
         </article>
 
       </div>
@@ -468,8 +473,8 @@
       <p class="lp-lead lp-lead--center">Es construir una habilidad, y construir una habilidad se hace con repeticiones. Es probable que al principio te sientas confundido, o que te salga una respuesta genérica y decidas que la IA no sirve. Eso es normal, y es exactamente por eso que hacemos las repeticiones juntos en vez de que le eches ganas solo. No te voy a prometer que te vas a volver rico ni que vas a automatizar tu vida entera en 30 días. Lo que sí te prometo: esto está armado para ser el entrenamiento de IA más completo y más útil que encuentres en español, y si te apareces y haces el trabajo, terminas con la IA de verdad metida en tu vida, tu trabajo y tu negocio. No como palabra de moda que asientes. Como algo que usas todos los días.</p>
       <p class="lp-kicker-line">Te damos todo para que construyas con IA, y vas a ver el efecto <span class="hot">en tu día a día.</span></p>
       <div class="lp-cta lp-cta--center">
-        <a href="#precio" class="lp-btn lp-btn--primary lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días →" data-txt-sin="Entrar al reto →">Empezar gratis 7 días →</a>
-        <p class="lp-micro"><span data-solo-trial>Hoy no pagas nada · </span>cancelas con un clic</p>
+        <a href="#precio" class="lp-btn lp-btn--primary lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días" data-txt-sin="Entrar al reto">Empezar gratis 7 días</a>
+        <p class="lp-micro"><span data-solo-trial>Hoy no pagas nada y cancelas con un clic</span><span data-sin-trial hidden>Cancelas con un clic</span></p>
       </div>
     </div>
   </section>
@@ -482,7 +487,7 @@
       </div>
       <div class="lp-fit-grid">
         <div class="lp-fit lp-fit--yes">
-          <p class="lp-eyebrow">// Es para ti si</p>
+          <p class="lp-eyebrow">Es para ti si</p>
           <ul>
             <li>Sabes que la IA importa, pero todavía no la has convertido en sistemas reales.</li>
             <li>Quieres IA para tu trabajo, tu negocio, tu proyecto aparte, tu contenido o tu día a día.</li>
@@ -494,7 +499,7 @@
           </ul>
         </div>
         <div class="lp-fit lp-fit--no">
-          <p class="lp-eyebrow">// No es para ti si</p>
+          <p class="lp-eyebrow">No es para ti si</p>
           <ul>
             <li>Buscas el prompt mágico para hacerte rico rápido.</li>
             <li>Quieres ver videos y nunca implementar nada.</li>
@@ -506,8 +511,8 @@
         </div>
       </div>
       <div class="lp-cta lp-cta--center">
-        <a href="#precio" class="lp-btn lp-btn--primary lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días →" data-txt-sin="Entrar al reto →">Empezar gratis 7 días →</a>
-        <p class="lp-micro"><span data-solo-trial>Hoy no pagas nada · </span>cancelas con un clic</p>
+        <a href="#precio" class="lp-btn lp-btn--primary lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días" data-txt-sin="Entrar al reto">Empezar gratis 7 días</a>
+        <p class="lp-micro"><span data-solo-trial>Hoy no pagas nada y cancelas con un clic</span><span data-sin-trial hidden>Cancelas con un clic</span></p>
       </div>
     </div>
   </section>
@@ -630,8 +635,8 @@
       <h2 class="lp-h2">Puedes seguir usando la IA al azar. O puedes empezar a construir sistemas.</h2>
       <p class="lp-lead">De aquí a treinta días puedes seguir guardando tips de IA, probando herramientas sueltas y preguntándote en silencio cómo es que los demás se mueven tan rápido. O puedes tener un asistente corriendo tu día, agentes encargándose del trabajo repetitivo de tu chamba y de tu negocio, flujos que de verdad entiendes, y la confianza de apuntarle a lo siguiente y sacar algo útil. Son los mismos treinta días. Es una habilidad completamente distinta del otro lado.</p>
       <div class="lp-cta lp-cta--center">
-        <a href="#precio" class="lp-btn lp-btn--cream lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días →" data-txt-sin="Entrar al reto →">Empezar gratis 7 días →</a>
-        <p class="lp-micro"><span data-solo-trial>Hoy no pagas nada · </span>cancelas con un clic</p>
+        <a href="#precio" class="lp-btn lp-btn--cream lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días" data-txt-sin="Entrar al reto">Empezar gratis 7 días</a>
+        <p class="lp-micro"><span data-solo-trial>Hoy no pagas nada y cancelas con un clic</span><span data-sin-trial hidden>Cancelas con un clic</span></p>
       </div>
     </div>
   </section>
@@ -639,14 +644,14 @@
   <!-- P.D. -->
   <section class="lp-section">
     <div class="lp-container">
-      <p class="lp-eyebrow">// P.D. si nada más vas a leer una cosa</p>
+      <p class="lp-eyebrow">P.D. Si nada más vas a leer una cosa</p>
       <div class="lp-ps__body">
         <p>Sé lo que se siente abrir una herramienta de IA y sentir que ya deberías saber qué hacer con ella. También sé lo que se siente ver a todo mundo hablando de prompts, agentes y automatizaciones mientras tú sigues intentando convertirlo en algo real.</p>
         <p>Los que se adelantan con IA no son los que conocen todas las herramientas. Son los que llevan más repeticiones. Preguntan mejor, dan mejor contexto, revisan el trabajo, y construyen sistemas chiquitos hasta que la IA deja de parecer impresionante y empieza a ser útil.</p>
         <p>Eso es lo que vamos a hacer durante 30 días. Te voy a mostrar cómo pienso la IA, cómo la uso, y cómo construir tu versión. ¿Vamos?</p>
-        <p class="lp-ps__sign">— Fran</p>
-        <a href="#precio" class="lp-btn lp-btn--primary lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días →" data-txt-sin="Entrar al reto →">Empezar gratis 7 días →</a>
-        <p class="lp-micro"><span data-solo-trial>Hoy no pagas nada · </span>cancelas con un clic</p>
+        <p class="lp-ps__sign">Fran</p>
+        <a href="#precio" class="lp-btn lp-btn--primary lp-btn--lg" data-checkout data-txt-trial="Empezar gratis {n} días" data-txt-sin="Entrar al reto">Empezar gratis 7 días</a>
+        <p class="lp-micro"><span data-solo-trial>Hoy no pagas nada y cancelas con un clic</span><span data-sin-trial hidden>Cancelas con un clic</span></p>
       </div>
     </div>
   </section>
@@ -657,7 +662,7 @@
       <div class="lp-optin">
         <h2>¿Todavía no?</h2>
         <p>Llévate el índice completo de los 30 días y el deck de 30 slides de la lección 1. Déjame tu correo y te lo abro ahora mismo; te aviso cuando salga algo nuevo.</p>
-        <form class="optin-form" data-fuente="reto-indice" data-ok="Listo." data-ok-href="/reto/indice/" data-ok-link="Ver el índice y la lección 1 →" novalidate>
+        <form class="optin-form" data-fuente="reto-indice" data-ok="Listo." data-ok-href="/reto/indice/" data-ok-link="Ver el índice y la lección 1" novalidate>
           <input type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required aria-label="Tu correo" />
           <button type="submit" class="lp-btn lp-btn--primary">Ábremelo</button>
         </form>
@@ -671,23 +676,23 @@
   <footer class="lp-foot">
     <div class="lp-foot__inner">
       <span class="lp-foot__brand"><img src="/assets/marca/flow-chico-sobre-oscuro.svg" alt="Flow AI" width="72" height="23" /></span>
-      <span>© <span id="year">2026</span> Flow AI · Francisco Vega · <a class="footer-priv" href="/privacidad/">Privacidad</a></span>
+      <span>© <span id="year">2026</span> Flow AI, Francisco Vega. <a class="footer-priv" href="/privacidad/">Privacidad</a></span>
       <span>Convertimos empresas en AI-native.</span>
     </div>
   </footer>
 
   <!-- BARRA FIJA DE COMPRA -->
   <div class="lp-buybar" id="barraCompra">
-    <span class="lp-buybar__txt"><b>Reto 30 Días de IA</b> · <span data-solo-trial><span data-trial-dias>7</span> días gratis, luego </span>$<span data-precio>49</span> USD <span data-periodo>al mes</span> · cancelas cuando quieras</span>
+    <span class="lp-buybar__txt"><b>Reto 30 Días de IA:</b> <span data-solo-trial><span data-trial-dias>7</span> días gratis, luego </span>$<span data-precio>49</span> USD <span data-periodo>al mes</span>, cancelas cuando quieras</span>
     <a href="#" class="lp-btn lp-btn--primary" data-checkout data-txt-trial="Empezar gratis" data-txt-sin="Entrar al reto">Empezar gratis</a>
   </div>
 
-  <script src="../flowai-config.js"></script>
-  <script src="../atribucion.js"></script>
-  <script src="../datos.js"></script>
-  <script src="../tracking.js"></script>
-  <script src="../flowai.js"></script>
-  <script src="reto.js"></script>
+  <script src="../flowai-config.js" defer></script>
+  <script src="../atribucion.js" defer></script>
+  <script src="../datos.js" defer></script>
+  <script src="../tracking.js" defer></script>
+  <script src="../flowai.js" defer></script>
+  <script src="reto.js" defer></script>
   <script>
     /* Pop-up propio de esta página: índice de los 30 días + el deck de la
        lección 1. Sale tarde (45 s / 60% / intención de salida) para no
@@ -708,8 +713,8 @@
     };
     window.FLOW_OPTIN_TIEMPOS = { esperaMs: 45000, scrollPct: 0.6 };
   </script>
-  <script src="../optin.js"></script>
+  <script src="../optin.js" defer></script>
   <!-- Chat del Reto: burbuja abajo a la derecha. Solo conoce CHAT_URL; la llave vive en el backend. -->
-  <script src="chat-reto.js"></script>
+  <script src="chat-reto.js" defer></script>
 </body>
 </html>

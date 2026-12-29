@@ -71,7 +71,7 @@
       hero.muted = !conSonido;
       if (conSonido) { try { hero.currentTime = 0; } catch (e) {} hero.play().catch(function () {}); }
       btn.setAttribute('aria-pressed', conSonido ? 'true' : 'false');
-      btn.textContent = conSonido ? '🔊 Sonido activado' : '🔇 Activar sonido';
+      btn.textContent = conSonido ? 'Sonido activado' : 'Activar sonido';
     });
     /* Si el navegador bloqueó el autoplay, el primer toque en el video lo arranca. */
     hero.addEventListener('click', function () { if (hero.paused) cargarHero(true); });
